@@ -1,0 +1,11 @@
+// Schema index. Append-only: one line per area schema file.
+export * from './auth'
+export * from './brands'
+export * from './ads'
+export * from './checks'
+export * from './reviews'
+export * from './rules'
+export * from './regulatory'
+export * from './exports'
+export * from './audit'
+export * from './workflows'
