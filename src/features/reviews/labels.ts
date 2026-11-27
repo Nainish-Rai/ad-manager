@@ -41,6 +41,7 @@ const AUDIT_ACTION_LABELS: Record<string, string> = {
   'review.changes_requested': 'Requested changes',
   'review.rejected': 'Rejected',
   signature_reauth_failed: 'Signature refused: wrong password',
+  finding_dismissed: 'Dismissed a Finding as wrong; Verdict recomputed',
 }
 
 export function auditActionLabel(action: string): string {
