@@ -1,7 +1,7 @@
 import { requireActor } from '@/server/auth'
 import type { Actor } from '@/server/domain/roles'
 import { AD_STATES, type AdState } from '@/server/domain/states'
-import { getAdList } from '@/server/services/ads-queries'
+import { getAdList, type AdListItem } from '@/server/services/ads-queries'
 import { getBrands } from '@/server/services/brands'
 import { getRadar, type RadarUpdateView } from '@/server/services/radar'
 import { getReviewQueue } from '@/server/services/reviews-queries'
@@ -14,11 +14,16 @@ import { messages } from '../shared/messages'
 /** The Dashboard lists this many recent Regulatory Updates; the Radar has the rest. */
 export const UPDATES_ON_DASHBOARD = 5
 
+/** A Blocked Ad's current Ad Version, which a Reviewer opens to dismiss a wrong S1 Finding (#15). */
+export type BlockedAd = Pick<AdListItem, 'id' | 'adVersionId' | 'title' | 'brandName' | 'versionNumber'>
+
 export type DashboardView = {
   adsByState: Record<AdState, number>
   totalAds: number
   /** Only Reviewers and Admins read the queue; a Marketer sees In review among the Ad states. */
-  reviews: { status: 'not_reviewer' } | { status: 'ready'; waiting: number; waitingOnYou: number }
+  reviews:
+    | { status: 'not_reviewer' }
+    | { status: 'ready'; waiting: number; waitingOnYou: number; blocked: readonly BlockedAd[] }
   /** Read separately so a Radar failure leaves the Ad counts on screen. */
   updates: { status: 'ready'; recent: readonly RadarUpdateView[]; affecting: number } | { status: 'failed' }
   canWriteAds: boolean
@@ -36,7 +41,7 @@ export async function dashboardState(): Promise<DashboardState> {
   if (!list.ok) return { state: { status: 'error', message: messages.ads[list.reason] }, canOnboard }
   if (!brands.ok) return { state: { status: 'error', message: messages.brands[brands.reason] }, canOnboard }
   if (list.value.length === 0 && brands.value.length === 0) return { state: { status: 'empty' }, canOnboard }
-  const [reviews, updates] = await Promise.all([getReviews(actor.value), getUpdates(actor.value)])
+  const [reviews, updates] = await Promise.all([getReviews(actor.value, list.value), getUpdates(actor.value)])
   if (reviews.status === 'failed') {
     return { state: { status: 'error', message: messages.reviews[reviews.reason] }, canOnboard }
   }
@@ -61,7 +66,7 @@ function countByState(states: readonly AdState[]): Record<AdState, number> {
   return counts
 }
 
-async function getReviews(actor: Actor) {
+async function getReviews(actor: Actor, ads: readonly AdListItem[]) {
   if (actor.role !== 'reviewer' && actor.role !== 'admin') {
     return { status: 'ok' as const, view: { status: 'not_reviewer' as const } }
   }
@@ -73,6 +78,15 @@ async function getReviews(actor: Actor) {
       status: 'ready' as const,
       waiting: queue.value.length,
       waitingOnYou: queue.value.filter((item) => !item.authoredByYou).length,
+      blocked: ads
+        .filter((ad) => ad.state === 'blocked')
+        .map(({ id, adVersionId, title, brandName, versionNumber }) => ({
+          id,
+          adVersionId,
+          title,
+          brandName,
+          versionNumber,
+        })),
     },
   }
 }

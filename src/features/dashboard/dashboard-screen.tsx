@@ -14,7 +14,7 @@ import { formatDate } from '../radar/format'
 import { AsyncView, type AsyncState } from '../shared/async-view'
 import { Notice } from '../shared/notice'
 import { Screen } from '../shared/screen'
-import type { DashboardView } from './view-state'
+import type { BlockedAd, DashboardView } from './view-state'
 
 const MINE_ON_RADAR = '/radar?affects=mine'
 
@@ -77,6 +77,7 @@ function Overview({ view }: { view: DashboardView }) {
           tone="warning"
         />
       </section>
+      {view.reviews.status === 'ready' ? <BlockedForReview blocked={view.reviews.blocked} /> : null}
       <AdsByState view={view} />
       <RecentUpdates updates={view.updates} />
     </div>
@@ -136,6 +137,50 @@ function Count({ value, className }: { value: number; className?: string }) {
     >
       {value}
     </span>
+  )
+}
+
+/** For Reviewers: Blocked Ads, each linking to its review screen where a wrong S1 can be dismissed. */
+function BlockedForReview({ blocked }: { blocked: readonly BlockedAd[] }) {
+  return (
+    <section className="flex flex-col gap-3">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="text-foreground text-base font-medium">
+          Blocked — check for false positives <Count value={blocked.length} className="ml-1 text-sm" />
+        </h2>
+        <Link href="/ads?state=blocked" className="text-muted-foreground hover:text-foreground text-sm">
+          All Blocked Ads
+        </Link>
+      </div>
+      {blocked.length === 0 ? (
+        <Card className="text-muted-foreground px-4 py-6 text-center text-sm">
+          No Ads are Blocked. When an S1 Finding blocks one, it shows here so you can dismiss it if it is
+          wrong.
+        </Card>
+      ) : (
+        <Card className="overflow-hidden">
+          <ul>
+            {blocked.map((ad) => (
+              <li key={ad.id} className="border-b last:border-b-0">
+                <Link
+                  href={`/reviews/${ad.adVersionId}`}
+                  className="hover:bg-muted/50 focus-visible:bg-muted/50 flex items-center justify-between gap-3 px-4 py-3 outline-none"
+                >
+                  <span className="flex flex-col">
+                    <span className="text-foreground font-medium">{ad.title}</span>
+                    <span className="text-muted-foreground text-xs">
+                      {ad.brandName} · Ad Version{' '}
+                      <span className="font-mono tabular-nums">{ad.versionNumber}</span>
+                    </span>
+                  </span>
+                  <span className="text-muted-foreground shrink-0 text-sm">Review Findings</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
+    </section>
   )
 }
 

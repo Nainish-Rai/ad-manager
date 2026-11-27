@@ -60,3 +60,15 @@ export async function adWorkspaceState(adId: string): Promise<AsyncState<AdWorks
   if (!workspace.ok) return { status: 'error', message: messages.ads[workspace.reason] }
   return { status: 'success', data: workspace.value }
 }
+
+/**
+ * For Reviewers on a Blocked or Non-compliant Ad: the review screen of its current Ad Version, where a wrong
+ * Finding can be dismissed (#15). The review queue only lists Ads In review.
+ */
+export async function reviewFindingsHref(state: AsyncState<AdWorkspace>): Promise<string | undefined> {
+  if (state.status !== 'success') return undefined
+  const actor = await requireActor()
+  if (!actor.ok || (actor.value.role !== 'reviewer' && actor.value.role !== 'admin')) return undefined
+  const { ad, version } = state.data
+  return ad.state === 'blocked' || ad.state === 'non_compliant' ? `/reviews/${version.id}` : undefined
+}

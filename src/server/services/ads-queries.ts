@@ -77,6 +77,7 @@ export type AdWorkspace = {
 
 export type AdListItem = {
   id: string
+  adVersionId: string
   channel: Channel
   state: AdState
   brandName: string
@@ -101,6 +102,7 @@ export async function getAdList(actor: Actor): Promise<Result<readonly AdListIte
   return ok(
     rows.map((row) => ({
       id: row.ad.id,
+      adVersionId: row.versionId,
       channel: row.ad.channel,
       state: row.ad.state,
       brandName: row.brandName,
