@@ -1,3 +1,12 @@
 @import 'tailwindcss';
-/* Theme: one import. Replace with the Glaze theme when it lands. */
-@import '../ui/theme/classic.css';
+/* Theme: one import, the Glaze theme from nainish-agents-kit. Light only. */
+@import '../ui/theme/glaze.css';
+
+/* App roles the kit does not define. The sidebar sits on Glaze's grey shell. */
+:root {
+  --sidebar: var(--shell);
+}
+
+@theme inline {
+  --color-sidebar: var(--sidebar);
+}

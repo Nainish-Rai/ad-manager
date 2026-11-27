@@ -72,5 +72,8 @@ Drizzle journal stays linear. If two slices race, the second one regenerates aft
 
 ## Theme
 
-Light only for the MVP. `src/ui/theme/classic.css` holds the Classic tokens from nainish-agents-kit as a stand-in;
-swapping in the Glaze theme means replacing the one import in `src/app/globals.css`.
+Light only for the MVP: no dark styles and no toggle. `src/ui/theme/glaze.css` is the Glaze theme from
+nainish-agents-kit (the `/r/glaze/theme.json` registry item), kept byte-for-byte with the kit and imported once in
+`src/app/globals.css`, which also holds the app-only roles (`sidebar`). Fonts are Geist and Geist Mono; Glaze's
+licensed PP Neue Montreal wins wherever it is installed. Components in `src/ui/` read only theme tokens and carry no
+`dark:` classes.

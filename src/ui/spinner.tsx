@@ -205,8 +205,8 @@ export type StatusBadgeProps = Omit<React.ComponentProps<'span'>, 'children'> & 
  * (220ms cubic-bezier(0.34,1.96,0.94,1)), the track fades (154ms) and the spinner fades (110ms), a 24px disc
  * fills in (220ms cubic-bezier(0.34,1.35,0.64,1)), a 0.5px blur pulses (0 -> 0.5px in 99ms, back in 200ms) and the
  * check draws after 140ms (300ms cubic-bezier(0.22,1,0.36,1)). Back to loading everything returns in 200ms on
- * cubic-bezier(0.22,1,0.36,1). The disc is #2563eb in both themes: no theme token carries that blue, so it lives
- * in --status-badge-done on the badge and can be overridden there.
+ * cubic-bezier(0.22,1,0.36,1). The disc is #2563eb on the original; here it reads the theme's info token through
+ * --status-badge-done on the badge, which can be overridden there, and the check is primary-foreground.
  */
 function StatusBadge({
   status = 'loading',
@@ -223,7 +223,7 @@ function StatusBadge({
       role="img"
       aria-label={done ? 'Done' : 'Loading'}
       className={cn(
-        'group/status-badge relative block size-[22px] shrink-0 [--status-badge-done:#2563eb]',
+        'group/status-badge relative block size-[22px] shrink-0 [--status-badge-done:var(--info)]',
         'transition-[scale] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
         'data-[state=done]:scale-[1.09] data-[state=done]:duration-[220ms] data-[state=done]:ease-[cubic-bezier(0.34,1.96,0.94,1)]',
         'data-[state=done]:animate-[status-badge-blur_300ms_linear] motion-reduce:animate-none motion-reduce:transition-none',
@@ -234,7 +234,7 @@ function StatusBadge({
       <span
         data-slot="status-badge-track"
         className={cn(
-          'border-foreground/10 dark:border-foreground/12 absolute inset-0 rounded-full border-2',
+          'border-foreground/10 absolute inset-0 rounded-full border-2',
           'transition-opacity duration-200 ease-in-out group-data-[state=done]/status-badge:opacity-0 group-data-[state=done]/status-badge:duration-[154ms]',
           variant !== 'default' && 'opacity-0',
         )}
@@ -263,7 +263,7 @@ function StatusBadge({
         <svg viewBox="0 0 24 24" fill="none" aria-hidden className="block size-full overflow-hidden">
           <path
             d="M8 12.5L10.8 15.5L16.4 9.5"
-            stroke="white"
+            stroke="var(--primary-foreground)"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"

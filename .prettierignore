@@ -2,3 +2,4 @@
 node_modules
 pnpm-lock.yaml
 src/server/db/migrations
+src/ui/theme/glaze.css

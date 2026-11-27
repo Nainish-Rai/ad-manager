@@ -22,8 +22,8 @@
   "dependencies": {
     "@ai-sdk/openai-compatible": "^3.0.96",
     "@base-ui/react": "^1.9.0",
+    "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/geist-mono": "^5.3.0",
-    "@fontsource-variable/hanken-grotesk": "^5.3.0",
     "@libsql/client": "^0.18.0",
     "ai": "^7.0.183",
     "better-auth": "^1.7.28",

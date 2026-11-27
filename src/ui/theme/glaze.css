@@ -1,0 +1,167 @@
+/*
+ * Glaze theme from nainish-agents-kit: the registry `theme` item (/r/glaze/theme.json, which installs
+ * styles/nainish-agents-kit-glaze.css from src/glaze/styles/tokens.css), copied at kit commit 212e100.
+ * Keep this file byte-for-byte with the kit; app-only additions go in src/app/globals.css.
+ */
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+/* nainish-agents-kit tokens in the Glaze design language (https://design.how/systems/glaze), import after "tailwindcss".
+ * Compact black and white: one ink at fixed opacities for text and lines, white paper on a warm-grey page,
+ * status colour only where it means something. Light only for now.
+ *
+ * Three layers, read top to bottom:
+ *   1. primitives: Glaze's palette, radii and fonts, under Glaze's own names with a glaze- prefix.
+ *   2. semantic roles: page, paper, shell, field, ink steps, lines and status tones.
+ *   3. shadcn aliases: background, foreground, primary, muted, accent, border, ring... which the classic
+ *      components read, so they take this look without changing.
+ *
+ * A dark set goes in a `.dark` block that redefines layer 1 and 2; the aliases stay as they are.
+ */
+
+/* The components carry a few dark: classes from the classic version. They stay off: Glaze is light only. */
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+
+  /* ---- primitives ---- */
+  --glaze-page: #fbfbfa;
+  --glaze-paper: #fff;
+  --glaze-shell: #f1f1f0;
+  --glaze-field: #efefef;
+  --glaze-ink: #050505;
+  --glaze-ink-80: #050505cc;
+  --glaze-ink-60: #05050599;
+  --glaze-ink-45: #05050573;
+  --glaze-ink-32: #05050552;
+  --glaze-ink-15: #05050526;
+  --glaze-ink-10: #0505051a;
+  --glaze-ink-06: #0505050f;
+  --glaze-ink-03: #05050508;
+  --glaze-ok: #2c9a59;
+  --glaze-ok-text: #1a7640;
+  --glaze-ok-tint: #e6f4ea;
+  --glaze-warn: #d98a0b;
+  --glaze-warn-text: #8a5a00;
+  --glaze-warn-tint: #fbf0d9;
+  --glaze-fail: #e35e49;
+  --glaze-fail-text: #b23c29;
+  --glaze-fail-tint: #fbe9e5;
+  /* Glaze has no info hue; this is the notice blue from the design.how shell it ships in. */
+  --glaze-notice: #0a84ff;
+
+  /* ---- semantic roles ---- */
+  /* Surfaces: the page, white paper for panels, a grey shell that trays panels, a filled field for inputs. */
+  --page: var(--glaze-page);
+  --paper: var(--glaze-paper);
+  --shell: var(--glaze-shell);
+  --field: var(--glaze-field);
+  --hover: var(--glaze-ink-06);
+  --pressed: var(--glaze-ink-10);
+  --scrim: #0505053d;
+  /* Text steps are one ink at falling opacity. */
+  --ink: var(--glaze-ink);
+  --text-1: var(--glaze-ink-80);
+  --text-2: var(--glaze-ink-60);
+  --text-3: var(--glaze-ink-45);
+  --text-disabled: var(--glaze-ink-32);
+  --text-inverse: var(--glaze-paper);
+  /* Lines: faint around panels, default for dividers, control for inputs, focus for the ring. */
+  --line-faint: var(--glaze-ink-06);
+  --line: var(--glaze-ink-10);
+  --line-control: var(--glaze-ink-15);
+  --line-focus: var(--glaze-ink-32);
+  --focus: var(--glaze-ink-80);
+  /* Status: the -text step reads on paper (WCAG AA); the tint is its background. */
+  --ok: var(--glaze-ok-text);
+  --ok-tint: var(--glaze-ok-tint);
+  --warn: var(--glaze-warn-text);
+  --warn-tint: var(--glaze-warn-tint);
+  --fail: var(--glaze-fail-text);
+  --fail-tint: var(--glaze-fail-tint);
+  --notice: var(--glaze-notice);
+
+  /* ---- shadcn aliases ---- */
+  --radius: 11px;
+  --background: var(--page);
+  --foreground: var(--text-1);
+  --card: var(--paper);
+  --card-foreground: var(--text-1);
+  --popover: var(--paper);
+  --popover-foreground: var(--text-1);
+  --primary: var(--ink);
+  --primary-foreground: var(--text-inverse);
+  --secondary: var(--field);
+  --secondary-foreground: var(--text-1);
+  --muted: var(--shell);
+  --muted-foreground: var(--text-2);
+  --accent: var(--hover);
+  --accent-foreground: var(--text-1);
+  --border: var(--line);
+  --input: var(--line-control);
+  --ring: var(--focus);
+  --destructive: var(--fail);
+  --warning: var(--warn);
+  --success: var(--ok);
+  --info: var(--notice);
+}
+
+@theme inline {
+  /* PP Neue Montreal is Glaze's face. It is a commercial font and does not ship here; Geist (Glaze's own
+   * fallback) is installed instead and the licensed face wins wherever it is present. */
+  --font-sans: "PP Neue Montreal", "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "PP Neue Montreal Mono", "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+  /* The classic pixel face (filenames, counters, pills) becomes Glaze's mono. */
+  --font-pixel: var(--font-mono);
+
+  /* Glaze steps: tag 6, overlay 10, panel 11, shell 14. */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: var(--radius);
+  --radius-xl: 14px;
+
+  /* Glaze spaces on a 4px step (2, 4, 6, 8, 12, 16, 20, 24, 32, 40), the same as Tailwind's p-0.5 ... p-10. */
+  --spacing: 4px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --color-info: var(--info);
+}
+
+/* Motion: Glaze's ease-out for entrances, ease-in for exits. */
+@theme {
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.66, 0, 0.34, 1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-sm antialiased;
+  }
+  ::selection {
+    background: var(--glaze-ink-15);
+  }
+}

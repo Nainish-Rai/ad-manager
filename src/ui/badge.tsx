@@ -22,15 +22,13 @@ const badgeVariants = cva(
     'data-tinted:border-[color-mix(in_oklab,var(--badge)_20%,var(--background))] data-tinted:bg-[color-mix(in_oklab,var(--badge)_9%,var(--background))]',
     'data-tinted:text-[color-mix(in_oklab,var(--badge),black_16%)]',
     'data-tinted:shadow-[inset_0_1px_0_0_rgb(255_255_255/0.6),inset_0_-1px_0_0_color-mix(in_oklab,var(--badge)_14%,transparent)]',
-    'dark:data-tinted:border-[oklch(from_var(--badge)_0.33_calc(c*0.32)_h)] dark:data-tinted:bg-[oklch(from_var(--badge)_0.26_calc(c*0.4)_h)]',
-    'dark:data-tinted:text-(--badge) dark:data-tinted:shadow-none',
   ],
   {
     variants: {
       variant: {
         default: 'border-transparent bg-primary text-primary-foreground',
         secondary:
-          'border-border bg-muted text-muted-foreground shadow-[inset_0_1px_0_0_rgb(255_255_255/0.6),inset_0_-1px_0_0_rgb(0_0_0/0.06)] dark:shadow-none',
+          'border-border bg-muted text-muted-foreground shadow-[inset_0_1px_0_0_rgb(255_255_255/0.6),inset_0_-1px_0_0_rgb(0_0_0/0.06)]',
         outline: 'border-border bg-transparent text-foreground',
         destructive: '[--badge:var(--destructive)]',
         success: '[--badge:var(--success)]',
