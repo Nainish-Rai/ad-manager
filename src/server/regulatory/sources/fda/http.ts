@@ -7,7 +7,7 @@ import { err, ok, type Result } from '../../../domain/result'
 /** Polite access to fda.gov: identified User-Agent, timeouts, a few retries and a raw-page cache for letters. */
 
 export const FDA_ORIGIN = 'https://www.fda.gov'
-const USER_AGENT = 'ad-manager-regulatory-ingest/0.1 (+https://github.com/Nainish-Rai/ad-manager)'
+export const USER_AGENT = 'ad-manager-regulatory-ingest/0.1 (+https://github.com/Nainish-Rai/ad-manager)'
 const REQUEST_TIMEOUT_MS = 30_000
 const MAX_ATTEMPTS = 3
 const RETRY_BACKOFF_MS = 1_500
@@ -73,7 +73,7 @@ async function getOnce(url: string): Promise<Attempt> {
 }
 
 /** fda.gov answers too many requests with a 200 "FDA Apology" page that redirects by script. */
-function isApologyPage(body: Uint8Array): boolean {
+export function isApologyPage(body: Uint8Array): boolean {
   const head = new TextDecoder().decode(body.subarray(0, APOLOGY_SNIFF_BYTES))
   return head.includes('<title>FDA Apology</title>') || head.includes('/apology_objects/')
 }

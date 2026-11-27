@@ -36,6 +36,13 @@
       "when": 1795813479543,
       "tag": "0004_rewrites_and_destination_scans",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1795814517022,
+      "tag": "0005_radar_ingest",
+      "breakpoints": true
     }
   ]
 }

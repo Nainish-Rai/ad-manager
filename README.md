@@ -37,6 +37,7 @@ one Organization. The rule-change queue (`/admin`) is global and open only to em
 | `pnpm format`                      | Prettier                                                                          |
 | `pnpm db:generate --name <change>` | new migration from the schema                                                     |
 | `scripts/merge-gate.sh <pr>`       | rebase a PR on `origin/main` and run the gates; prints the head SHA, never merges |
+| `pnpm ingest:regulatory`           | daily Radar ingest of every regulatory source; cron line in the script's header   |
 
 There is no test suite yet, by decision; typecheck, lint and build are the gates, and CI runs all three.
 `/states` (not in the navigation) shows every rendering of the shared async view for manual testing.
