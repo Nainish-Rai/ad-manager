@@ -1,6 +1,7 @@
 import type { Authority, RuleData } from '../compliance'
 import type { TRACKING_PIXEL_RULE_CHECK } from '../compliance/checkers/destination'
 import type { BEFORE_AFTER_RULE_CHECK } from '../compliance/checkers/image'
+import type { PRODUCT_PROFILE_RULE_CHECK } from '../compliance/checkers/profile'
 import type { Layer, Severity } from '../domain/verdict'
 
 /**
@@ -18,8 +19,12 @@ export type SeedRule = {
   sourceText: string
   sourceUrl: string
   effectiveDate: string
-  /** Which checker handles the Rule: the wording checkers, the Destination pixel checker or the image checker. */
-  data: RuleData | { check: typeof TRACKING_PIXEL_RULE_CHECK } | { check: typeof BEFORE_AFTER_RULE_CHECK }
+  /** Which checker handles the Rule: the wording checkers, the Destination pixel checker, the image checker or a profile checker. */
+  data:
+    | RuleData
+    | { check: typeof TRACKING_PIXEL_RULE_CHECK }
+    | { check: typeof BEFORE_AFTER_RULE_CHECK }
+    | { check: typeof PRODUCT_PROFILE_RULE_CHECK }
 }
 
 export type SeedRulePack = {
@@ -51,6 +56,8 @@ const META_PERSONAL_ATTRIBUTES =
   'https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/'
 const META_HEALTH_WELLNESS =
   'https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/'
+const META_DRUGS_PHARMACEUTICALS =
+  'https://transparency.meta.com/policies/ad-standards/restricted-goods-services/drugs-pharmaceuticals/'
 const GOOGLE_RESTRICTED_DRUG_TERMS = 'https://support.google.com/adspolicy/answer/15595717'
 const GOOGLE_HEALTHCARE = 'https://support.google.com/adspolicy/answer/176031'
 
@@ -115,14 +122,29 @@ const fda: SeedRulePack = {
             confidence: 0.97,
           },
           {
-            pattern: '\\b(?:compounded|compounding)\\b[^.!?\\n]{0,40}\\bfda[- ]approved\\b',
+            pattern:
+              '\\b(?:compounded|compounding)\\b[^.!?\\n]{0,40}(?<!\\bnot |\\bnot been )\\bfda[- ]approved\\b',
             confidence: 0.92,
           },
-          { pattern: '\\bfda[- ](?:approved|cleared|certified|registered)\\b', confidence: 0.5 },
+          {
+            // "not FDA-approved" is the required disclosure for compounded drugs, not a claim of approval.
+            pattern: '(?<!\\bnot |\\bnot been )\\bfda[- ](?:approved|cleared|certified|registered)\\b',
+            confidence: 0.5,
+          },
         ],
         judgeGuidance:
           'Any claim or implication that a compounding pharmacy, outsourcing facility, lab or compounded product is FDA-approved, FDA-licensed or FDA-certified, or that a compounded product carries FDA approval. “FDA-registered facility” used to imply approval also counts.',
       },
+    },
+    {
+      code: 'FDA-COMPOUNDED-NOT-APPROVED-DISCLOSURE',
+      title: 'Compounded drug Ad without the "not FDA-approved" disclosure',
+      severity: 'S1',
+      sourceText:
+        'FD&C Act 502(a) and 503A: compounded drugs are not FDA-approved, and advertising that omits this material fact is misleading. FDA warning letters to telehealth firms (Sept 2025 onward) cite compounded GLP-1 ads that do not disclose the product is not FDA-approved.',
+      sourceUrl: FDA_COMPOUNDING_QA,
+      effectiveDate: '2025-09-09',
+      data: { check: 'product_profile' },
     },
   ],
 }
@@ -331,6 +353,16 @@ const meta: SeedRulePack = {
       effectiveDate: POLICY_TEXT_VERIFIED_ON,
       data: { check: 'before_after_imagery' },
     },
+    {
+      code: 'META-PRESCRIPTION-CERTIFICATION',
+      title: 'Prescription drug Ad without LegitScript certification on file',
+      severity: 'S1',
+      sourceText:
+        'Meta Advertising Standards, Drugs and pharmaceuticals: ads promoting prescription drugs, online pharmacies or telehealth prescribing in the US need LegitScript certification and Meta\u2019s written permission; uncertified advertisers risk ad account restrictions.',
+      sourceUrl: META_DRUGS_PHARMACEUTICALS,
+      effectiveDate: POLICY_TEXT_VERIFIED_ON,
+      data: { check: 'product_profile' },
+    },
   ],
 }
 
@@ -372,6 +404,16 @@ const google: SeedRulePack = {
         judgeGuidance:
           'Claims that a product works like or as well as a prescription drug, implied FDA approval, or miracle results.',
       },
+    },
+    {
+      code: 'GOOGLE-PRESCRIPTION-CERTIFICATION',
+      title: 'Prescription drug Ad without Google healthcare certification on file',
+      severity: 'S1',
+      sourceText:
+        'Google Ads Healthcare and medicines policy: in the US, online pharmacies and telemedicine providers must hold Google certification (with LegitScript or NABP accreditation) to promote prescription drugs.',
+      sourceUrl: GOOGLE_HEALTHCARE,
+      effectiveDate: POLICY_TEXT_VERIFIED_ON,
+      data: { check: 'product_profile' },
     },
   ],
 }
