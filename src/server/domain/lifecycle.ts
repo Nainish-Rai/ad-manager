@@ -1,7 +1,7 @@
 import { err, ok, type Result } from './result'
 import type { Role } from './roles'
 import type { AdState } from './states'
-import type { Verdict } from './verdict'
+import type { CheckVerdict } from './verdict'
 
 /**
  * The Ad lifecycle (#1, Lifecycle). One table drives both the services (`transition`) and the UI
@@ -11,7 +11,7 @@ import type { Verdict } from './verdict'
 export type AdEvent =
   | { type: 'edit' }
   | { type: 'start_check' }
-  | { type: 'check_completed'; verdict: Verdict }
+  | { type: 'check_completed'; verdict: CheckVerdict }
   | { type: 'check_failed' }
   | { type: 'recheck' }
   | { type: 'submit'; unjustifiedFindingCount: number }
@@ -28,6 +28,8 @@ export type LifecycleReason =
   | 'author_cannot_review'
   | 'check_in_progress'
   | 'not_checked'
+  | 'check_incomplete'
+  | 'awaiting_recheck'
   | 'blocked_cannot_submit'
   | 'missing_justification'
   | 'already_submitted'
@@ -70,12 +72,14 @@ function deny(reason: LifecycleReason): Deny {
   return { kind: 'deny', reason }
 }
 
-function stateForVerdict(
+function stateForCheck(
   event: Extract<AdEvent, { type: 'check_completed' }>,
 ): Result<AdState, LifecycleReason> {
   switch (event.verdict) {
     case 'blocked':
       return ok('blocked')
+    case 'incomplete':
+      return ok('check_incomplete')
     case 'non_compliant':
       return ok('non_compliant')
     case 'compliant_review_pending':
@@ -123,8 +127,16 @@ const TABLE: Record<AdState, Row> = {
     submit: deny('check_in_progress'),
     ...notInReview,
     ...systemOnly,
-    check_completed: moveWhen('system', stateForVerdict),
+    check_completed: moveWhen('system', stateForCheck),
     check_failed: move('system', 'draft'),
+  },
+  check_incomplete: {
+    edit: move('author_roles', 'draft'),
+    start_check: invalid,
+    recheck: move('system', 'checking'),
+    submit: deny('check_incomplete'),
+    ...notInReview,
+    ...systemOnly,
   },
   blocked: {
     edit: move('author_roles', 'draft'),
@@ -185,12 +197,16 @@ const TABLE: Record<AdState, Row> = {
     ...notInReview,
     ...systemOnly,
   },
+  // New Findings after a Rule Pack bump: the re-check result routes through the normal Verdict before any
+  // Review, so an open S1 can never be re-approved.
   needs_re_review: {
     edit: move('author_roles', 'draft'),
     start_check: invalid,
-    recheck: invalid,
-    submit: invalid,
-    ...reviewMoves,
+    recheck: move('system', 'checking'),
+    submit: deny('awaiting_recheck'),
+    approve: deny('awaiting_recheck'),
+    request_changes: deny('awaiting_recheck'),
+    reject: deny('awaiting_recheck'),
     ...systemOnly,
   },
 }

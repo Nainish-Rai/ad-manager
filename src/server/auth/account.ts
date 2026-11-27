@@ -1,13 +1,24 @@
 import { APIError } from 'better-auth/api'
+import { and, eq, gt } from 'drizzle-orm'
 import { headers } from 'next/headers'
 import { z } from 'zod'
 
+import { db } from '../db/client'
+import { invitation, organization } from '../db/schema'
 import type { CommonReason } from '../domain/reasons'
 import { err, ok, type Result } from '../domain/result'
+import { isRole, type Role } from '../domain/roles'
 import { auth } from './auth'
+import { activateOrganization } from './organization'
 
 export type AccountReason =
-  CommonReason | 'email_taken' | 'invalid_credentials' | 'weak_password' | 'organization_not_created'
+  | CommonReason
+  | 'email_taken'
+  | 'invalid_credentials'
+  | 'weak_password'
+  | 'organization_not_created'
+  | 'invitation_invalid'
+  | 'already_in_organization'
 
 export const MIN_PASSWORD_LENGTH = 8
 
@@ -23,6 +34,75 @@ export const signInInput = z.object({ email: z.email(), password: z.string().min
 export type SignInInput = z.infer<typeof signInInput>
 
 export const createOrganizationInput = z.object({ organizationName: z.string().trim().min(1) })
+
+export const signUpWithInvitationInput = z.object({
+  invitationId: z.string().min(1),
+  name: z.string().trim().min(1),
+  password: z.string().min(MIN_PASSWORD_LENGTH),
+})
+export type SignUpWithInvitationInput = z.infer<typeof signUpWithInvitationInput>
+
+export type PendingInvitation = {
+  id: string
+  email: string
+  organizationId: string
+  organizationName: string
+  role: Role
+}
+
+/** A pending, unexpired invitation, for the invitee sign-up page. */
+export async function getInvitation(invitationId: string): Promise<Result<PendingInvitation, AccountReason>> {
+  const rows = await db
+    .select({
+      id: invitation.id,
+      email: invitation.email,
+      role: invitation.role,
+      organizationId: invitation.organizationId,
+      organizationName: organization.name,
+    })
+    .from(invitation)
+    .innerJoin(organization, eq(invitation.organizationId, organization.id))
+    .where(
+      and(
+        eq(invitation.id, invitationId),
+        eq(invitation.status, 'pending'),
+        gt(invitation.expiresAt, new Date()),
+      ),
+    )
+  const row = rows[0]
+  if (!row || !row.role || !isRole(row.role)) return err('invitation_invalid')
+  return ok({ ...row, role: row.role })
+}
+
+/**
+ * An invitee's sign-up: create the account with the invited email and join the inviting Organization with
+ * the invited role. It never creates an Organization.
+ */
+export async function signUpWithInvitation(
+  input: SignUpWithInvitationInput,
+): Promise<Result<{ userId: string }, AccountReason>> {
+  const pending = await getInvitation(input.invitationId)
+  if (!pending.ok) return pending
+  const signUp = await createUser({ name: input.name, email: pending.value.email, password: input.password })
+  if (!signUp.ok) return signUp
+  const joined = await joinOrganization(signUp.value.userId, pending.value)
+  return joined.ok ? signUp : joined
+}
+
+async function joinOrganization(
+  userId: string,
+  pending: PendingInvitation,
+): Promise<Result<true, AccountReason>> {
+  try {
+    await auth.api.addMember({ body: { userId, organizationId: pending.organizationId, role: pending.role } })
+  } catch (error) {
+    if (error instanceof APIError) return err('already_in_organization')
+    throw error
+  }
+  await db.update(invitation).set({ status: 'accepted' }).where(eq(invitation.id, pending.id))
+  await activateOrganization(userId, pending.organizationId)
+  return ok(true)
+}
 
 /** Create an account with email and password, then its Organization with the person as Admin. */
 export async function signUpWithEmail(
@@ -58,13 +138,19 @@ export async function createOrganizationFor(
     const created = await auth.api.createOrganization({
       body: { name: organizationName, slug: slugFor(organizationName), userId },
     })
-    return created ? ok({ organizationId: created.id }) : err('organization_not_created')
+    if (!created) return err('organization_not_created')
+    await activateOrganization(userId, created.id)
+    return ok({ organizationId: created.id })
   } catch {
     return err('organization_not_created')
   }
 }
 
-async function createUser(input: SignUpInput): Promise<Result<{ userId: string }, AccountReason>> {
+async function createUser(input: {
+  name: string
+  email: string
+  password: string
+}): Promise<Result<{ userId: string }, AccountReason>> {
   try {
     const result = await auth.api.signUpEmail({
       body: { name: input.name, email: input.email, password: input.password },
@@ -82,6 +168,9 @@ function reasonForAuthError(error: unknown): AccountReason {
   if (code.includes('ALREADY_EXISTS')) return 'email_taken'
   if (code.includes('PASSWORD_TOO_SHORT') || code.includes('PASSWORD_TOO_LONG')) return 'weak_password'
   if (code.includes('INVALID_EMAIL_OR_PASSWORD')) return 'invalid_credentials'
+  if (code.includes('ALREADY_IN_ORGANIZATION') || code.includes('ORGANIZATION_MEMBERSHIP_LIMIT')) {
+    return 'already_in_organization'
+  }
   return 'invalid_input'
 }
 

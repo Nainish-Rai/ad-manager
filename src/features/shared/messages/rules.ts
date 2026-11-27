@@ -1,9 +1,9 @@
-import type { AdminReason } from '@/server/services/admin'
+import type { RulesReason } from '@/server/services/rules'
 
 import { commonMessages } from './common'
 import type { UserMessage } from './types'
 
-export const adminMessages: Record<AdminReason, UserMessage> = {
+export const rulesMessages: Record<RulesReason, UserMessage> = {
   ...commonMessages,
   rule_change_already_decided: {
     title: 'This Rule change was already decided.',

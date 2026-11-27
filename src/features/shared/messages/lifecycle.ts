@@ -25,6 +25,14 @@ export const lifecycleMessages: Record<LifecycleReason, UserMessage> = {
     title: 'Every Finding needs a Justification before you submit.',
     action: 'Add a Justification to each open Finding.',
   },
+  check_incomplete: {
+    title: 'The last Check could not run every check, so there is no Verdict yet.',
+    action: 'Run the Check again before submitting.',
+  },
+  awaiting_recheck: {
+    title: 'The Rule Packs changed since this Ad was approved.',
+    action: 'Wait for the re-check to finish; it decides whether the Ad goes back to review.',
+  },
   already_submitted: { title: 'This Ad Version is already in review.', action: 'Wait for the Reviewer.' },
   already_approved: {
     title: 'This Ad Version is already Approved.',

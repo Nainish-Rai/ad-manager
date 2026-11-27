@@ -6,6 +6,22 @@ export type Layer = (typeof LAYERS)[number]
 
 export type Verdict = 'compliant_review_pending' | 'non_compliant' | 'blocked'
 
+/**
+ * Whether a Check's Verdict can be trusted. Skipped checkers (missing Product Profile facts, no Destination)
+ * are allowed but shown; a failed checker makes the Check incomplete, and an incomplete Check never reads as
+ * Compliant or Non-compliant (fail closed).
+ */
+export type CheckCompleteness = 'complete' | 'with_skipped_checks' | 'incomplete'
+
+/** A Check's overall outcome: a Verdict, or `incomplete` when a checker failed and nothing blocked. */
+export type CheckVerdict = Verdict | 'incomplete'
+
+/** An S1 blocks even when the Check is incomplete; otherwise a failed checker leaves no Verdict to act on. */
+export function checkVerdictFor(verdict: Verdict, completeness: CheckCompleteness): CheckVerdict {
+  if (verdict === 'blocked') return 'blocked'
+  return completeness === 'incomplete' ? 'incomplete' : verdict
+}
+
 /** Findings the engine is less sure of than this display as S4 (#1, Lifecycle). */
 export const LOW_CONFIDENCE_THRESHOLD = 0.6
 

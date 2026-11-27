@@ -11,6 +11,8 @@ import {
   signOut,
   signUpInput,
   signUpWithEmail,
+  signUpWithInvitation,
+  signUpWithInvitationInput,
 } from '@/server/auth'
 
 import { messages, type UserMessage } from '../shared/messages'
@@ -25,6 +27,18 @@ export async function signUpAction(previous: FormState, formData: FormData): Pro
   if (!result.ok && result.reason !== 'organization_not_created') {
     return { status: 'error', message: messages.account[result.reason] }
   }
+  redirect('/dashboard')
+}
+
+/** An invitee joins the inviting Organization with the invited role; no Organization is created. */
+export async function signUpWithInvitationAction(
+  previous: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const parsed = signUpWithInvitationInput.safeParse(Object.fromEntries(formData))
+  if (!parsed.success) return { status: 'error', message: messages.account.invalid_input }
+  const result = await signUpWithInvitation(parsed.data)
+  if (!result.ok) return { status: 'error', message: messages.account[result.reason] }
   redirect('/dashboard')
 }
 

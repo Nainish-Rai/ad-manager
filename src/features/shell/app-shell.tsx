@@ -8,7 +8,15 @@ import { SidebarNav } from './sidebar-nav'
 
 const ROLE_LABELS: Record<Role, string> = { marketer: 'Marketer', reviewer: 'Reviewer', admin: 'Admin' }
 
-export function AppShell({ actor, children }: { actor: Actor; children: ReactNode }) {
+export function AppShell({
+  actor,
+  isOperator,
+  children,
+}: {
+  actor: Actor
+  isOperator: boolean
+  children: ReactNode
+}) {
   return (
     <div className="flex min-h-dvh">
       <aside className="bg-sidebar flex w-56 shrink-0 flex-col gap-6 border-r px-3 py-4">
@@ -16,7 +24,7 @@ export function AppShell({ actor, children }: { actor: Actor; children: ReactNod
           <p className="text-foreground font-medium">Ad Manager</p>
           <p className="text-muted-foreground truncate text-xs">{actor.organizationName}</p>
         </div>
-        <SidebarNav role={actor.role} />
+        <SidebarNav role={actor.role} isOperator={isOperator} />
         <div className="mt-auto flex flex-col gap-2 px-2.5">
           <div>
             <p className="text-foreground truncate text-sm">{actor.name}</p>

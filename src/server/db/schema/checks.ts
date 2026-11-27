@@ -6,6 +6,7 @@ import { organization, user } from './auth'
 import { createdAt, id } from './columns'
 
 const VERDICTS = ['compliant_review_pending', 'non_compliant', 'blocked'] as const
+const CHECK_VERDICTS = [...VERDICTS, 'incomplete'] as const
 const CHECK_STATES = ['queued', 'running', 'completed', 'completed_with_gaps', 'failed'] as const
 const FINDING_STATES = ['open', 'justified', 'dismissed', 'resolved_by_rewrite', 'superseded'] as const
 
@@ -22,7 +23,7 @@ export const checks = sqliteTable('checks', {
   state: text('state', { enum: CHECK_STATES }).notNull().default('queued'),
   regulatoryVerdict: text('regulatory_verdict', { enum: VERDICTS }),
   platformVerdict: text('platform_verdict', { enum: VERDICTS }),
-  overallVerdict: text('overall_verdict', { enum: VERDICTS }),
+  overallVerdict: text('overall_verdict', { enum: CHECK_VERDICTS }),
   coverage: text('coverage', { mode: 'json' }).$type<unknown[]>(),
   rulePackVersions: text('rule_pack_versions', { mode: 'json' }).$type<Record<string, number>>(),
   model: text('model'),

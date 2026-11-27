@@ -1,7 +1,9 @@
-import type { Result } from '../domain/result'
-import type { Layer, Severity, Verdict } from '../domain/verdict'
+import type { ZodType } from 'zod'
 
-/** What one Check looks at: one Ad Version and its Destination, against the active Rule Packs. */
+import type { Result } from '../domain/result'
+import type { CheckCompleteness, CheckVerdict, Layer, Severity, Verdict } from '../domain/verdict'
+
+/** What one Check looks at: one Ad Version and its Destination, against the active Rules. */
 export type CheckInput = {
   adVersion: {
     id: string
@@ -13,12 +15,17 @@ export type CheckInput = {
     | { status: 'not_provided' }
     | { status: 'unreachable' | 'blocked' | 'no_text' | 'timed_out' }
     | { status: 'scanned'; url: string; text: string; pixels: readonly string[] }
-  productProfile:
-    { status: 'incomplete'; missing: readonly string[] } | { status: 'complete'; facts: ProductProfileFacts }
-  approvedClaims: readonly { id: string; text: string }[]
-  rulePacks: readonly { id: string; authority: 'fda' | 'ftc' | 'meta' | 'google'; version: number }[]
+  /** Facts present so far; a checker uses the facts it needs and skips naming the ones that are missing. */
+  productProfile: { facts: Partial<ProductProfileFacts>; missing: readonly ProductProfileFact[] }
+  /** The active Rules from the selected Rule Packs, with their Policy Flags applied. */
+  rules: readonly CheckRule[]
+  rulePacks: readonly { id: string; authority: Authority; version: number }[]
   policyFlags: Readonly<Record<string, boolean>>
+  /** The Brand's Approved Claims library (#10). Absent until that slice supplies it. */
+  claims?: { approved: readonly ApprovedClaimRef[] }
 }
+
+export type Authority = 'fda' | 'ftc' | 'meta' | 'google'
 
 export type ProductProfileFacts = {
   prescription: boolean
@@ -30,6 +37,22 @@ export type ProductProfileFacts = {
   requiredDisclosures: readonly string[]
   safetyInformation: string
 }
+
+export type ProductProfileFact = keyof ProductProfileFacts
+
+/** One active Rule as checkers see it. `data` holds rule-specific configuration (lexicon patterns, conditions). */
+export type CheckRule = {
+  id: string
+  code: string
+  rulePackId: string
+  authority: Authority
+  layer: Layer
+  severity: Severity
+  citation: { sourceText: string; sourceUrl: string; effectiveDate: string }
+  data: Readonly<Record<string, unknown>>
+}
+
+export type ApprovedClaimRef = { id: string; text: string; sourceDocumentId: string; sourcePage: number }
 
 /** Where in the Ad Version or Destination a Finding points. */
 export type FindingSpan = {
@@ -54,45 +77,57 @@ export type EngineFinding = {
 }
 
 export type SkipReason =
-  'product_profile_incomplete' | 'no_destination' | 'destination_unavailable' | 'no_image_text'
+  | 'product_profile_incomplete'
+  | 'no_destination'
+  | 'destination_unavailable'
+  | 'no_image_text'
+  | 'no_claims_library'
 
 export type CheckerFailure = 'model_unavailable' | 'model_output_invalid' | 'checker_error'
 
 export type CheckerCoverage =
   | { checkerId: string; status: 'ran' }
-  | { checkerId: string; status: 'skipped'; reason: SkipReason }
+  | { checkerId: string; status: 'skipped'; reason: SkipReason; missing?: readonly string[] }
   | { checkerId: string; status: 'failed'; reason: CheckerFailure }
 
-/** "No Findings" is only shown when coverage is complete (#2, section 4). */
+/**
+ * "No Findings" is only shown when `completeness` is complete (#2, section 4). An incomplete Check (a checker
+ * failed) never reads as Compliant: the lifecycle moves the Ad to check_incomplete unless an S1 blocks it.
+ */
 export type CheckResult = {
   findings: readonly EngineFinding[]
   verdicts: Record<Layer, Verdict>
-  overallVerdict: Verdict
+  /** Worse of the Layer Verdicts, or `incomplete` when a checker failed and no S1 was found. */
+  overallVerdict: CheckVerdict
   coverage: readonly CheckerCoverage[]
-  completeness: 'complete' | 'with_gaps'
+  completeness: CheckCompleteness
 }
 
 /** Model access is a parameter so the engine stays pure and tests can inject a mock model. */
 export type StructuredModel = {
   generateStructured<T>(
     task: 'judge',
-    schema: import('zod').ZodType<T>,
+    schema: ZodType<T>,
     input: { system: string; prompt: string },
   ): Promise<Result<T, string>>
 }
 
 export type CheckerContext = { model: StructuredModel }
 
-export type CheckerFindingDraft = Omit<EngineFinding, 'checkerId' | 'layer' | 'displaySeverity'>
+/** A Finding as a checker reports it. `layer` comes from the Rule; it defaults to the checker's layer. */
+export type CheckerFindingDraft = Omit<EngineFinding, 'checkerId' | 'layer' | 'displaySeverity'> & {
+  layer?: Layer
+}
 
 export type CheckerOutcome =
   | { status: 'ran'; findings: readonly CheckerFindingDraft[] }
-  | { status: 'skipped'; reason: SkipReason }
+  | { status: 'skipped'; reason: SkipReason; missing?: readonly string[] }
   | { status: 'failed'; reason: CheckerFailure }
 
 /** One deterministic or model-backed check. Register it in `checkers/index.ts`. */
 export interface Checker {
   id: string
+  /** Default Layer for Findings that don't name one. */
   layer: Layer
   run(input: CheckInput, context: CheckerContext): Promise<CheckerOutcome>
 }

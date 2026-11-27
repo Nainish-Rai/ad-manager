@@ -14,14 +14,17 @@ Requirements: Node 22+ and pnpm 10.
 3. `pnpm dev`, then open http://localhost:3000.
 
 The SQLite database (`local.db` by default) is created and migrated when the server starts. Choose
-**Create an account** and you land on the Dashboard as the Admin of a new Organization.
+**Create an account** and you land on the Dashboard as the Admin of a new Organization. Invitees open
+`/sign-up?invitation=<id>` and join the inviting Organization with the invited role; each person belongs to
+one Organization. The rule-change queue (`/admin`) is global and open only to emails in `OPERATOR_EMAILS`.
 
-| Variable             | Needed for  | Notes                                                  |
-| -------------------- | ----------- | ------------------------------------------------------ |
-| `DATABASE_URL`       | database    | libSQL URL; defaults to `file:local.db`                |
-| `BETTER_AUTH_SECRET` | sign-in     | random string, 32+ characters (`openssl rand -hex 32`) |
-| `BETTER_AUTH_URL`    | sign-in     | defaults to `http://localhost:3000`                    |
-| `MINIMAX_API_KEY`    | AI features | MiniMax OpenAI-compatible API; never logged            |
+| Variable             | Needed for  | Notes                                                     |
+| -------------------- | ----------- | --------------------------------------------------------- |
+| `DATABASE_URL`       | database    | libSQL URL; defaults to `file:local.db`                   |
+| `BETTER_AUTH_SECRET` | sign-in     | random string, 32+ characters (`openssl rand -hex 32`)    |
+| `BETTER_AUTH_URL`    | sign-in     | defaults to `http://localhost:3000`                       |
+| `MINIMAX_API_KEY`    | AI features | MiniMax OpenAI-compatible API; never logged               |
+| `OPERATOR_EMAILS`    | operators   | comma-separated emails allowed into the rule-change queue |
 
 ## Scripts
 
@@ -45,7 +48,7 @@ src/
   app/                    routes only; (app) needs a member of an Organization, (auth) is public
   features/<screen>/      screen components; shared/ holds the async view, message maps and the screen frame
   server/
-    services/             one file per area, one function per user intent, (actor, input) → Result
+    services/             one file per lane (owner issue in each file's header), one function per user intent
     domain/               pure: Result, roles, verdicts, explicit states, the Ad lifecycle table
     compliance/           pure engine: check(input) → CheckResult; checkers/index.ts is the checker list
     ai/                   MiniMax via the AI SDK; models.ts maps each task to a model

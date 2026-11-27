@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "27e8d62b-26c1-47fb-88f8-7a09677366e9",
+  "id": "d7af49da-8cd9-40c8-9844-030cdbd26af5",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "account": {
@@ -258,10 +258,9 @@
         }
       },
       "indexes": {
-        "member_organization_user": {
-          "name": "member_organization_user",
+        "member_user": {
+          "name": "member_user",
           "columns": [
-            "organization_id",
             "user_id"
           ],
           "isUnique": true
@@ -2426,6 +2425,14 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
+        },
+        "data": {
+          "name": "data",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'{}'"
         },
         "created_at": {
           "name": "created_at",

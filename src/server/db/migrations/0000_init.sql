@@ -38,7 +38,7 @@ CREATE TABLE `member` (
 	FOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade
 );
 --> statement-breakpoint
-CREATE UNIQUE INDEX `member_organization_user` ON `member` (`organization_id`,`user_id`);--> statement-breakpoint
+CREATE UNIQUE INDEX `member_user` ON `member` (`user_id`);--> statement-breakpoint
 CREATE TABLE `organization` (
 	`id` text PRIMARY KEY NOT NULL,
 	`name` text NOT NULL,
@@ -332,6 +332,7 @@ CREATE TABLE `rules` (
 	`source_url` text NOT NULL,
 	`effective_date` text NOT NULL,
 	`default_severity` text NOT NULL,
+	`data` text DEFAULT '{}' NOT NULL,
 	`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL,
 	FOREIGN KEY (`rule_pack_id`) REFERENCES `rule_packs`(`id`) ON UPDATE no action ON DELETE no action
 );

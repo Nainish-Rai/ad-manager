@@ -32,6 +32,8 @@ export const rules = sqliteTable('rules', {
   sourceUrl: text('source_url').notNull(),
   effectiveDate: text('effective_date').notNull(),
   defaultSeverity: text('default_severity', { enum: SEVERITIES }).notNull(),
+  /** Rule-specific checker configuration: lexicon patterns, Product Profile conditions. */
+  data: text('data', { mode: 'json' }).$type<Record<string, unknown>>().notNull().default({}),
   createdAt: createdAt(),
 })
 

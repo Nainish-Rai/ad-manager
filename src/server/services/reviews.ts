@@ -5,10 +5,9 @@ import type { CommonReason } from '../domain/reasons'
 import { notImplemented, type Result } from '../domain/result'
 import type { Actor } from '../domain/roles'
 
-/** Reviews with re-authenticated signatures, and Dismissals (#1 stories 48-55). */
+/** Owned by #11: the review queue, re-authenticated signatures and the audit trail. */
 
-export type ReviewsReason =
-  CommonReason | LifecycleReason | 'reauth_failed' | 'missing_comment' | 'missing_dismissal_reason'
+export type ReviewsReason = CommonReason | LifecycleReason | 'reauth_failed' | 'missing_comment'
 
 export const SIGNATURE_MEANING = 'I reviewed this Ad Version and approve it for use.'
 
@@ -38,18 +37,5 @@ export async function rejectAdVersion(
   actor: Actor,
   input: z.infer<typeof rejectAdVersionInput>,
 ): Promise<Result<{ reviewId: string }, ReviewsReason>> {
-  return notImplemented()
-}
-
-/** S1 Findings can be dismissed only as wrong, never accepted as risk. Re-runs the Check. */
-export const dismissFindingInput = z.object({
-  findingId: z.string(),
-  expectedAdVersionId: z.string(),
-  reason: z.string().trim().min(1),
-})
-export async function dismissFinding(
-  actor: Actor,
-  input: z.infer<typeof dismissFindingInput>,
-): Promise<Result<{ dismissalId: string }, ReviewsReason>> {
   return notImplemented()
 }

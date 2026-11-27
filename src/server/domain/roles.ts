@@ -16,5 +16,8 @@ export type Actor = {
   role: Role
 }
 
+/** One of our concierge team, allowed to run the global rule-change queue and Policy Flags. */
+export type Operator = { userId: string; name: string; email: string }
+
 /** A workflow acting without a person (daily ingest, re-checks after a Rule Pack bump). */
 export type SystemActor = { kind: 'system'; workflow: string }

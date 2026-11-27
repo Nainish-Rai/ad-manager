@@ -8,9 +8,11 @@ import { cn } from '@/ui/utils'
 
 import { navigation } from './navigation'
 
-export function SidebarNav({ role }: { role: Role }) {
+export function SidebarNav({ role, isOperator }: { role: Role; isOperator: boolean }) {
   const pathname = usePathname()
-  const items = navigation.filter((item) => !item.roles || item.roles.includes(role))
+  const items = navigation.filter(
+    (item) => (!item.roles || item.roles.includes(role)) && (!item.operatorOnly || isOperator),
+  )
   return (
     <nav aria-label="Main" className="flex flex-col gap-0.5">
       {items.map((item) => {

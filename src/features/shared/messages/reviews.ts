@@ -12,8 +12,4 @@ export const reviewsMessages: Record<ReviewsReason, UserMessage> = {
     title: 'Add a comment so the Marketer knows what to change.',
     action: 'Write a short comment.',
   },
-  missing_dismissal_reason: {
-    title: 'A Dismissal needs a reason.',
-    action: 'Say why this Finding is wrong.',
-  },
 }

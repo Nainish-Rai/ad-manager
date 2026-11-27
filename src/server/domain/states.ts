@@ -3,6 +3,7 @@
 export const AD_STATES = [
   'draft',
   'checking',
+  'check_incomplete',
   'blocked',
   'non_compliant',
   'compliant_review_pending',

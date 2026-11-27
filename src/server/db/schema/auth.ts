@@ -64,7 +64,7 @@ export const organization = sqliteTable('organization', {
   createdAt: createdAt(),
 })
 
-/** A person's membership in an Organization. `role` is a Role: marketer, reviewer or admin. */
+/** A person's membership in an Organization. `role` is a Role. One Organization per person: user_id is unique. */
 export const member = sqliteTable(
   'member',
   {
@@ -78,7 +78,7 @@ export const member = sqliteTable(
     role: text('role').notNull().default('marketer'),
     createdAt: createdAt(),
   },
-  (table) => [uniqueIndex('member_organization_user').on(table.organizationId, table.userId)],
+  (table) => [uniqueIndex('member_user').on(table.userId)],
 )
 
 export const invitation = sqliteTable('invitation', {

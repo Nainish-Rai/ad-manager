@@ -1,6 +1,7 @@
 import type { Role } from '@/server/domain/roles'
 
-export type NavItem = { href: string; label: string; roles?: readonly Role[] }
+/** `operatorOnly` items are for our concierge team (OPERATOR_EMAILS), not any Organization role. */
+export type NavItem = { href: string; label: string; roles?: readonly Role[]; operatorOnly?: true }
 
 /** Sidebar navigation. Append-only: one line per screen. */
 export const navigation: readonly NavItem[] = [
@@ -12,5 +13,5 @@ export const navigation: readonly NavItem[] = [
   { href: '/claims', label: 'Claims' },
   { href: '/settings', label: 'Settings' },
   { href: '/onboarding', label: 'Onboarding' },
-  { href: '/admin', label: 'Rule changes', roles: ['admin'] },
+  { href: '/admin', label: 'Rule changes', operatorOnly: true },
 ]

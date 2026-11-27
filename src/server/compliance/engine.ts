@@ -1,8 +1,10 @@
 import {
+  checkVerdictFor,
   displaySeverity,
   LAYERS,
   verdictForSeverities,
   worseVerdict,
+  type CheckCompleteness,
   type Layer,
   type Verdict,
 } from '../domain/verdict'
@@ -26,13 +28,20 @@ export async function check(input: CheckInput, options: CheckOptions): Promise<C
   const findings = runs.flatMap((run) => run.findings)
   const coverage = runs.map((run) => run.coverage)
   const verdicts = verdictsByLayer(findings)
+  const completeness = completenessOf(coverage)
   return {
     findings,
     verdicts,
-    overallVerdict: worseVerdict(verdicts.regulatory, verdicts.platform),
+    overallVerdict: checkVerdictFor(worseVerdict(verdicts.regulatory, verdicts.platform), completeness),
     coverage,
-    completeness: coverage.every((entry) => entry.status === 'ran') ? 'complete' : 'with_gaps',
+    completeness,
   }
+}
+
+function completenessOf(coverage: readonly CheckerCoverage[]): CheckCompleteness {
+  if (coverage.some((entry) => entry.status === 'failed')) return 'incomplete'
+  if (coverage.some((entry) => entry.status === 'skipped')) return 'with_skipped_checks'
+  return 'complete'
 }
 
 type CheckerRun = { coverage: CheckerCoverage; findings: EngineFinding[] }
@@ -59,7 +68,7 @@ function coverageFor(checkerId: string, outcome: CheckerOutcome): CheckerCoverag
     case 'ran':
       return { checkerId, status: 'ran' }
     case 'skipped':
-      return { checkerId, status: 'skipped', reason: outcome.reason }
+      return { checkerId, status: 'skipped', reason: outcome.reason, missing: outcome.missing }
     case 'failed':
       return { checkerId, status: 'failed', reason: outcome.reason }
   }
@@ -70,7 +79,7 @@ function findingsFor(checker: Checker, outcome: CheckerOutcome): EngineFinding[]
   return outcome.findings.map((draft) => ({
     ...draft,
     checkerId: checker.id,
-    layer: checker.layer,
+    layer: draft.layer ?? checker.layer,
     displaySeverity: displaySeverity(draft.severity, draft.confidence),
   }))
 }

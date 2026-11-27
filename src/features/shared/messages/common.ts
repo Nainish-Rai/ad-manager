@@ -10,6 +10,10 @@ export const commonMessages: Record<CommonReason, UserMessage> = {
     action: 'Create one or ask an Admin to invite you.',
   },
   forbidden_role: { title: 'Your role cannot do this.', action: 'Ask an Admin if you need access.' },
+  not_operator: {
+    title: 'Only our operations team can do this.',
+    action: 'Contact support if you need a Rule change.',
+  },
   not_implemented: { title: 'This is not built yet.', action: 'It arrives in a later release.' },
   invalid_input: {
     title: 'Some fields need attention.',
