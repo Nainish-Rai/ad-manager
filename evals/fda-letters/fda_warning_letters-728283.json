@@ -13,23 +13,17 @@
     {
       "text": "Joi + Blokes",
       "label": "violative",
-      "violationTypes": [
-        "obscured_compounder"
-      ]
+      "violationTypes": ["obscured_compounder"]
     },
     {
       "text": "By utilizing the same bioidentical compound as Ozempic and Wegovy, Blokes can provide a cost-effective alternative.",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "At Blokes, we offer a cost-effective semaglutide option that is bioidentical with more expensive brands.",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     }
   ]
 }

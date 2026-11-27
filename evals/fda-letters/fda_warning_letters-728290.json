@@ -13,16 +13,12 @@
     {
       "text": "…access to the same active ingredient found in Ozempic.",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "FDA Approved Pharmacies",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     }
   ]
 }

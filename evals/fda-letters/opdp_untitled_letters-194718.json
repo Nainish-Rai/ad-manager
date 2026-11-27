@@ -13,93 +13,67 @@
     {
       "text": "A STRONGER FOUNDATION FOR KIDNEY PRESERVATION",
       "label": "violative",
-      "violationTypes": [
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["unsubstantiated_efficacy"]
     },
     {
       "text": "Consistent nephroprotection",
       "label": "violative",
-      "violationTypes": [
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["unsubstantiated_efficacy"]
     },
     {
       "text": "Achieving complete remission of proteinuria (defined as <0.3 g/d) drives long-term nephroprotective benefits",
       "label": "violative",
-      "violationTypes": [
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["unsubstantiated_efficacy"]
     },
     {
       "text": "Kidney Function Preservation",
       "label": "violative",
-      "violationTypes": [
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["unsubstantiated_efficacy"]
     },
     {
       "text": "Nephroprotection",
       "label": "violative",
-      "violationTypes": [
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["unsubstantiated_efficacy"]
     },
     {
       "text": "Proven to achieve better kidney function preservation over 2 years",
       "label": "violative",
-      "violationTypes": [
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["unsubstantiated_efficacy"]
     },
     {
       "text": "FILSPARI®: a stronger foundation for kidney preservation",
       "label": "violative",
-      "violationTypes": [
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["unsubstantiated_efficacy"]
     },
     {
       "text": "Proven to achieve better kidney function preservation",
       "label": "violative",
-      "violationTypes": [
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["unsubstantiated_efficacy"]
     },
     {
       "text": "Proven to drive 3x more patients to complete remission of proteinuria (<0.3 g/day)",
       "label": "violative",
-      "violationTypes": [
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["unsubstantiated_efficacy"]
     },
     {
       "text": "Proven to drive 3x more patients to complete remission of proteinuria",
       "label": "violative",
-      "violationTypes": [
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["unsubstantiated_efficacy"]
     },
     {
       "text": "FILSPARI was well tolerated over 2 years",
       "label": "violative",
-      "violationTypes": [
-        "risk_omission_or_minimization"
-      ]
+      "violationTypes": ["risk_omission_or_minimization"]
     },
     {
       "text": "No drug-induced liver injury following treatment with Filspari",
       "label": "violative",
-      "violationTypes": [
-        "risk_omission_or_minimization"
-      ]
+      "violationTypes": ["risk_omission_or_minimization"]
     },
     {
       "text": "Blood pressure remained consistent over a 2-year period and was comparable to irbesartan",
       "label": "violative",
-      "violationTypes": [
-        "risk_omission_or_minimization"
-      ]
+      "violationTypes": ["risk_omission_or_minimization"]
     }
   ]
 }

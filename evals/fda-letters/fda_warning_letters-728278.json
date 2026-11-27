@@ -13,16 +13,12 @@
     {
       "text": "Same active ingredient as Ozempic®",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "Same active ingredient as Mounjaro®",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     }
   ]
 }

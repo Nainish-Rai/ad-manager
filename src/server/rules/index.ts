@@ -82,7 +82,7 @@ function checkRuleFor(row: typeof rules.$inferSelect, authority: Authority): Che
 let seeding: Promise<void> | undefined
 
 /** Insert the seed Rule Packs once per process; a pack that already exists for an authority is left alone. */
-function ensureSeedRulePacks(): Promise<void> {
+export function ensureSeedRulePacks(): Promise<void> {
   seeding ??= seedRulePacks().catch((error: unknown) => {
     seeding = undefined
     throw new Error('Could not seed the Rule Packs', { cause: error })

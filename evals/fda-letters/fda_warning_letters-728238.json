@@ -13,23 +13,17 @@
     {
       "text": "Same ingredient as Ozempic®",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "Same ingredient as Rybelsus®",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "Same ingredient as Mounjaro®",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     }
   ]
 }

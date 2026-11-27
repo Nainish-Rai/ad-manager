@@ -13,30 +13,22 @@
     {
       "text": "medica weight loss",
       "label": "violative",
-      "violationTypes": [
-        "obscured_compounder"
-      ]
+      "violationTypes": ["obscured_compounder"]
     },
     {
       "text": "Clinical studies and FDA approval support [semaglutide’s] safety and effectiveness….",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "Tirzepatide is FDA-approved….",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "FDA-approved pharmacy.",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     }
   ]
 }

@@ -13,16 +13,12 @@
     {
       "text": "Same active ingredient as Ozempic™ & Wegovy™",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "FDA-licensed 503A Outsourcing Facilities",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     }
   ]
 }

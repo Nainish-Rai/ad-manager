@@ -13,16 +13,12 @@
     {
       "text": "The same active ingredient found in the FDA-approved brand Wegovy®.",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "The same active ingredient found in the FDA-approved brand Zepbound®.",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     }
   ]
 }

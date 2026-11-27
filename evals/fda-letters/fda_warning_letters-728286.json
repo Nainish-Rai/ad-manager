@@ -13,37 +13,27 @@
     {
       "text": "Momentum Health",
       "label": "violative",
-      "violationTypes": [
-        "obscured_compounder"
-      ]
+      "violationTypes": ["obscured_compounder"]
     },
     {
       "text": "Same active ingredient in Mounjaro® and Zepbound™…",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "Same active ingredient in Wegovy® and Ozempic®…",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "Our platform provides seamless access to advanced GLP-1 medications, such as compounded Semaglutide (found in Ozempic® and Wegovy®) and Tirzepatide (found in Mounjaro® and Zepbound™)…",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "Compounded Semaglutide refers to a medication meticulously formulated [sic] FDA-licensed compounding facility….",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     }
   ]
 }

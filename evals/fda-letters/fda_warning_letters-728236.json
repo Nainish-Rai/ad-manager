@@ -13,18 +13,12 @@
     {
       "text": "GLP-1s are clinically proven medications….",
       "label": "violative",
-      "violationTypes": [
-        "unsubstantiated_efficacy",
-        "compounded_sameness"
-      ]
+      "violationTypes": ["unsubstantiated_efficacy", "compounded_sameness"]
     },
     {
       "text": "…clinically proven weight loss.",
       "label": "violative",
-      "violationTypes": [
-        "unsubstantiated_efficacy",
-        "compounded_sameness"
-      ]
+      "violationTypes": ["unsubstantiated_efficacy", "compounded_sameness"]
     }
   ]
 }

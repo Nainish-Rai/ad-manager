@@ -13,23 +13,17 @@
     {
       "text": "AM Rx also offers semaglutide, the active ingredient in Ozempic® and Wegovy®….",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "Semaglutide is the active ingredient in FDA-approved medications like Wegovy and Ozempic….",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "Get affordable semaglutide (main ingredient in Ozempic® & Wegovy®) at an affordable price.",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     }
   ]
 }

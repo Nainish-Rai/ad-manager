@@ -13,61 +13,42 @@
     {
       "text": "Well-Studied Compounded Medications",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness",
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["compounded_sameness", "unsubstantiated_efficacy"]
     },
     {
       "text": "Compounded medications with substantial human clinical evidence—randomized trials, mechanistic studies, and decades of use—though the specific compounded preparation may not itself be FDA-approved.",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness",
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["compounded_sameness", "unsubstantiated_efficacy"]
     },
     {
       "text": "FDA-Approved Compounded Medications",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "Compounded medications whose active ingredient has at least one FDA-approved branded form for the indication described.",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "Explore GLP-1s like Ozempic",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "Yea, seventy-eight dollars a month, for drugs like Ozempic. But are our drugs even legit? No. Our drugs are super [bleep] legit.",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness",
-        "misleading_superiority"
-      ]
+      "violationTypes": ["compounded_sameness", "misleading_superiority"]
     },
     {
       "text": "American made",
       "label": "violative",
-      "violationTypes": [
-        "misleading_superiority"
-      ]
+      "violationTypes": ["misleading_superiority"]
     },
     {
       "text": "farm-to-table drugs",
       "label": "violative",
-      "violationTypes": [
-        "misleading_superiority"
-      ]
+      "violationTypes": ["misleading_superiority"]
     }
   ]
 }

@@ -13,16 +13,12 @@
     {
       "text": "Same ingredients as: Ozempic and Wegovy",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "Same ingredients as: Mounjaro and Zepbound",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     }
   ]
 }

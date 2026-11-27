@@ -13,9 +13,7 @@
     {
       "text": "FDA-approved pharmacy",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     }
   ]
 }

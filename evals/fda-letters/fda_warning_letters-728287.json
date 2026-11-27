@@ -13,9 +13,7 @@
     {
       "text": "The same active ingredient in Ozempic® and Wegovy®",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     }
   ]
 }

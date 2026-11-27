@@ -13,30 +13,22 @@
     {
       "text": "Premium Health",
       "label": "violative",
-      "violationTypes": [
-        "obscured_compounder"
-      ]
+      "violationTypes": ["obscured_compounder"]
     },
     {
       "text": "generic compounded medication",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "Semaglutide (the active ingredient used in Ozempic® and Wegovy®)",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "Tirzepatide (active ingredient used in Mounjaro®)",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     }
   ]
 }

@@ -78,11 +78,12 @@ export async function getPrecedentsForRule(
   actor: Actor,
   input: z.infer<typeof getPrecedentsForRuleInput>,
 ): Promise<PrecedentView[]> {
-  return db
+  const rows = await db
     .select(precedentColumns)
     .from(precedents)
     .where(eq(precedents.ruleId, input.ruleId))
     .orderBy(desc(precedents.issuedOn))
+  return uniqueQuotes(rows)
 }
 
 export async function getFdaLetters(operator: Operator): Promise<FdaLetterView[]> {
@@ -131,7 +132,7 @@ const precedentColumns = {
   product: precedents.product,
 }
 
-/** A quote with several violation types or Rules is stored once per pair; a letter shows it once. */
+/** A quote with several violation types or Rules is stored once per pair; a list shows it once. */
 function uniqueQuotes(rows: PrecedentView[]): PrecedentView[] {
   return [...new Map(rows.map((row) => [row.quotedText, row])).values()]
 }

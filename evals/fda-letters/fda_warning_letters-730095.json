@@ -13,32 +13,22 @@
     {
       "text": "Clinically studied ingredients.",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "Clinically studied to help patients….",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness",
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["compounded_sameness", "unsubstantiated_efficacy"]
     },
     {
       "text": "Proven to lose weight effectively",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness",
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["compounded_sameness", "unsubstantiated_efficacy"]
     },
     {
       "text": "FDA approved pharmacies.",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     }
   ]
 }

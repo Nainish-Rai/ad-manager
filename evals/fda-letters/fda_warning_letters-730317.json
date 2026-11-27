@@ -13,30 +13,22 @@
     {
       "text": "Ready Med Medical Weight Loss Center",
       "label": "violative",
-      "violationTypes": [
-        "obscured_compounder"
-      ]
+      "violationTypes": ["obscured_compounder"]
     },
     {
       "text": "The same active ingredient in Mounjaro® and Zepbound™",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "The same active ingredient in Ozempic® and Rybelsus®",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "FDA licensed compounding facility",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     }
   ]
 }

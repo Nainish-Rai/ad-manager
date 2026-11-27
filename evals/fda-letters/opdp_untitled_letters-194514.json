@@ -13,42 +13,27 @@
     {
       "text": "ALA-3000 Breaks Key Barriers in Ketamine Therapy for TRD",
       "label": "violative",
-      "violationTypes": [
-        "unsubstantiated_efficacy",
-        "misleading_superiority"
-      ]
+      "violationTypes": ["unsubstantiated_efficacy", "misleading_superiority"]
     },
     {
       "text": "Sustained-release profile for weeks without pronounced initial burst or dose dumping effect",
       "label": "violative",
-      "violationTypes": [
-        "unsubstantiated_efficacy",
-        "risk_omission_or_minimization"
-      ]
+      "violationTypes": ["unsubstantiated_efficacy", "risk_omission_or_minimization"]
     },
     {
       "text": "No overall sedative, dissociative, psychosis-like side effects",
       "label": "violative",
-      "violationTypes": [
-        "risk_omission_or_minimization",
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["risk_omission_or_minimization", "unsubstantiated_efficacy"]
     },
     {
       "text": "No sedation, dissociation, psychosis-like effects, or commonly ketamine-reported AEs (e.g., blood pressure elevation, urinary toxicity)",
       "label": "violative",
-      "violationTypes": [
-        "risk_omission_or_minimization",
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["risk_omission_or_minimization", "unsubstantiated_efficacy"]
     },
     {
       "text": "No abuse signals",
       "label": "violative",
-      "violationTypes": [
-        "risk_omission_or_minimization",
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["risk_omission_or_minimization", "unsubstantiated_efficacy"]
     },
     {
       "text": "Potentially eliminates the mandatory ≥2-hour post-dose on-site monitoring required with ketamine therapies.",

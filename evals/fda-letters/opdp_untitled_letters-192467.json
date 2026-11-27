@@ -13,80 +13,57 @@
     {
       "text": "There’s a lot to consider when finding the best CLL [chronic lymphocytic leukemia] treatment for you. Brukinsa brings clarity to your path ahead.",
       "label": "violative",
-      "violationTypes": [
-        "misleading_superiority",
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["misleading_superiority", "unsubstantiated_efficacy"]
     },
     {
       "text": "See your future clearly again,",
       "label": "violative",
-      "violationTypes": [
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["unsubstantiated_efficacy"]
     },
     {
       "text": ". . . CLEARLY BRUKINSA.",
       "label": "violative",
-      "violationTypes": [
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["unsubstantiated_efficacy"]
     },
     {
       "text": "see their futures clearly",
       "label": "violative",
-      "violationTypes": [
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["unsubstantiated_efficacy"]
     },
     {
       "text": "finding the best CLL treatment",
       "label": "violative",
-      "violationTypes": [
-        "misleading_superiority"
-      ]
+      "violationTypes": ["misleading_superiority"]
     },
     {
       "text": "Cardiac complications concern me",
       "label": "violative",
-      "violationTypes": [
-        "misleading_superiority"
-      ]
+      "violationTypes": ["misleading_superiority"]
     },
     {
       "text": "Am I on the right treatment for me?",
       "label": "violative",
-      "violationTypes": [
-        "misleading_superiority"
-      ]
+      "violationTypes": ["misleading_superiority"]
     },
     {
       "text": "the only BTKi [Bruton’s tyrosine kinase inhibitor] proven superior to both another BTKi and to chemotherapy.",
       "label": "violative",
-      "violationTypes": [
-        "misleading_superiority"
-      ]
+      "violationTypes": ["misleading_superiority"]
     },
     {
       "text": "And Brukinsa had low rates of cardiovascular events including afib [atrial fibrillation],",
       "label": "violative",
-      "violationTypes": [
-        "misleading_superiority"
-      ]
+      "violationTypes": ["misleading_superiority"]
     },
     {
       "text": "Cardiovascular side effects ~2 years: 10% BRUKINSA vs 6% BR [bendamustine + rituximab] (grade 1-2); 21% BRUKINSA vs 30% ibrutinib (overall). Rate of atrial fibrillation (all grades): 3% BRUKINSA and BR (~2 years) 7% BRUKINSA vs 17% ibrutinib (42.5 months).",
       "label": "violative",
-      "violationTypes": [
-        "misleading_superiority"
-      ]
+      "violationTypes": ["misleading_superiority"]
     },
     {
       "text": "might do better with Brukinsa.",
       "label": "violative",
-      "violationTypes": [
-        "misleading_superiority"
-      ]
+      "violationTypes": ["misleading_superiority"]
     }
   ]
 }

@@ -13,39 +13,27 @@
     {
       "text": "Compounded semaglutide combines the FDA approved active ingredient semaglutide with a body safe vitamin such as B12.",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "Compounded semaglutide & tirzepatide offers the same results but at a fraction of the cost of brand names such as Ozempic, Mounjaro & Wegovy.",
       "label": "violative",
-      "violationTypes": [
-        "risk_omission_or_minimization",
-        "unsubstantiated_efficacy",
-        "compounded_sameness"
-      ]
+      "violationTypes": ["risk_omission_or_minimization", "unsubstantiated_efficacy", "compounded_sameness"]
     },
     {
       "text": "Semaglutide & Tirzepatide is the active ingredient used in FDA-Approved weekly injection Wegovy® and Mounjaro….",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "[a]n FDA approved, regulated & sterile compounding pharmacy mixes the formula based on the medical providers [sic] prescription",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "[o]ur compounding pharmacies are all FDA approved....",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     }
   ]
 }

@@ -13,16 +13,12 @@
     {
       "text": "Ozempic, Mounjaro, and Wegovy contain the same active ingredients as our compounded versions (semaglutide and tirzepatide).",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     },
     {
       "text": "All our treatments use FDA-approved active ingredients….",
       "label": "violative",
-      "violationTypes": [
-        "compounded_sameness"
-      ]
+      "violationTypes": ["compounded_sameness"]
     }
   ]
 }

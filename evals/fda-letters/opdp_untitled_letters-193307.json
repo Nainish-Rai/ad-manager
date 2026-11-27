@@ -13,38 +13,27 @@
     {
       "text": "The energy transfer generates reactive singlet oxygen which selectively destroys the cancer cells with … a diameter of up to 1.2cm.",
       "label": "violative",
-      "violationTypes": [
-        "unsubstantiated_efficacy",
-        "risk_omission_or_minimization"
-      ]
+      "violationTypes": ["unsubstantiated_efficacy", "risk_omission_or_minimization"]
     },
     {
       "text": "…selectively destroys the cancer cells with … a diameter of up to 1.2cm",
       "label": "violative",
-      "violationTypes": [
-        "risk_omission_or_minimization"
-      ]
+      "violationTypes": ["risk_omission_or_minimization"]
     },
     {
       "text": "Following photodynamic therapy. Debridement may be performed if residual tumor remains",
       "label": "violative",
-      "violationTypes": [
-        "risk_omission_or_minimization"
-      ]
+      "violationTypes": ["risk_omission_or_minimization"]
     },
     {
       "text": "Photodynamic therapy is proven to boost anti-tumor immunity and improves tumor cell immunogenicity, essentially training the body to attack the invading cancer.",
       "label": "violative",
-      "violationTypes": [
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["unsubstantiated_efficacy"]
     },
     {
       "text": "Systemic Neutrophilia, Acute Phase Reactants, Inflammatory Cytokines, T- Cells*” with footnote “*“Combination of photodynamic therapy (PDT) and anti-tumor immunity in cancer therapy,” Journal of Pharmaceutical Investigation, 2 December 2017",
       "label": "violative",
-      "violationTypes": [
-        "unsubstantiated_efficacy"
-      ]
+      "violationTypes": ["unsubstantiated_efficacy"]
     }
   ]
 }

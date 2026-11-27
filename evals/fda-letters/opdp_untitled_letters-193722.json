@@ -13,23 +13,17 @@
     {
       "text": "The one thing I love about the TOBI Podhaler is when I am running late, I can do it on the way to school in the car.",
       "label": "violative",
-      "violationTypes": [
-        "risk_omission_or_minimization"
-      ]
+      "violationTypes": ["risk_omission_or_minimization"]
     },
     {
       "text": "My favorite things about the TOBI Podhaler are how portable it is, how quick it is to use, and how you can use it anywhere.",
       "label": "violative",
-      "violationTypes": [
-        "risk_omission_or_minimization"
-      ]
+      "violationTypes": ["risk_omission_or_minimization"]
     },
     {
       "text": "We have used it on vacation, in the car, and while running out of the door on the way to school.",
       "label": "violative",
-      "violationTypes": [
-        "risk_omission_or_minimization"
-      ]
+      "violationTypes": ["risk_omission_or_minimization"]
     }
   ]
 }
