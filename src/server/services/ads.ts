@@ -23,7 +23,7 @@ import { err, ok, type Result } from '../domain/result'
 import type { Actor, SystemActor } from '../domain/roles'
 import type { AdState } from '../domain/states'
 import type { CheckVerdict } from '../domain/verdict'
-import { checkModel, getCheckInput, type CheckSubject } from './ads-check'
+import { getCheckRun, type CheckSubject } from './ads-check'
 import { fieldsOverLimit, groupsMissingFields, normalizeFields } from './ads-fields'
 
 /** Owned by #5: the Ad editor, lifecycle services, Quick Check and the full Check on submit. */
@@ -100,6 +100,8 @@ export const editAdInput = z.object({
 export async function editAd(
   actor: Actor,
   input: z.infer<typeof editAdInput>,
+  /** Applying a Rewrite (#12) records where the Ad Version came from; the editor's own saves are manual. */
+  provenance: { origin: 'manual' | 'rewrite' } = { origin: 'manual' },
 ): Promise<Result<{ adVersionId: string }, AdsReason>> {
   const current = await getCurrent(actor, input.adId, input.expectedAdVersionId)
   if (!current.ok) return current
@@ -116,7 +118,7 @@ export async function editAd(
           organizationId: actor.organizationId,
           adId: ad.id,
           versionNumber: ad.currentVersionNumber + 1,
-          origin: 'manual',
+          origin: provenance.origin,
           fields: normalizeFields(ad.channel, input.fields),
           imagePath: version.imagePath,
           destinationUrl: input.destinationUrl ?? null,
@@ -454,8 +456,8 @@ async function runEngine(
   destination: 'scan' | 'skip',
 ): Promise<Result<CheckResult, AdsReason>> {
   try {
-    const input = await getCheckInput(subject, { destination })
-    return ok(await check(input, { model: checkModel }))
+    const run = await getCheckRun(subject, { destination })
+    return ok(await check(run.input, run.options))
   } catch (error) {
     console.error('Check failed for Ad Version', subject.adVersion.id, error)
     return err('check_failed')
