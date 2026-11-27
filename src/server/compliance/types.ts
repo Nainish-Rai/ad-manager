@@ -63,7 +63,22 @@ export type CheckRule = {
   data: Readonly<Record<string, unknown>>
 }
 
-export type ApprovedClaimRef = { id: string; text: string; sourceDocumentId: string; sourcePage: number }
+export type ApprovedClaimRef = {
+  id: string
+  text: string
+  sourceDocumentId: string
+  sourcePage: number
+  /** Shown with a match so a Reviewer sees which document supports a Claim (#10). */
+  sourceDocumentTitle?: string
+}
+
+/** The Approved Claims nearest to one text, most similar first. `similarity` is cosine similarity in [-1, 1]. */
+export type ClaimCandidate = { approvedClaim: ApprovedClaimRef; similarity: number }
+
+/** Vector search over the Brand's Approved Claims, supplied by the service layer (#10). */
+export type ClaimSearch = {
+  findSimilar(texts: readonly string[], limit: number): Promise<Result<ClaimCandidate[][], string>>
+}
 
 /** Where in the Ad Version or Destination a Finding points. */
 export type FindingSpan = {
@@ -142,7 +157,11 @@ export type StructuredModel = {
   modelIdFor?(task: 'judge'): string
 }
 
-export type CheckerContext = { model: StructuredModel }
+export type CheckerContext = {
+  model: StructuredModel
+  /** Without it, the claims checker compares each Claim against the whole (small) library. */
+  claimSearch?: ClaimSearch
+}
 
 /** A Finding as a checker reports it. `layer` comes from the Rule; it defaults to the checker's layer. */
 export type CheckerFindingDraft = Omit<EngineFinding, 'checkerId' | 'layer' | 'displaySeverity'> & {
