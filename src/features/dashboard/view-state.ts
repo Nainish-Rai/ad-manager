@@ -3,6 +3,7 @@ import type { Actor } from '@/server/domain/roles'
 import { AD_STATES, type AdState } from '@/server/domain/states'
 import { getAdList, type AdListItem } from '@/server/services/ads-queries'
 import { getBrands } from '@/server/services/brands'
+import { getOnboarding } from '@/server/services/onboarding'
 import { getRadar, type RadarUpdateView } from '@/server/services/radar'
 import { getReviewQueue } from '@/server/services/reviews-queries'
 
@@ -27,6 +28,8 @@ export type DashboardView = {
   /** Read separately so a Radar failure leaves the Ad counts on screen. */
   updates: { status: 'ready'; recent: readonly RadarUpdateView[]; affecting: number } | { status: 'failed' }
   canWriteAds: boolean
+  /** Sign-up's site scan already creates a Brand and an Ad, so an Admin still mid-onboarding is pointed back. */
+  onboarding: { status: 'not_shown' } | { status: 'unfinished' }
 }
 
 /** Empty means a brand-new Organization: no Brand and no Ad yet, so onboarding comes first. */
@@ -41,7 +44,11 @@ export async function dashboardState(): Promise<DashboardState> {
   if (!list.ok) return { state: { status: 'error', message: messages.ads[list.reason] }, canOnboard }
   if (!brands.ok) return { state: { status: 'error', message: messages.brands[brands.reason] }, canOnboard }
   if (list.value.length === 0 && brands.value.length === 0) return { state: { status: 'empty' }, canOnboard }
-  const [reviews, updates] = await Promise.all([getReviews(actor.value, list.value), getUpdates(actor.value)])
+  const [reviews, updates, onboarding] = await Promise.all([
+    getReviews(actor.value, list.value),
+    getUpdates(actor.value),
+    getOnboardingStatus(actor.value),
+  ])
   if (reviews.status === 'failed') {
     return { state: { status: 'error', message: messages.reviews[reviews.reason] }, canOnboard }
   }
@@ -54,6 +61,7 @@ export async function dashboardState(): Promise<DashboardState> {
         reviews: reviews.view,
         updates,
         canWriteAds: actor.value.role === 'marketer' || actor.value.role === 'admin',
+        onboarding,
       },
     },
     canOnboard,
@@ -104,4 +112,10 @@ async function getUpdates(actor: Actor): Promise<DashboardView['updates']> {
     console.error('Dashboard: reading the Radar failed', error)
     return { status: 'failed' }
   }
+}
+
+async function getOnboardingStatus(actor: Actor): Promise<DashboardView['onboarding']> {
+  if (actor.role !== 'admin') return { status: 'not_shown' }
+  const onboarding = await getOnboarding(actor)
+  return onboarding.ok && !onboarding.value.finished ? { status: 'unfinished' } : { status: 'not_shown' }
 }

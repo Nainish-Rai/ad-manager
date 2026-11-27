@@ -56,6 +56,7 @@ export function DashboardScreen({
 function Overview({ view }: { view: DashboardView }) {
   return (
     <div className="flex flex-col gap-8">
+      {view.onboarding.status === 'unfinished' ? <ContinueOnboarding /> : null}
       <section aria-label="Needs attention" className="grid gap-3 sm:grid-cols-3">
         <StatTile href="/ads" label="Ads" count={view.totalAds} zero="No Ads yet" />
         {view.reviews.status === 'ready' ? (
@@ -81,6 +82,23 @@ function Overview({ view }: { view: DashboardView }) {
       <AdsByState view={view} />
       <RecentUpdates updates={view.updates} />
     </div>
+  )
+}
+
+function ContinueOnboarding() {
+  return (
+    <Card className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <div className="flex flex-col gap-0.5">
+        <span className="text-foreground font-medium">Finish setting up your Organization</span>
+        <span className="text-muted-foreground text-sm">
+          Confirm the Product Profile, add Approved Claims, invite a Reviewer and choose what the Radar
+          watches.
+        </span>
+      </div>
+      <Button nativeButton={false} render={<Link href="/onboarding" />}>
+        Continue onboarding
+      </Button>
+    </Card>
   )
 }
 
