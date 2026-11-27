@@ -143,10 +143,19 @@ Each rewrite must make the same kind of offer but break none of these wording ru
 ${COMPLIANT_WORDING_RULES.map((rule) => `- ${rule}`).join('\n')}
 
 Rules the rewrite must not break:
-${wordingRules().join('\n')}
+${ruleTitles().join('\n')}
 
 Give a confidence from 0 to 1 that the rewrite breaks none of the rules, and a one-sentence rationale.
 Answer with one entry in "rewrites" per claim, echoing its key.`
+}
+
+/** Titles only: with the full judge guidance the rewrite prompt regularly ran past the model's timeout. */
+function ruleTitles(): string[] {
+  return SEED_RULE_PACKS.flatMap((pack) =>
+    pack.rules.flatMap((rule) =>
+      rule.data.check === WORDING_RULE_CHECK ? [`- ${rule.code}: ${rule.title}`] : [],
+    ),
+  )
 }
 
 function wordingRules(): string[] {
