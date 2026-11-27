@@ -1,5 +1,7 @@
 import type { Checker } from '../types'
 import { createDestinationPageTextChecker, destinationPixelChecker } from './destination'
+import { judgeChecker } from './judge'
+import { lexiconChecker } from './lexicon'
 
 /**
  * Every registered checker, in run order: deterministic checkers first, the LLM judge last.
@@ -9,4 +11,6 @@ export const checkers: readonly Checker[] = [
   // one checker per line
   destinationPixelChecker,
   createDestinationPageTextChecker(() => checkers),
+  lexiconChecker,
+  judgeChecker,
 ]
