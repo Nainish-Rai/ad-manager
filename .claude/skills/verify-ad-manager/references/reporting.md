@@ -23,7 +23,7 @@ Run `<run-id>` · commit `<sha>` on `<branch>` · variants: seeded, AI down · <
 | --- | --- | --- | --- |
 | Blocked submit refused with `blocked` copy | marketer | PASS | J2 step 3; DB: Ad state Blocked |
 | stale_version offers reload | marketer | FAIL | Second tab saved silently; no reload offered |
-| Destination timed out | marketer | NOT RUN | No timeout fixture until #26 |
+| Destination timed out | marketer | NOT RUN | Destination scan not built yet |
 
 **Failures:** <one line each: observed vs expected, steps to reproduce>
 **Not covered:** <states left NOT RUN or BLOCKED and why>

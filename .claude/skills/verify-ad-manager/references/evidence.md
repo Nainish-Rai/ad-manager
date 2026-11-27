@@ -43,13 +43,21 @@ Read the run's copy only, read-only:
 
 ```sh
 q() { sqlite3 -readonly -header "$DB" "$1" | tee -a "$EVID/db/$2.txt"; }
-q "select id, state from ads order by updated_at desc limit 5;" ads-blocked
+q "select id, state, current_version_number from ads order by updated_at desc limit 5;" ads-blocked
 q "select count(*) from ad_versions where ad_id = '<id>';" rewrites-applied
-q "select actor_id, action, created_at from audit_log where entity_id = '<id>' order by created_at;" review-approved
+q "select actor_id, action, created_at from audit_log where subject_id = '<id>' order by created_at;" review-approved
 ```
 
-Table and column names above are guesses until #3 merges: confirm with
-`sqlite3 -readonly "$DB" .tables` and `.schema <table>` and fix this file once.
+Tables (from `src/server/db/schema/`): Better Auth's `user`, `session`,
+`account`, `member`, `invitation`, `organization`; `brands`,
+`product_profiles`, `source_documents`, `approved_claims`; `briefs`, `ads`,
+`ad_versions` (`fields` is JSON); `checks`, `findings`, `dismissals`,
+`justifications`; `reviews`; `rule_packs`, `rules`, `precedents`,
+`policy_flags`, `organization_rule_packs`; `regulatory_updates`,
+`rule_changes`, `radar_watches`; `exports`; `audit_log` (`subject_type`,
+`subject_id`, `actor_id`), `habit_events`, `notifications`; `workflow_steps`.
+Timestamps are integer milliseconds. When a slice adds a table, check
+`sqlite3 -readonly "$DB" .tables` and `.schema <table>` and update this list.
 Readback proves persistence: reload the page too, and check both agree. Never
 write to the DB to create a state; drive it through the UI or the seed.
 
@@ -67,7 +75,7 @@ report body:
 | ads-editor | Blocked submit refused | marketer | J2 step 3 | PASS | screens/ads-blocked.png, db/ads-blocked.txt |
 | ads-editor | stale_version two tabs | marketer | tab new | FAIL | screens/ads-stale.png: saved silently, no reload offer |
 | rules-findings | judge skipped coverage note | marketer | AI-down run | BLOCKED | AI-down launch failed, see app.log |
-| destination | timed out | marketer | — | NOT RUN | no timeout fixture before #26 |
+| destination | timed out | marketer | — | NOT RUN | Destination scan not built yet |
 ```
 
 - **PASS**: every expectation held, evidence listed.

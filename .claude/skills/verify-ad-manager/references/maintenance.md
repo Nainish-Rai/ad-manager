@@ -26,9 +26,8 @@ Commit skill changes on a branch with a PR; never push to main.
 
 ## Periodically
 
-- When #3 and #26 merge: fill the placeholder table in [Setup](setup.md), confirm
-  table names in [Evidence](evidence.md), replace guessed routes in feature files
-  with real ones.
+- When a slice adds routes or tables: replace guessed routes in feature files
+  with real ones and update the table list in [Evidence](evidence.md).
 - When routes, sign-in or seed change: re-read each feature file against the
   source and the seed, fix drift.
 - Prune: delete ledger rows whose cause was fixed in the harness, and lines that

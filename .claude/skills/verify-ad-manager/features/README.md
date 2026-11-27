@@ -28,8 +28,9 @@ not a checklist to run in full.
 | [Theme](theme.md) | #24 | every screen | NOT RUN |
 | [Eval labeling](eval-labeling.md) | #25 | `/admin` | NOT RUN |
 
-Sub-routes (`/<id>`) are expected shapes; confirm against `src/app/` when the
-slice lands and correct the file.
+Sub-routes (`/<id>`) are expected shapes: on the F0 foundation only the
+top-level pages exist. Confirm against `src/app/` when the slice lands and
+correct the file. Seeded ids for `<id>` are in `run.json` under `fixtures`.
 
 **Last live result** is history, not a verdict on new source. Every changed
 state starts NOT RUN until this run's evidence proves it. One narrow run
