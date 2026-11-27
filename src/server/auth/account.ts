@@ -22,11 +22,21 @@ export type AccountReason =
 
 export const MIN_PASSWORD_LENGTH = 8
 
+/** A company website as typed: `acme.com` is read as `https://acme.com`. */
+export const websiteInput = z
+  .string()
+  .trim()
+  .min(1)
+  .transform((value) => (/^https?:\/\//i.test(value) ? value : `https://${value}`))
+  .pipe(z.url({ protocol: /^https?$/ }))
+
 export const signUpInput = z.object({
-  name: z.string().trim().min(1),
+  /** Optional: sign-up asks only email, password, Organization name and website (#14); defaults from the email. */
+  name: z.string().trim().min(1).optional(),
   email: z.email(),
   password: z.string().min(MIN_PASSWORD_LENGTH),
   organizationName: z.string().trim().min(1),
+  website: websiteInput,
 })
 export type SignUpInput = z.infer<typeof signUpInput>
 
@@ -108,9 +118,11 @@ async function joinOrganization(
 export async function signUpWithEmail(
   input: SignUpInput,
 ): Promise<Result<{ userId: string }, AccountReason>> {
-  const signUp = await createUser(input)
+  const signUp = await createUser({ ...input, name: input.name ?? nameFromEmail(input.email) })
   if (!signUp.ok) return signUp
-  const created = await createOrganizationFor(signUp.value.userId, input.organizationName)
+  const created = await createOrganizationFor(signUp.value.userId, input.organizationName, {
+    website: input.website,
+  })
   return created.ok ? signUp : err('organization_not_created')
 }
 
@@ -133,10 +145,11 @@ export async function signOut(): Promise<void> {
 export async function createOrganizationFor(
   userId: string,
   organizationName: string,
+  metadata?: OrganizationMetadata,
 ): Promise<Result<{ organizationId: string }, AccountReason>> {
   try {
     const created = await auth.api.createOrganization({
-      body: { name: organizationName, slug: slugFor(organizationName), userId },
+      body: { name: organizationName, slug: slugFor(organizationName), userId, metadata },
     })
     if (!created) return err('organization_not_created')
     await activateOrganization(userId, created.id)
@@ -172,6 +185,13 @@ function reasonForAuthError(error: unknown): AccountReason {
     return 'already_in_organization'
   }
   return 'invalid_input'
+}
+
+/** What sign-up records on the Organization: the company website onboarding scans first (#14). */
+export type OrganizationMetadata = { website: string }
+
+function nameFromEmail(email: string): string {
+  return email.split('@')[0] || email
 }
 
 function slugFor(name: string): string {
