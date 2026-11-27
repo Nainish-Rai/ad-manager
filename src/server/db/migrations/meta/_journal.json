@@ -57,6 +57,13 @@
       "when": 1795815861039,
       "tag": "0007_eval_examples",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1795816050745,
+      "tag": "0008_rule_change_queue",
+      "breakpoints": true
     }
   ]
 }

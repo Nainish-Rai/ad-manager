@@ -9,6 +9,7 @@ import {
   type REGULATORY_SOURCES,
 } from '../db/schema'
 import { err, ok, type Result } from '../domain/result'
+import { draftPendingRuleChanges } from '../rules/drafting'
 import { clusterRecentUpdates } from './cluster'
 import { ingestFdaSource, type FdaSource } from './sources/fda'
 import {
@@ -160,6 +161,13 @@ export async function executeIngestRun(runId: string): Promise<IngestRunSummary>
     )
     const summary = await summarizePendingUpdates()
     const clustered = await clusterRecentUpdates(context.now)
+    // #18: AI drafts Rule changes from the new updates for our operator's queue; a failure never fails the run.
+    await draftPendingRuleChanges().catch((error: unknown) =>
+      console.error(
+        '[regulatory ingest] drafting Rule changes failed:',
+        error instanceof Error ? error.message : error,
+      ),
+    )
     const failedFeeds = feeds.filter((feed) => feed.outcome.status === 'failed').length
     await db
       .update(regulatoryIngestRuns)

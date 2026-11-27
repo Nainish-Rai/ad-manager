@@ -15,6 +15,7 @@ import {
   habitEvents,
   justifications,
   reviews,
+  rules,
   workflowSteps,
 } from '../db/schema'
 import { transition, type AdEvent, type LifecycleActor, type LifecycleReason } from '../domain/lifecycle'
@@ -735,4 +736,175 @@ async function getStepResult<T>(idempotencyKey: string): Promise<T | undefined> 
 
 async function saveStep(idempotencyKey: string, step: string, result: unknown): Promise<void> {
   await db.insert(workflowSteps).values({ idempotencyKey, step, result }).onConflictDoNothing()
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// Re-check of Approved Ads after a Rule Pack bump (#18)
+
+export type NewFinding = { ruleCode: string; text: string }
+
+export const findNewFindingsInput = z.object({ adVersionId: z.string(), ruleCodes: z.array(z.string()) })
+/**
+ * Runs today's Rules over an Ad Version without saving a Check, and returns the Findings its last full Check
+ * did not have. Only S1–S3 count (they change the Verdict) and, when `ruleCodes` is not empty, only Findings
+ * on those Rules, so LLM judge noise on unchanged Rules never flags an Ad.
+ */
+export async function findNewFindings(
+  actor: SystemActor,
+  input: z.infer<typeof findNewFindingsInput>,
+): Promise<Result<{ newFindings: NewFinding[] }, AdsReason>> {
+  const found = await getAdVersionForSystem(input.adVersionId)
+  if (!found) return err('not_found')
+  const result = await runEngine(subjectOf(found), 'skip')
+  if (!result.ok) return result
+  const latest = await getLatestFullCheck(found.version.id)
+  const prior = latest
+    ? await db
+        .select({ ruleId: findings.ruleId, span: findings.span })
+        .from(findings)
+        .where(eq(findings.checkId, latest.id))
+    : []
+  const current = result.value.findings
+    .filter((finding) => finding.displaySeverity !== 'S4')
+    .map((finding) => ({ ruleId: finding.ruleId, span: finding.span as Record<string, unknown> }))
+  const codeOf = await getRuleCodes([...prior, ...current].map((finding) => finding.ruleId))
+  const keyOf = (finding: { ruleId: string; span: Record<string, unknown> }) =>
+    `${codeOf.get(finding.ruleId) ?? finding.ruleId}|${spanText(finding.span).toLowerCase()}`
+  const seen = new Set(prior.map(keyOf))
+  const watched = new Set(input.ruleCodes)
+  const newFindings = current
+    .filter((finding) => !seen.has(keyOf(finding)))
+    .map((finding) => ({
+      ruleCode: codeOf.get(finding.ruleId) ?? finding.ruleId,
+      text: spanText(finding.span),
+    }))
+    .filter((finding) => watched.size === 0 || watched.has(finding.ruleCode))
+  return ok({ newFindings: [...new Map(newFindings.map((f) => [`${f.ruleCode}|${f.text}`, f])).values()] })
+}
+
+export const flagForReReviewInput = z.object({
+  adId: z.string(),
+  expectedAdVersionId: z.string(),
+  newFindings: z.array(z.object({ ruleCode: z.string(), text: z.string() })),
+  details: z.record(z.string(), z.unknown()),
+})
+/** Moves an Approved Ad to Needs re-review (lifecycle `flag_re_review`), recording the new Findings. */
+export async function flagForReReview(
+  actor: SystemActor,
+  input: z.infer<typeof flagForReReviewInput>,
+): Promise<Result<{ adId: string }, AdsReason>> {
+  const found = await getAdWithCurrentVersionForSystem(input.adId)
+  if (!found) return err('not_found')
+  if (found.version.id !== input.expectedAdVersionId) return err('stale_version')
+  const next = transition(lifecycleAd(found.ad, found.version), { type: 'flag_re_review' }, SYSTEM)
+  if (!next.ok) return next
+  return db.transaction(async (tx) => {
+    const moved = await moveAd(tx, found.ad, next.value, { nextVersion: false })
+    if (!moved) return err('stale_version')
+    await recordAuditEntry(
+      tx,
+      { kind: 'system', organizationId: found.ad.organizationId },
+      {
+        action: 'flag_re_review',
+        subject: { type: 'ad', id: found.ad.id },
+        details: {
+          adVersionId: found.version.id,
+          toState: next.value,
+          newFindings: input.newFindings,
+          workflow: actor.workflow,
+          ...input.details,
+        },
+      },
+    )
+    return ok({ adId: found.ad.id })
+  })
+}
+
+export const startSystemRecheckInput = z.object({
+  adId: z.string(),
+  expectedAdVersionId: z.string(),
+  idempotencyKey: z.string(),
+})
+/**
+ * The system re-check of an Ad in Needs re-review: queues a full Check whose result routes the Ad through
+ * the normal Verdict. The caller runs it with `runFullCheck`. A repeated key returns the first queued Check.
+ */
+export async function startSystemRecheck(
+  actor: SystemActor,
+  input: z.infer<typeof startSystemRecheckInput>,
+): Promise<Result<{ check: QueuedCheck }, AdsReason>> {
+  const stepKey = `system-recheck:${input.idempotencyKey}`
+  const replay = await getStepResult<{ check: QueuedCheck }>(stepKey)
+  if (replay) return ok(replay)
+  const found = await getAdWithCurrentVersionForSystem(input.adId)
+  if (!found) return err('not_found')
+  if (found.version.id !== input.expectedAdVersionId) return err('stale_version')
+  const next = transition(lifecycleAd(found.ad, found.version), { type: 'recheck' }, SYSTEM)
+  if (!next.ok) return next
+  const result = await db.transaction(async (tx) => {
+    const moved = await moveAd(tx, found.ad, next.value, { nextVersion: false })
+    if (!moved) return err('stale_version' as const)
+    const queued = await queueCheck(tx, found.ad.organizationId, found.version.id, stepKey)
+    await recordAuditEntry(
+      tx,
+      { kind: 'system', organizationId: found.ad.organizationId },
+      {
+        action: 'recheck',
+        subject: { type: 'ad', id: found.ad.id },
+        details: { adVersionId: found.version.id, checkId: queued.checkId, workflow: actor.workflow },
+      },
+    )
+    return ok({ check: queued })
+  })
+  if (result.ok) await saveStep(stepKey, 'system_recheck', result.value)
+  return result
+}
+
+function subjectOf({ ad, version }: Current): CheckSubject {
+  return {
+    organizationId: ad.organizationId,
+    brandId: ad.brandId,
+    adVersion: {
+      id: version.id,
+      channel: ad.channel,
+      fields: version.fields,
+      imagePath: version.imagePath,
+      destinationUrl: version.destinationUrl,
+    },
+  }
+}
+
+async function getAdVersionForSystem(adVersionId: string): Promise<Current | undefined> {
+  const [row] = await db
+    .select({ ad: ads, version: adVersions })
+    .from(adVersions)
+    .innerJoin(ads, eq(ads.id, adVersions.adId))
+    .where(eq(adVersions.id, adVersionId))
+  return row
+}
+
+async function getAdWithCurrentVersionForSystem(adId: string): Promise<Current | undefined> {
+  const [row] = await db
+    .select({ ad: ads, version: adVersions })
+    .from(ads)
+    .innerJoin(
+      adVersions,
+      and(eq(adVersions.adId, ads.id), eq(adVersions.versionNumber, ads.currentVersionNumber)),
+    )
+    .where(eq(ads.id, adId))
+  return row
+}
+
+async function getRuleCodes(ruleIds: string[]): Promise<Map<string, string>> {
+  const unique = [...new Set(ruleIds)]
+  if (unique.length === 0) return new Map()
+  const rows = await db
+    .select({ id: rules.id, code: rules.code })
+    .from(rules)
+    .where(inArray(rules.id, unique))
+  return new Map(rows.map((row) => [row.id, row.code]))
+}
+
+function spanText(span: Record<string, unknown>): string {
+  return typeof span.text === 'string' ? span.text.trim() : ''
 }
