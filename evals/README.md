@@ -33,3 +33,30 @@ violation types FDA cited, from the fixed taxonomy in `src/server/domain/violati
 Quotes the model returned that do not appear word for word in the letter are dropped before writing, so every
 `text` is FDA's own quotation. Re-running a letter rewrites its file. Compliant counterparts and human review of
 labels are #25.
+
+## `dismissals/`
+
+One JSON file per Dismissal (#15), written when a Reviewer dismisses a Finding as wrong. Same shape as above,
+with the span the engine flagged labeled `false_positive` for the Rule it cited, and the Reviewer's reason.
+These hold partners' Ad copy, so the folder is git-ignored and stays on the machine that recorded it.
+
+```json
+{
+  "source": { "dedupeKey": "dismissal:…", "kind": "reviewer_dismissal", "findingId": "…", "dismissedOn": "2026-11-28" },
+  "channel": "meta",
+  "field": "primaryText",
+  "spanSource": "ad_field",
+  "examples": [
+    {
+      "text": "…",
+      "label": "false_positive",
+      "ruleId": "…",
+      "layer": "regulatory",
+      "severity": "S1",
+      "citation": "…",
+      "message": "…",
+      "reason": "…"
+    }
+  ]
+}
+```

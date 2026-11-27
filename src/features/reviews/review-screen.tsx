@@ -19,6 +19,7 @@ import { AsyncView, type AsyncState } from '../shared/async-view'
 import { messages } from '../shared/messages'
 import { Notice } from '../shared/notice'
 import { Screen } from '../shared/screen'
+import { NO_DISMISSAL_SLOTS, type DismissalSlots } from './dismissals/dismissal-slots'
 import { ReviewDecisionPanel } from './review-decision-panel'
 import { ReviewOutcomeCard } from './review-outcome-card'
 import { VersionDiff } from './version-diff'
@@ -27,9 +28,12 @@ import { VersionDiff } from './version-diff'
 export function ReviewScreen({
   state,
   retry,
+  dismissal = NO_DISMISSAL_SLOTS,
 }: {
   state: AsyncState<ReviewWorkspace>
   retry?: React.ReactNode
+  /** Dismiss beside each Finding and who dismissed it (#15). */
+  dismissal?: DismissalSlots
 }) {
   const data = state.status === 'success' || state.status === 'stale' ? state.data : undefined
   return (
@@ -57,13 +61,13 @@ export function ReviewScreen({
           )
         }
       >
-        {(workspace) => <ReviewLayout workspace={workspace} />}
+        {(workspace) => <ReviewLayout workspace={workspace} dismissal={dismissal} />}
       </AsyncView>
     </Screen>
   )
 }
 
-function ReviewLayout({ workspace }: { workspace: ReviewWorkspace }) {
+function ReviewLayout({ workspace, dismissal }: { workspace: ReviewWorkspace; dismissal: DismissalSlots }) {
   const { ad, version } = workspace
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -75,10 +79,15 @@ function ReviewLayout({ workspace }: { workspace: ReviewWorkspace }) {
           <VersionDiff channel={ad.channel} version={version} previous={workspace.previous} />
         </Section>
         <Section title="Findings by Layer">
-          <FindingsByLayer check={workspace.check} channel={ad.channel} fields={version.fields} />
+          <FindingsByLayer
+            check={workspace.check}
+            channel={ad.channel}
+            fields={version.fields}
+            dismissal={dismissal}
+          />
         </Section>
         <Section title="Destination">
-          <DestinationSummary destination={workspace.destination} />
+          <DestinationSummary destination={workspace.destination} dismissal={dismissal} />
         </Section>
         <Section title="Review history">
           {workspace.outcomes.length > 0 ? (
@@ -206,10 +215,12 @@ function FindingsByLayer({
   check,
   channel,
   fields,
+  dismissal,
 }: {
   check: ReviewCheck
   channel: Channel
   fields: AdFields
+  dismissal: DismissalSlots
 }) {
   switch (check.status) {
     case 'not_checked':
@@ -232,6 +243,7 @@ function FindingsByLayer({
               complete={check.completeness === 'complete' && check.coverage.length > 0}
               channel={channel}
               fields={fields}
+              dismissal={dismissal}
             />
           ))}
         </Card>
@@ -245,12 +257,14 @@ function LayerFindings({
   complete,
   channel,
   fields,
+  dismissal,
 }: {
   layer: Layer
   findings: readonly FindingView[]
   complete: boolean
   channel: Channel
   fields: AdFields
+  dismissal: DismissalSlots
 }) {
   return (
     <div className="flex flex-col gap-2">
@@ -265,7 +279,13 @@ function LayerFindings({
               ? { label: fieldLabel(channel, finding.span.field), text: fields[finding.span.field] ?? '' }
               : undefined
           }
-          renderBody={(finding) => <JustificationNote finding={finding} />}
+          renderActions={dismissal.renderAction}
+          renderBody={(finding) => (
+            <>
+              <JustificationNote finding={finding} />
+              {dismissal.renderNote(finding)}
+            </>
+          )}
         />
       ) : (
         <p className="text-muted-foreground text-sm">
@@ -293,7 +313,13 @@ function JustificationNote({ finding }: { finding: FindingView }) {
   return null
 }
 
-function DestinationSummary({ destination }: { destination: ReviewDestination }) {
+function DestinationSummary({
+  destination,
+  dismissal,
+}: {
+  destination: ReviewDestination
+  dismissal: DismissalSlots
+}) {
   switch (destination.status) {
     case 'none':
       return <Card className="text-muted-foreground px-4 py-3">This Ad Version has no Destination.</Card>
@@ -311,7 +337,11 @@ function DestinationSummary({ destination }: { destination: ReviewDestination })
           <p className="text-foreground text-sm break-all">{destination.url}</p>
           {destination.coverage.length > 0 && !ran ? <CoverageNote coverage={destination.coverage} /> : null}
           {destination.findings.length > 0 ? (
-            <FindingList findings={destination.findings} />
+            <FindingList
+              findings={destination.findings}
+              renderActions={dismissal.renderAction}
+              renderBody={dismissal.renderNote}
+            />
           ) : (
             <p className="text-muted-foreground text-sm">
               {ran
