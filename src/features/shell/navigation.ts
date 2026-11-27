@@ -11,6 +11,7 @@ export const navigation: readonly NavItem[] = [
   { href: '/reviews', label: 'Reviews' },
   { href: '/radar', label: 'Radar' },
   { href: '/claims', label: 'Claims' },
+  { href: '/performance', label: 'Performance' },
   { href: '/settings', label: 'Settings' },
   { href: '/onboarding', label: 'Onboarding' },
   { href: '/admin', label: 'Rule changes', operatorOnly: true },
