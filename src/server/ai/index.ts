@@ -9,7 +9,10 @@ import { modelFor } from './provider'
 export type { AiReason } from './errors'
 export type { AiTask } from './models'
 
-export type AiInput = { system: string; prompt: string }
+/** An image sent with the prompt. The task's model must accept image input (see TASK_MODELS). */
+export type AiImage = { data: Uint8Array; mediaType: 'image/png' | 'image/jpeg' }
+
+export type AiInput = { system: string; prompt: string; image?: AiImage }
 
 /** Generate an object that matches `schema`. Model output is validated; a mismatch is `ai_invalid_output`. */
 export async function generateStructured<T>(
@@ -23,7 +26,7 @@ export async function generateStructured<T>(
     const result = await generateText({
       model: model.value,
       system: withSchemaInstruction(input.system, schema),
-      prompt: input.prompt,
+      ...promptFor(input),
       output: Output.object({ schema }),
       maxRetries: AI_MAX_RETRIES,
       abortSignal: AbortSignal.timeout(AI_TIMEOUT_MS[task]),
@@ -31,6 +34,23 @@ export async function generateStructured<T>(
     return ok(result.output as T)
   } catch (error) {
     return err(reasonForError(error))
+  }
+}
+
+/** A plain prompt, or one user message carrying the prompt and the image. */
+function promptFor(input: AiInput) {
+  if (!input.image) return { prompt: input.prompt }
+  const { data, mediaType } = input.image
+  return {
+    messages: [
+      {
+        role: 'user' as const,
+        content: [
+          { type: 'text' as const, text: input.prompt },
+          { type: 'file' as const, data, mediaType },
+        ],
+      },
+    ],
   }
 }
 
@@ -48,7 +68,7 @@ export function streamText(task: AiTask, input: AiInput): Result<AsyncIterable<T
   const result = streamModelText({
     model: model.value,
     system: input.system,
-    prompt: input.prompt,
+    ...promptFor(input),
     maxRetries: AI_MAX_RETRIES,
     abortSignal: AbortSignal.timeout(AI_TIMEOUT_MS[task]),
     // The SDK logs stream errors by default; errors carry request details, so translate them instead.
