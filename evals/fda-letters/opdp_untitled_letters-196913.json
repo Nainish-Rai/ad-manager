@@ -1,0 +1,24 @@
+{
+  "source": {
+    "dedupeKey": "opdp_untitled_letters:196913",
+    "kind": "opdp_untitled_letters",
+    "company": "Janssen Biotech, Inc.",
+    "issuedOn": "2026-11-17",
+    "url": "https://www.fda.gov/media/196913/download"
+  },
+  "product": "INLEXZO (gemcitabine intravesical system)",
+  "channel": "website",
+  "citedRegulation": "FD&C Act 21 U.S.C. 352(a), (n); 321(n); 331(a); 21 CFR 202.1(e)(5)",
+  "examples": [
+    {
+      "text": "INLEXZO is designed for patients seeking bladder preservation\n…\n84% (57/68) of patients who achieved a CR did not have an RC\n…\n• Median follow-up time in responders: 20.2 months (range: 5-48 months)",
+      "label": "violative",
+      "violationTypes": ["unsubstantiated_efficacy", "risk_omission_or_minimization"]
+    },
+    {
+      "text": "92% (76/83) of evaluable patients did not progress to MIBC (≥T2)\n• 8% (7/83) of evaluable patients experienced progression to MIBC (≥T2)\n• 3.5% (3/83) had progression determined at cystectomy, with a median of 94 days\nbetween persistent/recurrent CIS or T1 and MIBC",
+      "label": "violative",
+      "violationTypes": ["unsubstantiated_efficacy", "risk_omission_or_minimization"]
+    }
+  ]
+}

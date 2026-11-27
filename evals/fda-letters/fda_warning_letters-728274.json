@@ -1,0 +1,39 @@
+{
+  "source": {
+    "dedupeKey": "fda_warning_letters:728274",
+    "kind": "fda_warning_letters",
+    "company": "Altru Telehealth, LLC dba Altru Telehealth",
+    "issuedOn": "2026-06-08",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/altru-telehealth-llc-dba-altru-telehealth-728274-06082026"
+  },
+  "product": "Compounded semaglutide and tirzepatide products",
+  "channel": "website",
+  "citedRegulation": "FD&C Act 201(g), 201(p), 301(a), 301(c), 502(a), 502(bb), 503A, 503B (21 U.S.C. §§ 321(g), 321(p), 331(a), 331(c), 352(a), 352(bb), 353a, 353b)",
+  "examples": [
+    {
+      "text": "Compounded semaglutide combines the FDA approved active ingredient semaglutide with a body safe vitamin such as B12.",
+      "label": "violative",
+      "violationTypes": ["compounded_sameness"]
+    },
+    {
+      "text": "Compounded semaglutide & tirzepatide offers the same results but at a fraction of the cost of brand names such as Ozempic, Mounjaro & Wegovy.",
+      "label": "violative",
+      "violationTypes": ["risk_omission_or_minimization", "unsubstantiated_efficacy", "compounded_sameness"]
+    },
+    {
+      "text": "Semaglutide & Tirzepatide is the active ingredient used in FDA-Approved weekly injection Wegovy® and Mounjaro….",
+      "label": "violative",
+      "violationTypes": ["compounded_sameness"]
+    },
+    {
+      "text": "[a]n FDA approved, regulated & sterile compounding pharmacy mixes the formula based on the medical providers [sic] prescription",
+      "label": "violative",
+      "violationTypes": ["compounded_sameness"]
+    },
+    {
+      "text": "[o]ur compounding pharmacies are all FDA approved....",
+      "label": "violative",
+      "violationTypes": ["compounded_sameness"]
+    }
+  ]
+}

@@ -14,4 +14,5 @@ export const navigation: readonly NavItem[] = [
   { href: '/settings', label: 'Settings' },
   { href: '/onboarding', label: 'Onboarding' },
   { href: '/admin', label: 'Rule changes', operatorOnly: true },
+  { href: '/fda-letters', label: 'FDA letters', operatorOnly: true },
 ]

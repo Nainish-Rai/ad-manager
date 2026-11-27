@@ -1,0 +1,24 @@
+{
+  "source": {
+    "dedupeKey": "fda_warning_letters:728236",
+    "kind": "fda_warning_letters",
+    "company": "Trinity HealthCare Supply, LLC dba altRx",
+    "issuedOn": "2026-06-08",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/trinity-healthcare-supply-llc-dba-altrx-728236-06082026"
+  },
+  "product": "compounded semaglutide and tirzepatide products",
+  "channel": "website",
+  "citedRegulation": "FD&C Act §§ 201(g), 201(p), 301(a), 301(c), 502(a), 502(bb), 503A, 503B, 503(b), 503(b)(1), 503(b)(2), and 503B(a)(10)(A)(ii) [21 U.S.C. §§ 321(g), 321(p), 331(a), 331(c), 352(a), 352(bb), 353a, 353b, 353(b), 353(b)(1), 353(b)(2), and 353b(a)(10)(A)(ii)]; 21 CFR 201.1(a), 201.1(h)(2)",
+  "examples": [
+    {
+      "text": "GLP-1s are clinically proven medications….",
+      "label": "violative",
+      "violationTypes": ["unsubstantiated_efficacy", "compounded_sameness"]
+    },
+    {
+      "text": "…clinically proven weight loss.",
+      "label": "violative",
+      "violationTypes": ["unsubstantiated_efficacy", "compounded_sameness"]
+    }
+  ]
+}

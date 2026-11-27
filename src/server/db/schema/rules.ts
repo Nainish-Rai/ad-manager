@@ -1,6 +1,7 @@
 import { integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core'
 
 import { LAYERS, SEVERITIES } from '../../domain/verdict'
+import { VIOLATION_TYPES } from '../../domain/violation-types'
 import { organization, user } from './auth'
 import { createdAt, id, updatedAt } from './columns'
 
@@ -47,6 +48,9 @@ export const precedents = sqliteTable('precedents', {
   issuedOn: text('issued_on').notNull(),
   url: text('url').notNull(),
   quotedText: text('quoted_text').notNull(),
+  violationType: text('violation_type', { enum: VIOLATION_TYPES }),
+  product: text('product'),
+  citedRegulation: text('cited_regulation'),
   createdAt: createdAt(),
 })
 

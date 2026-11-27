@@ -1,0 +1,29 @@
+{
+  "source": {
+    "dedupeKey": "fda_warning_letters:728283",
+    "kind": "fda_warning_letters",
+    "company": "Joi and Blokes dba Joi + Blokes",
+    "issuedOn": "2026-06-08",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/joi-and-blokes-dba-joi-blokes-728283-06082026"
+  },
+  "product": "Compounded semaglutide and tirzepatide products",
+  "channel": "website",
+  "citedRegulation": "FD&C Act 502(a), 502(bb), 301(a), 301(c), 503A, 503B, 201(g), 201(p), 503(b)(1), 503(b)(2), 503B(a)(10)(A)(ii); 21 CFR 201.1(h)(2), 201.1(a)",
+  "examples": [
+    {
+      "text": "Joi + Blokes",
+      "label": "violative",
+      "violationTypes": ["obscured_compounder"]
+    },
+    {
+      "text": "By utilizing the same bioidentical compound as Ozempic and Wegovy, Blokes can provide a cost-effective alternative.",
+      "label": "violative",
+      "violationTypes": ["compounded_sameness"]
+    },
+    {
+      "text": "At Blokes, we offer a cost-effective semaglutide option that is bioidentical with more expensive brands.",
+      "label": "violative",
+      "violationTypes": ["compounded_sameness"]
+    }
+  ]
+}

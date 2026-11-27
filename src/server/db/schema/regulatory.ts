@@ -22,6 +22,8 @@ const REGULATORY_UPDATE_STATES = [
   'parse_failed',
 ] as const
 
+export const REGULATORY_UPDATE_FAILURES = ['parse_failed', 'no_extractable_text', 'extraction_failed'] as const
+
 /** A new FDA, FTC or platform publication. `dedupeKey` makes re-ingesting the same item a no-op. */
 export const regulatoryUpdates = sqliteTable('regulatory_updates', {
   id: id(),
@@ -34,6 +36,8 @@ export const regulatoryUpdates = sqliteTable('regulatory_updates', {
   summary: text('summary'),
   rawText: text('raw_text'),
   state: text('state', { enum: REGULATORY_UPDATE_STATES }).notNull().default('fetched'),
+  /** Why the last attempt stopped short of `extracted`; the next run retries `fetched` and `parse_failed`. */
+  failure: text('failure', { enum: REGULATORY_UPDATE_FAILURES }),
   createdAt: createdAt(),
 })
 

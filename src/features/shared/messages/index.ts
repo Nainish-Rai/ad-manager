@@ -13,6 +13,7 @@ import { findingsMessages } from './findings'
 import { lifecycleMessages } from './lifecycle'
 import { onboardingMessages } from './onboarding'
 import { performanceMessages } from './performance'
+import { precedentsMessages } from './precedents'
 import { radarMessages } from './radar'
 import { reviewsMessages } from './reviews'
 import { rewritesMessages } from './rewrites'
@@ -46,6 +47,7 @@ export const messages = {
   rules: rulesMessages,
   destination: destinationMessages,
   coverage: coverageMessages,
+  precedents: precedentsMessages,
 } as const
 
 type Messages = typeof messages

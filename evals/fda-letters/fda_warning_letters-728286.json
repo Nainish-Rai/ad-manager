@@ -1,0 +1,39 @@
+{
+  "source": {
+    "dedupeKey": "fda_warning_letters:728286",
+    "kind": "fda_warning_letters",
+    "company": "Momentum Health 360 dba Momentum Health",
+    "issuedOn": "2026-06-08",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/momentum-health-360-dba-momentum-health-728286-06082026"
+  },
+  "product": "Compounded semaglutide, tirzepatide, and liraglutide products",
+  "channel": "website",
+  "citedRegulation": "FD&C Act §§ 201(g), 201(p), 301(a), 301(c), 502(a), 502(bb), 503(b), 503(b)(1), 503(b)(2), 503A, 503B(a)(10)(A)(ii); 21 C.F.R. § 201.1(a), (h)(2); 45 Fed. Reg. 25760, 25765 (Apr. 15, 1980)",
+  "examples": [
+    {
+      "text": "Momentum Health",
+      "label": "violative",
+      "violationTypes": ["obscured_compounder"]
+    },
+    {
+      "text": "Same active ingredient in Mounjaro® and Zepbound™…",
+      "label": "violative",
+      "violationTypes": ["compounded_sameness"]
+    },
+    {
+      "text": "Same active ingredient in Wegovy® and Ozempic®…",
+      "label": "violative",
+      "violationTypes": ["compounded_sameness"]
+    },
+    {
+      "text": "Our platform provides seamless access to advanced GLP-1 medications, such as compounded Semaglutide (found in Ozempic® and Wegovy®) and Tirzepatide (found in Mounjaro® and Zepbound™)…",
+      "label": "violative",
+      "violationTypes": ["compounded_sameness"]
+    },
+    {
+      "text": "Compounded Semaglutide refers to a medication meticulously formulated [sic] FDA-licensed compounding facility….",
+      "label": "violative",
+      "violationTypes": ["compounded_sameness"]
+    }
+  ]
+}

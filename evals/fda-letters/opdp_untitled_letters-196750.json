@@ -1,0 +1,34 @@
+{
+  "source": {
+    "dedupeKey": "opdp_untitled_letters:196750",
+    "kind": "opdp_untitled_letters",
+    "company": "Vanda Pharmaceuticals, Inc.",
+    "issuedOn": "2026-10-26",
+    "url": "https://www.fda.gov/media/196750/download"
+  },
+  "product": "NEREUS™ (tradipitant) capsule, for oral use",
+  "channel": "video",
+  "citedRegulation": "21 U.S.C. 352(n), 321(n), 331(a); 21 CFR 202.1(e)(1)(ii)(C), (e)(1)(ii)(E), (e)(5)",
+  "examples": [
+    {
+      "text": "For the first time in over 40 years, Nereus is approved for the prevention of vomiting induced by motion in adults.",
+      "label": "violative",
+      "violationTypes": ["misleading_superiority"]
+    },
+    {
+      "text": "Nereus may impair abilities required for driving a motor vehicle or operating heavy machinery.",
+      "label": "violative",
+      "violationTypes": ["risk_omission_or_minimization"]
+    },
+    {
+      "text": "Strong CYP3A4 inhibitors may increase Nereus levels and the risk of side effects. Tell your healthcare provider about all the medicines you’re taking,",
+      "label": "violative",
+      "violationTypes": ["risk_omission_or_minimization"]
+    },
+    {
+      "text": "Medications that are strong CYP3A4 inhibitors may increase Nereus levels and the risk of side effects. Nereus has not been studied in people with severe kidney or liver impairment.",
+      "label": "violative",
+      "violationTypes": ["risk_omission_or_minimization"]
+    }
+  ]
+}

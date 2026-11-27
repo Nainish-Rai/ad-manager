@@ -1,0 +1,84 @@
+{
+  "source": {
+    "dedupeKey": "opdp_untitled_letters:193472",
+    "kind": "opdp_untitled_letters",
+    "company": "Lundbeck Seattle Biopharmaceuticals, Inc.",
+    "issuedOn": "2026-06-24",
+    "url": "https://www.fda.gov/media/193472/download"
+  },
+  "product": "Vyepti (eptinezumab-jjmr) injection",
+  "channel": "website",
+  "citedRegulation": "Federal Food, Drug, and Cosmetic Act (FD&C Act)",
+  "examples": [
+    {
+      "text": "Give your patients the chance for 100% migraine freedom for a month or more",
+      "label": "violative",
+      "violationTypes": ["unsubstantiated_efficacy"]
+    },
+    {
+      "text": "During the same period, 35% of patients treated with VYPETI 100 mg were 100% migraine free for a month or more vs 22% with placebo.",
+      "label": "violative",
+      "violationTypes": ["unsubstantiated_efficacy"]
+    },
+    {
+      "text": "100% migraine freedom",
+      "label": "violative",
+      "violationTypes": ["unsubstantiated_efficacy"]
+    },
+    {
+      "text": "Reduce the impact of migraine for your patients",
+      "label": "violative",
+      "violationTypes": ["unsubstantiated_efficacy"]
+    },
+    {
+      "text": "Meaningful improvement in migraine severity",
+      "label": "violative",
+      "violationTypes": ["unsubstantiated_efficacy"]
+    },
+    {
+      "text": "Patients on VYEPTI 300 mg experienced SUSTAINED REDUCTION in average headache pain severity over 2 years",
+      "label": "violative",
+      "violationTypes": ["unsubstantiated_efficacy"]
+    },
+    {
+      "text": ">70% of patients on VYEPTI 300 mg reported their migraine symptoms were MUCH IMPROVED or VERY MUCH IMPROVED through 2 years",
+      "label": "violative",
+      "violationTypes": ["unsubstantiated_efficacy"]
+    },
+    {
+      "text": "Reported improvement through 2 years based on PGIC",
+      "label": "violative",
+      "violationTypes": ["unsubstantiated_efficacy"]
+    },
+    {
+      "text": "Increase potential for patient productivity and engagement in everyday life",
+      "label": "violative",
+      "violationTypes": ["unsubstantiated_efficacy"]
+    },
+    {
+      "text": ">60% of patients on VYEPTI 300 mg reported IMPROVEMENT IN MIGRAINE-ASSOCIATED DISABILITY through 2 years",
+      "label": "violative",
+      "violationTypes": ["unsubstantiated_efficacy"]
+    },
+    {
+      "text": "Patients saw improvement in disability from first dose through 2 years, which resulted in more engagement at home, work, and in their social life",
+      "label": "violative",
+      "violationTypes": ["unsubstantiated_efficacy"]
+    },
+    {
+      "text": "~70% of patients reported increased satisfaction with their ability TO PLAN, BE PRODUCTIVE, AND PARTICIPATE in their daily lives",
+      "label": "violative",
+      "violationTypes": ["unsubstantiated_efficacy"]
+    },
+    {
+      "text": "After starting VYEPTI, patients reported >2x THE AMOUNT OF MONTHLY GOOD DAYS",
+      "label": "violative",
+      "violationTypes": ["unsubstantiated_efficacy"]
+    },
+    {
+      "text": "Of the 74 patients who stated they experience brain fog, 86% REPORTED IMPROVEMENT IN BRAIN FOG",
+      "label": "violative",
+      "violationTypes": ["unsubstantiated_efficacy"]
+    }
+  ]
+}

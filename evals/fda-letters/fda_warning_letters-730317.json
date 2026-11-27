@@ -1,0 +1,34 @@
+{
+  "source": {
+    "dedupeKey": "fda_warning_letters:730317",
+    "kind": "fda_warning_letters",
+    "company": "Ready Med",
+    "issuedOn": "2026-06-08",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/ready-med-730317-06082026"
+  },
+  "product": "Compounded semaglutide and tirzepatide products",
+  "channel": "website",
+  "citedRegulation": "FD&C Act §§ 201(g), 201(p), 301(a), 301(c), 502(a), 502(bb), 503A, 503(b), 503(b)(1), 503(b)(2), 503B, 503B(a)(10)(A)(ii); 21 C.F.R. §§ 201.1(a), 201.1(h)(2); 45 Fed. Reg. 25760, 25765",
+  "examples": [
+    {
+      "text": "Ready Med Medical Weight Loss Center",
+      "label": "violative",
+      "violationTypes": ["obscured_compounder"]
+    },
+    {
+      "text": "The same active ingredient in Mounjaro® and Zepbound™",
+      "label": "violative",
+      "violationTypes": ["compounded_sameness"]
+    },
+    {
+      "text": "The same active ingredient in Ozempic® and Rybelsus®",
+      "label": "violative",
+      "violationTypes": ["compounded_sameness"]
+    },
+    {
+      "text": "FDA licensed compounding facility",
+      "label": "violative",
+      "violationTypes": ["compounded_sameness"]
+    }
+  ]
+}
