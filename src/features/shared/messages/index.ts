@@ -12,6 +12,7 @@ import { evalsMessages } from './evals'
 import { exportsMessages } from './exports'
 import { findingsMessages } from './findings'
 import { lifecycleMessages } from './lifecycle'
+import { notificationsMessages } from './notifications'
 import { onboardingMessages } from './onboarding'
 import { performanceMessages } from './performance'
 import { precedentsMessages } from './precedents'
@@ -50,6 +51,7 @@ export const messages = {
   coverage: coverageMessages,
   precedents: precedentsMessages,
   evals: evalsMessages,
+  notifications: notificationsMessages,
 } as const
 
 type Messages = typeof messages

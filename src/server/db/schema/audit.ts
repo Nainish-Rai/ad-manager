@@ -46,7 +46,15 @@ export const notifications = sqliteTable('notifications', {
     .notNull()
     .references(() => user.id),
   kind: text('kind', {
-    enum: ['review_requested', 'needs_re_review', 'daily_digest', 'weekly_summary'],
+    enum: [
+      'review_requested',
+      'needs_re_review',
+      'daily_digest',
+      'weekly_summary',
+      // Added by #21: decisions told to the Ad Version's author.
+      'changes_requested',
+      'approved',
+    ],
   }).notNull(),
   payload: text('payload', { mode: 'json' }).$type<Record<string, unknown>>().notNull(),
   readAt: integer('read_at', { mode: 'timestamp_ms' }),

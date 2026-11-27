@@ -71,6 +71,13 @@
       "when": 1795816410259,
       "tag": "0009_performance_imports",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1795816587209,
+      "tag": "0010_notifications_digests",
+      "breakpoints": true
     }
   ]
 }

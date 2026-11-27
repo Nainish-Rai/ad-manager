@@ -17,4 +17,5 @@ export const navigation: readonly NavItem[] = [
   { href: '/admin', label: 'Rule changes', operatorOnly: true },
   { href: '/fda-letters', label: 'FDA letters', operatorOnly: true },
   { href: '/admin/labeling', label: 'Eval labeling', operatorOnly: true },
+  { href: '/inbox', label: 'Inbox' },
 ]
