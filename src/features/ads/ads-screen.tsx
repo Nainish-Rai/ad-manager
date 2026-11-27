@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import type { AdState } from '@/server/domain/states'
 import type { AdListItem } from '@/server/services/ads-queries'
 import { CHANNEL_LABELS } from '@/server/services/ads-fields'
 import { Button } from '@/ui/button'
@@ -9,15 +10,19 @@ import { VerdictBadge } from '../findings'
 import { AsyncView, type AsyncState } from '../shared/async-view'
 import { Screen } from '../shared/screen'
 import { AdStateBadge } from './ad-state-badge'
+import { AD_STATE_LABELS } from './labels'
+import type { AdListFilter } from './view-state'
 
 const UPDATED = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' })
 
 export function AdsScreen({
   state = { status: 'empty' },
   canCreate = false,
+  filter = { status: 'all' },
 }: {
   state?: AsyncState<readonly AdListItem[]>
   canCreate?: boolean
+  filter?: AdListFilter
 }) {
   const newAd = canCreate ? (
     <Button nativeButton={false} render={<Link href="/ads/new" />}>
@@ -26,19 +31,46 @@ export function AdsScreen({
   ) : undefined
   return (
     <Screen title="Ads" description="Every Ad, its current Ad Version and its Verdict per Layer.">
+      {filter.status === 'state' ? <FilterBar state={filter.state} /> : null}
       {state.status === 'success' && newAd ? <div className="flex justify-end">{newAd}</div> : null}
       <AsyncView
         state={state}
-        empty={{
-          title: 'No Ads yet',
-          detail:
-            'Write a Meta or Google Ad by hand, or generate Variants in the Studio. Each appears here with its Verdict.',
-          action: newAd,
-        }}
+        empty={
+          filter.status === 'state'
+            ? {
+                title: `No Ads are ${AD_STATE_LABELS[filter.state].label}`,
+                detail: 'Ads move here as their Checks and Reviews progress.',
+                action: <ShowAll />,
+              }
+            : {
+                title: 'No Ads yet',
+                detail:
+                  'Write a Meta or Google Ad by hand, or generate Variants in the Studio. Each appears here with its Verdict.',
+                action: newAd,
+              }
+        }
       >
         {(items) => <AdTable items={items} />}
       </AsyncView>
     </Screen>
+  )
+}
+
+function FilterBar({ state }: { state: AdState }) {
+  return (
+    <div className="flex items-center gap-2 text-sm">
+      <span className="text-muted-foreground">Showing</span>
+      <AdStateBadge state={state} />
+      <ShowAll />
+    </div>
+  )
+}
+
+function ShowAll() {
+  return (
+    <Link href="/ads" className="text-muted-foreground hover:text-foreground underline underline-offset-2">
+      Show all Ads
+    </Link>
   )
 }
 
