@@ -4,8 +4,7 @@ import { Card } from '@/ui/card'
 import { profileCheckLabels } from '../settings/copy'
 import { AsyncView, type AsyncState } from '../shared/async-view'
 import { Screen } from '../shared/screen'
-import { CheckSummary } from './check-summary'
-import { FindingsList } from './findings-list'
+import { CheckSummary, NewFindings } from './check-summary'
 import { NextSteps } from './next-steps'
 import { ProfileStep } from './profile-step'
 import { ScanStep } from './scan-step'
@@ -112,7 +111,7 @@ function RecheckResult({ recheck }: { recheck: Extract<OnboardingView['recheck']
             : `They found ${newFindings.length} new ${newFindings.length === 1 ? 'Finding' : 'Findings'}:`}
         </p>
       </Card>
-      {newFindings.length > 0 ? <FindingsList findings={newFindings} /> : null}
+      {newFindings.length > 0 ? <NewFindings findings={newFindings} /> : null}
     </section>
   )
 }

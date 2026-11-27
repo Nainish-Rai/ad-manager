@@ -45,7 +45,7 @@ import {
 } from './onboarding-check'
 import { emptyPrefill, prefillProfileFrom, type ProfilePrefill } from './onboarding-profile'
 
-export type { CheckSource, OnboardingCheck, OnboardingFinding, OnboardingPrecedent } from './onboarding-check'
+export type { CheckSource, OnboardingCheck, OnboardingFinding } from './onboarding-check'
 export type { PrefilledFact, ProfilePrefill } from './onboarding-profile'
 
 /**
@@ -122,9 +122,9 @@ export type OnboardingView = {
 export async function getOnboarding(actor: Actor): Promise<Result<OnboardingView, OnboardingReason>> {
   if (actor.role !== 'admin') return err('forbidden_role')
   const progress = await getProgress(actor.organizationId)
-  const first = progress.lastCheck ? await getOnboardingCheck(progress.lastCheck.checkId) : undefined
+  const first = progress.lastCheck ? await getOnboardingCheck(actor, progress.lastCheck.checkId) : undefined
   const recheckId = progress.rechecks.get(first?.id ?? '')
-  const recheck = recheckId ? await getOnboardingCheck(recheckId) : undefined
+  const recheck = recheckId ? await getOnboardingCheck(actor, recheckId) : undefined
   const brandId = first?.brandId ?? (await getOldestBrandId(actor.organizationId))
   const profile = brandId
     ? await getProfileStep(actor, brandId, progress.skipped)
@@ -151,7 +151,7 @@ export async function getProfilePrefill(actor: Actor): Promise<Result<ProfilePre
   if (actor.role !== 'admin') return err('forbidden_role')
   const progress = await getProgress(actor.organizationId)
   if (!progress.lastCheck) return err('no_check_yet')
-  const prefill = await prefillProfileFrom(await getCheckedText(progress.lastCheck.checkId))
+  const prefill = await prefillProfileFrom(await getCheckedText(actor, progress.lastCheck.checkId))
   return ok(
     prefill.ok
       ? { status: 'prefilled', prefill: prefill.value }
@@ -234,7 +234,7 @@ export async function confirmOnboardingProfile(
     expectedVersion: updated.value.version,
   })
   if (!confirmed.ok) return err(brandReason(confirmed.reason))
-  const first = await getOnboardingCheck(progress.lastCheck.checkId)
+  const first = await getOnboardingCheck(actor, progress.lastCheck.checkId)
   if (!first) return err('no_check_yet')
   const checkId = await recheckAdVersion(actor, first.adVersionId, idempotencyKey)
   await recordOnboarding(actor, 'onboarding.rechecked', { previousCheckId: first.id }, checkId)
@@ -565,8 +565,8 @@ async function getOldestBrandId(organizationId: string): Promise<string | undefi
 }
 
 /** The text the first Check covered: the homepage text or the ad text. */
-async function getCheckedText(checkId: string): Promise<string> {
-  const check = await getOnboardingCheck(checkId)
+async function getCheckedText(actor: Actor, checkId: string): Promise<string> {
+  const check = await getOnboardingCheck(actor, checkId)
   if (!check) return ''
   const [row] = await db
     .select({ fields: adVersions.fields })

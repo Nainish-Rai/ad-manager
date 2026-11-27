@@ -1,4 +1,4 @@
-import { and, eq, inArray } from 'drizzle-orm'
+import { and, eq } from 'drizzle-orm'
 
 import {
   check,
@@ -7,16 +7,18 @@ import {
   type CheckerCoverage,
   type EngineFinding,
 } from '../compliance'
+import type { FindingSpan } from '../compliance/types'
 import { checkers as registeredCheckers } from '../compliance/checkers'
 import { db } from '../db/client'
-import { ads, adVersions, checks, findings, habitEvents, precedents, rules } from '../db/schema'
+import { ads, adVersions, checks, findings, habitEvents } from '../db/schema'
 import { scanDestination, toCheckDestination } from '../destination'
 import { transition } from '../domain/lifecycle'
 import type { Actor } from '../domain/roles'
-import type { AdState } from '../domain/states'
+import type { AdState, FindingState } from '../domain/states'
 import type { CheckCompleteness, CheckVerdict, Layer, Severity, Verdict } from '../domain/verdict'
 import { checkModel, getCheckRuleSet } from '../rules'
 import { getProductProfileForCheck } from './brands'
+import { getPrecedentsForRule, type PrecedentView } from './precedents'
 
 /**
  * Running and reading onboarding Checks. A homepage scan is checked as one Ad Version whose only copy is the
@@ -26,8 +28,8 @@ import { getProductProfileForCheck } from './brands'
 
 /** The field the homepage text is stored and checked in. */
 export const HOMEPAGE_FIELD = 'homepage_text'
-/** The field a pasted or sample ad's text is stored and checked in. */
-export const AD_TEXT_FIELD = 'primary_text'
+/** The field a pasted or sample ad's text is stored and checked in: a Meta Ad's primary text (#5). */
+export const AD_TEXT_FIELD = 'primaryText'
 
 /** Onboarding Checks are text only: no image, and the homepage text is the copy itself. */
 const TEXT_ONLY_EXCLUDED = new Set(['destination-page-text', 'image_text', 'image_before_after'])
@@ -36,26 +38,20 @@ const AD_TEXT_EXCLUDED = new Set([...TEXT_ONLY_EXCLUDED, 'destination-pixels'])
 
 export type CheckSource = { kind: 'homepage'; url: string } | { kind: 'pasted_ad' } | { kind: 'sample_ad' }
 
+/** A stored Finding in the shape the shared Findings UI (#5) renders, with its Rule's Precedents (#35). */
 export type OnboardingFinding = {
   id: string
   checkerId: string
-  ruleTitle: string
+  ruleId: string
   layer: Layer
   severity: Severity
+  displaySeverity: Severity
   confidence: number
-  /** The wording the Finding points at; empty when it is about something missing. */
-  quote: string
-  message: string
+  span: FindingSpan
   citation: string
-  precedents: readonly OnboardingPrecedent[]
-}
-
-export type OnboardingPrecedent = {
-  kind: 'warning_letter' | 'untitled_letter' | 'ftc_action'
-  company: string
-  issuedOn: string
-  url: string
-  quotedText: string
+  message: string
+  state: FindingState
+  precedents: readonly PrecedentView[]
 }
 
 export type OnboardingCheck = {
@@ -120,7 +116,10 @@ export function pixelsOnly(destination: CheckInput['destination']): CheckInput['
     : destination
 }
 
-export async function getOnboardingCheck(checkId: string): Promise<OnboardingCheck | undefined> {
+export async function getOnboardingCheck(
+  actor: Actor,
+  checkId: string,
+): Promise<OnboardingCheck | undefined> {
   const [row] = await db
     .select({ check: checks, brandId: ads.brandId })
     .from(checks)
@@ -142,7 +141,7 @@ export async function getOnboardingCheck(checkId: string): Promise<OnboardingChe
     overallVerdict: stored.overallVerdict ?? 'incomplete',
     completeness: completenessOf(coverage),
     coverage,
-    findings: await getFindings(checkId),
+    findings: await getFindings(actor, checkId),
   }
 }
 
@@ -309,29 +308,31 @@ function findingRow(input: StoredCheckInput, checkId: string, finding: EngineFin
   }
 }
 
-async function getFindings(checkId: string): Promise<OnboardingFinding[]> {
+async function getFindings(actor: Actor, checkId: string): Promise<OnboardingFinding[]> {
   const rows = await db.select().from(findings).where(eq(findings.checkId, checkId))
   const ruleIds = [...new Set(rows.map((row) => row.ruleId))]
-  const [ruleRows, precedentRows] = ruleIds.length
-    ? await Promise.all([
-        db.select({ id: rules.id, title: rules.title }).from(rules).where(inArray(rules.id, ruleIds)),
-        db.select().from(precedents).where(inArray(precedents.ruleId, ruleIds)),
-      ])
-    : [[], []]
-  return rows.map((row) => ({
-    id: row.id,
-    checkerId: typeof row.span.checkerId === 'string' ? row.span.checkerId : '',
-    ruleTitle: ruleRows.find((rule) => rule.id === row.ruleId)?.title ?? row.message,
-    layer: row.layer,
-    severity: row.displaySeverity,
-    confidence: row.confidence,
-    quote: typeof row.span.text === 'string' ? row.span.text : '',
-    message: row.message,
-    citation: row.citation,
-    precedents: precedentRows
-      .filter((precedent) => precedent.ruleId === row.ruleId)
-      .map(({ kind, company, issuedOn, url, quotedText }) => ({ kind, company, issuedOn, url, quotedText })),
-  }))
+  const precedentsByRule = new Map(
+    await Promise.all(
+      ruleIds.map(async (ruleId) => [ruleId, await getPrecedentsForRule(actor, { ruleId })] as const),
+    ),
+  )
+  return rows.map((row) => {
+    const { checkerId, ...span } = row.span as FindingSpan & { checkerId?: unknown }
+    return {
+      id: row.id,
+      checkerId: typeof checkerId === 'string' ? checkerId : '',
+      ruleId: row.ruleId,
+      layer: row.layer,
+      severity: row.severity,
+      displaySeverity: row.displaySeverity,
+      confidence: row.confidence,
+      span,
+      citation: row.citation,
+      message: row.message,
+      state: row.state,
+      precedents: precedentsByRule.get(row.ruleId) ?? [],
+    }
+  })
 }
 
 function completenessOf(coverage: readonly CheckerCoverage[]): CheckCompleteness {
