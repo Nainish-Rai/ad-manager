@@ -22,7 +22,7 @@ function Skeleton({ className, ...props }: React.ComponentProps<'div'>) {
         aria-hidden
         className={cn(
           'bg-muted relative overflow-hidden rounded-md',
-          'after:via-foreground/6 dark:after:via-foreground/7 after:absolute after:inset-0 after:bg-linear-to-r after:from-transparent after:to-transparent',
+          'after:via-foreground/6 after:absolute after:inset-0 after:bg-linear-to-r after:from-transparent after:to-transparent',
           'after:animate-[skeleton-shimmer_1600ms_linear_infinite] motion-reduce:after:hidden',
           className,
         )}
