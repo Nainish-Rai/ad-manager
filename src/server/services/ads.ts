@@ -56,6 +56,8 @@ export const createAdInput = z.object({
 export async function createAd(
   actor: Actor,
   input: z.infer<typeof createAdInput>,
+  /** Saving a Variant (#17) records the Brief it came from; Ads written by hand are manual. */
+  provenance: { origin: 'manual' | 'generated'; briefId?: string } = { origin: 'manual' },
 ): Promise<Result<{ adId: string; adVersionId: string }, AdsReason>> {
   if (!isAuthorRole(actor)) return err('forbidden_role')
   return db.transaction(async (tx) => {
@@ -68,6 +70,7 @@ export async function createAd(
           organizationId: actor.organizationId,
           brandId,
           channel: input.channel,
+          briefId: provenance.briefId,
           createdById: actor.userId,
         })
         .returning({ id: ads.id }),
@@ -79,7 +82,7 @@ export async function createAd(
           organizationId: actor.organizationId,
           adId: ad.id,
           versionNumber: 1,
-          origin: 'manual',
+          origin: provenance.origin,
           fields: normalizeFields(input.channel, input.fields),
           destinationUrl: input.destinationUrl ?? null,
           authorId: actor.userId,
