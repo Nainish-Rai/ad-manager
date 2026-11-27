@@ -25,6 +25,7 @@ import type { AdState } from '../domain/states'
 import type { CheckVerdict } from '../domain/verdict'
 import { checkModel, getCheckInput, type CheckSubject } from './ads-check'
 import { fieldsOverLimit, groupsMissingFields, normalizeFields } from './ads-fields'
+import { auditActorOf, recordAuditEntry } from './audit'
 
 /** Owned by #5: the Ad editor, lifecycle services, Quick Check and the full Check on submit. */
 
@@ -178,6 +179,11 @@ export async function runQuickCheck(
   await db
     .insert(habitEvents)
     .values({ organizationId: actor.organizationId, userId: actor.userId, event: 'quick_check_run' })
+  await recordAuditEntry(db, auditActorOf(actor), {
+    action: 'quick_check_run',
+    subject: { type: 'ad', id: ad.id },
+    details: { adVersionId: version.id, checkId: row.id, verdict: result.value.overallVerdict },
+  })
   return ok({ checkId: row.id, result: result.value })
 }
 
@@ -214,6 +220,15 @@ export async function runFullCheck(
   )
   if (!result.ok) {
     await failCheck(queued.id, found.ad.id, found.version.id)
+    await recordAuditEntry(
+      db,
+      { kind: 'system', organizationId: queued.organizationId },
+      {
+        action: 'full_check_failed',
+        subject: { type: 'ad', id: found.ad.id },
+        details: { adVersionId: found.version.id, checkId: queued.id },
+      },
+    )
     return err('check_failed')
   }
   return saveFullCheck(queued.id, found, result.value)
@@ -493,6 +508,21 @@ async function saveFullCheck(
         completedAt: new Date(),
       })
       .where(eq(checks.id, checkId))
+    await recordAuditEntry(
+      tx,
+      { kind: 'system', organizationId: ad.organizationId },
+      {
+        action: 'full_check_completed',
+        subject: { type: 'ad', id: ad.id },
+        details: {
+          adVersionId: version.id,
+          checkId,
+          verdict: result.overallVerdict,
+          completeness: result.completeness,
+          findingCount: result.findings.length,
+        },
+      },
+    )
     await settleAd(tx, ad.id, version.id, { type: 'check_completed', verdict: result.overallVerdict })
     return ok({ checkId, verdict: result.overallVerdict })
   })
