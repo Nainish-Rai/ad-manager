@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import type { BrandSummary } from '@/server/services/brands'
+import type { DataExportSummary } from '@/server/services/data-export'
 import { Badge } from '@/ui/badge'
 import { Card } from '@/ui/card'
 import { Field } from '@/ui/field'
@@ -10,10 +11,15 @@ import { Screen } from '../shared/screen'
 import { ActionForm } from './action-form'
 import { createBrandAction } from './actions'
 import { listFacts } from './copy'
+import { DataExportSection } from './data-export-section'
 
-type SettingsScreenProps = { state: AsyncState<BrandSummary[]>; canEdit: boolean }
+type SettingsScreenProps = {
+  state: AsyncState<BrandSummary[]>
+  canEdit: boolean
+  dataExport: AsyncState<DataExportSummary>
+}
 
-export function SettingsScreen({ state, canEdit }: SettingsScreenProps) {
+export function SettingsScreen({ state, canEdit, dataExport }: SettingsScreenProps) {
   return (
     <Screen title="Settings" description="Your Organization, members and roles, Brands and Product Profiles.">
       <section className="flex flex-col gap-3" aria-labelledby="brands-heading">
@@ -42,6 +48,7 @@ export function SettingsScreen({ state, canEdit }: SettingsScreenProps) {
           )}
         </AsyncView>
       </section>
+      <DataExportSection state={dataExport} />
     </Screen>
   )
 }
