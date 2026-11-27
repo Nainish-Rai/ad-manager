@@ -66,6 +66,8 @@ export const ruleChanges = sqliteTable('rule_changes', {
     .default('pending'),
   decidedById: text('decided_by_id').references(() => user.id),
   decidedAt: integer('decided_at', { mode: 'timestamp_ms' }),
+  /** Why our operator rejected the change (#18). */
+  decisionReason: text('decision_reason'),
   createdAt: createdAt(),
 })
 

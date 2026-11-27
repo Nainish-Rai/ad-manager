@@ -16,7 +16,9 @@ export function SidebarNav({ role, isOperator }: { role: Role; isOperator: boole
   return (
     <nav aria-label="Main" className="flex flex-col gap-0.5">
       {items.map((item) => {
-        const active = pathname === item.href || pathname.startsWith(`${item.href}/`)
+        // An item with its own sub-items (/admin and /admin/labeling) is active only on its exact path.
+        const hasSubItems = items.some((other) => other.href.startsWith(`${item.href}/`))
+        const active = pathname === item.href || (!hasSubItems && pathname.startsWith(`${item.href}/`))
         return (
           <Link
             key={item.href}
