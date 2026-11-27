@@ -237,13 +237,11 @@ export async function confirmProductProfile(
       .returning({ id: productProfiles.id })
     if (rows.length === 0) return false
     await tx.insert(auditLog).values(auditEntry(actor, 'product_profile.confirmed', input.brandId, {}))
-    await tx
-      .insert(habitEvents)
-      .values({
-        organizationId: actor.organizationId,
-        userId: actor.userId,
-        event: 'product_profile_confirmed',
-      })
+    await tx.insert(habitEvents).values({
+      organizationId: actor.organizationId,
+      userId: actor.userId,
+      event: 'product_profile_confirmed',
+    })
     return true
   })
   if (!confirmed) return err('stale_version')

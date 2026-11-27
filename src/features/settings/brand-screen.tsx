@@ -51,13 +51,9 @@ function BrandProfile({ brand }: { brand: BrandDetail }) {
           <h2 className="text-foreground text-base font-medium">Product Profile</h2>
           <ProfileStatusBadge status={brand.profile.status} />
         </div>
-        {brand.canEdit ? (
-          <ProfileForm key={brand.profile.version} brand={brand} />
-        ) : (
-          <ProfileFacts brand={brand} />
-        )}
+        {brand.canEdit ? <ProfileForm brand={brand} /> : <ProfileFacts brand={brand} />}
       </Card>
-      {brand.canEdit ? <Confirmation brand={brand} /> : null}
+      {brand.canEdit ? <Confirmation key={brand.profile.version} brand={brand} /> : null}
       {brand.canEdit ? <RenameBrand key={brand.name} brand={brand} /> : null}
     </div>
   )
@@ -96,6 +92,7 @@ function ProfileForm({ brand }: { brand: BrandDetail }) {
       action={updateProductProfileAction}
       submitLabel="Save Product Profile"
       savedLabel="Product Profile saved."
+      fieldsKey={brand.profile.version}
     >
       <input type="hidden" name="brandId" value={brand.id} />
       <input type="hidden" name="expectedVersion" value={brand.profile.version} />
@@ -219,11 +216,7 @@ function Confirmation({ brand }: { brand: BrandDetail }) {
           : 'Confirm once every fact is right. Confirming re-checks this Brand’s Ads.'}
         {missing.length > 0 ? ` Still missing: ${listFacts(missing)}.` : ''}
       </p>
-      <ActionForm
-        action={confirmProductProfileAction}
-        submitLabel="Confirm Product Profile"
-        savedLabel="Product Profile confirmed."
-      >
+      <ActionForm action={confirmProductProfileAction} submitLabel="Confirm Product Profile">
         <input type="hidden" name="brandId" value={brand.id} />
         <input type="hidden" name="expectedVersion" value={version} />
       </ActionForm>
@@ -234,7 +227,7 @@ function Confirmation({ brand }: { brand: BrandDetail }) {
 function RenameBrand({ brand }: { brand: BrandDetail }) {
   return (
     <Card className="p-5">
-      <ActionForm action={renameBrandAction} submitLabel="Rename" savedLabel="Brand renamed." inline>
+      <ActionForm action={renameBrandAction} submitLabel="Rename" inline>
         <input type="hidden" name="brandId" value={brand.id} />
         <Field
           id="brand-rename"
