@@ -75,7 +75,7 @@ async function followRedirects(start: URL, signal: AbortSignal): Promise<FetchOu
   const redirects: string[] = []
   let current = start
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-    const address = await checkAddress(current.hostname)
+    const address = await checkAddress(current)
     if (address.status === 'dns_failed') return { status: 'unreachable', reason: 'dns_failed' }
     if (address.status === 'private') return { status: 'blocked', reason: 'private_address' }
     const response = await fetch(current, {
