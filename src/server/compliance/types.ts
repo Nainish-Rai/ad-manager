@@ -14,6 +14,8 @@ export type CheckInput = {
   destination:
     | { status: 'not_provided' }
     | { status: 'unreachable' | 'blocked' | 'no_text' | 'timed_out' }
+    /** A JS-only page (#8): no text to check, but the pixels in its source still count. */
+    | { status: 'no_text'; url: string; pixels: readonly string[] }
     | { status: 'scanned'; url: string; text: string; pixels: readonly string[] }
   /** Facts present so far; a checker uses the facts it needs and skips naming the ones that are missing. */
   productProfile: { facts: Partial<ProductProfileFacts>; missing: readonly ProductProfileFact[] }

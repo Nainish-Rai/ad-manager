@@ -6,6 +6,7 @@ import { claimsMessages } from './claims'
 import { commonMessages } from './common'
 import { creativesMessages } from './creatives'
 import { dataExportMessages } from './data-export'
+import { destinationMessages } from './destination'
 import { exportsMessages } from './exports'
 import { findingsMessages } from './findings'
 import { lifecycleMessages } from './lifecycle'
@@ -42,6 +43,7 @@ export const messages = {
   performance: performanceMessages,
   radar: radarMessages,
   rules: rulesMessages,
+  destination: destinationMessages,
 } as const
 
 type Messages = typeof messages
