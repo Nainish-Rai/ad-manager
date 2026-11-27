@@ -12,12 +12,16 @@ import { Spinner } from '@/ui/spinner'
 import { CheckFindings, VerdictPerLayer } from '../findings'
 import { messages } from '../shared/messages'
 import { Notice } from '../shared/notice'
+import { FindingPrecedents } from './finding-precedents'
+import { RewriteSuggestions } from './rewrites/rewrite-suggestions'
 
 /** While a full Check is queued or running, re-read the page this often so the result appears on its own. */
 export const FULL_CHECK_POLL_MS = 2000
 
 type FullCheckPanelProps = {
   workspace: AdWorkspace
+  /** The editor's current copy, so Rewrites (#12) can tell when they are stale. */
+  fields: AdFields
   justifications: Readonly<Record<string, string>>
   onJustify: (findingId: string, text: string) => void
   onRetry: () => void
@@ -55,6 +59,7 @@ export function FullCheckPanel(props: FullCheckPanelProps) {
 function FullCheckBody({
   check,
   workspace,
+  fields,
   justifications,
   onJustify,
 }: FullCheckPanelProps & { check: FullCheckView }) {
@@ -91,13 +96,22 @@ function FullCheckBody({
             completeness={check.completeness}
             sourceFor={(finding) => sourceFor(finding, workspace.ad.channel, workspace.version.fields)}
             renderBody={(finding) => (
-              <JustificationSlot
-                finding={finding}
-                needed={needsJustification(workspace, finding.id)}
-                value={justifications[finding.id] ?? ''}
-                onChange={(text) => onJustify(finding.id, text)}
-              />
+              <>
+                <JustificationSlot
+                  finding={finding}
+                  needed={needsJustification(workspace, finding.id)}
+                  value={justifications[finding.id] ?? ''}
+                  onChange={(text) => onJustify(finding.id, text)}
+                />
+                <RewriteSuggestions
+                  finding={finding}
+                  adVersion={workspace.version}
+                  fields={fields}
+                  editable={workspace.actions.includes('edit')}
+                />
+              </>
             )}
+            renderFooter={(finding) => <FindingPrecedents ruleId={finding.ruleId} />}
           />
         </Card>
       )

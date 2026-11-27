@@ -25,6 +25,9 @@ import { CopyFields } from './copy-fields'
 import { FullCheckPanel } from './full-check-panel'
 import { editConsequence } from './labels'
 import { QuickCheckPanel, useQuickCheck } from './quick-check'
+import { DestinationPanel } from './destination-panel'
+import { appliedRewriteFor } from './rewrites/after-rewrite'
+import { RewriteAppliedNotice } from './rewrites/rewrite-applied-notice'
 
 type Failure = Extract<ActionResult, { ok: false }>
 type Outcome = { status: 'idle' } | { status: 'failed'; failure: Failure }
@@ -45,7 +48,8 @@ export function AdEditor({ workspace }: { workspace: AdWorkspace }) {
   const [busy, setBusy] = useState<'save' | 'submit' | 'retry' | 'none'>('none')
   // One key per submit attempt: a double click or a retried request is recognised as the same submit.
   const submitKey = useRef<string>(crypto.randomUUID())
-  const quickCheck = useQuickCheck(ad.id, ad.channel)
+  const appliedRewrite = appliedRewriteFor(version.id)
+  const quickCheck = useQuickCheck(ad.id, ad.channel, appliedRewrite?.quickCheck)
 
   const dirty =
     JSON.stringify(normalizeFields(ad.channel, fields)) !==
@@ -104,6 +108,9 @@ export function AdEditor({ workspace }: { workspace: AdWorkspace }) {
         {outcome.status === 'failed' ? (
           <OutcomeNotice outcome={outcome.failure} onReload={() => router.refresh()} />
         ) : null}
+        {appliedRewrite ? (
+          <RewriteAppliedNotice rewrite={appliedRewrite} versionNumber={version.number} />
+        ) : null}
         <Card className="flex flex-col gap-5 p-5">
           {!editable ? <ReadOnlyNote state={ad.state} /> : null}
           {ad.channel === 'meta' ? (
@@ -135,6 +142,7 @@ export function AdEditor({ workspace }: { workspace: AdWorkspace }) {
             readOnly={!editable}
             onChange={(event) => setDestinationUrl(event.target.value)}
           />
+          <DestinationPanel workspace={workspace} destinationUrl={destinationUrl} />
           {editable ? (
             <div className="flex flex-wrap items-center gap-3 border-t pt-4">
               <Button onClick={save} disabled={!dirty || pending} loading={busy === 'save'}>
@@ -150,6 +158,7 @@ export function AdEditor({ workspace }: { workspace: AdWorkspace }) {
         </Card>
         <FullCheckPanel
           workspace={workspace}
+          fields={fields}
           justifications={justifications}
           onJustify={(findingId, text) => setJustifications((current) => ({ ...current, [findingId]: text }))}
           onRetry={retry}

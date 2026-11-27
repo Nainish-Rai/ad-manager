@@ -27,8 +27,9 @@ export type QuickCheckState =
   | { status: 'failed'; message: UserMessage }
 
 /** Runs a Quick Check QUICK_CHECK_DEBOUNCE_MS after the last change; late answers for older text are dropped. */
-export function useQuickCheck(adId: string, channel: Channel) {
-  const [state, setState] = useState<QuickCheckState>({ status: 'not_run' })
+export function useQuickCheck(adId: string, channel: Channel, initial?: QuickCheckState) {
+  // `initial` is the Quick Check applying a Rewrite already re-ran on this Ad Version (#12).
+  const [state, setState] = useState<QuickCheckState>(initial ?? { status: 'not_run' })
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const latest = useRef(0)
   useEffect(() => () => clearTimeout(timer.current), [])

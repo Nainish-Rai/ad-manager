@@ -29,6 +29,13 @@
       "when": 1795813107290,
       "tag": "0003_approved_claims_library",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1795813479543,
+      "tag": "0004_rewrites_and_destination_scans",
+      "breakpoints": true
     }
   ]
 }
