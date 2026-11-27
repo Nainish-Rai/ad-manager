@@ -8,6 +8,7 @@ import {
   SCAN_TIMEOUT_MS,
   SCANNER_USER_AGENT,
 } from './limits'
+import { parseHttpUrl, redirectTarget } from './redirect'
 import { isDisallowedByRobots } from './robots'
 import type { DestinationScan } from './types'
 
@@ -30,6 +31,8 @@ export async function scanDestination(url: string): Promise<DestinationScan> {
 }
 
 async function scanPage(url: URL, requestedUrl: string, signal: AbortSignal): Promise<DestinationScan> {
+  const refused = await guardAddress(url)
+  if (refused) return { ...refused, requestedUrl }
   if (await isDisallowedByRobots(url)) return { status: 'blocked', reason: 'robots', requestedUrl }
   const fetched = await followRedirects(url, signal)
   if (fetched.status !== 'response') return { ...fetched, requestedUrl }
@@ -65,19 +68,30 @@ async function scanPage(url: URL, requestedUrl: string, signal: AbortSignal): Pr
   return redirects.length > 0 ? { status: 'redirected', redirects, ...page } : { status: 'fetched', ...page }
 }
 
+type RefusedAddress = { status: 'unreachable'; reason: 'dns_failed' } | { status: 'blocked'; reason: 'private_address' }
+
 type FetchOutcome =
   | { status: 'response'; response: Response; finalUrl: string; redirects: string[] }
-  | { status: 'unreachable'; reason: 'dns_failed' | 'too_many_redirects' }
-  | { status: 'blocked'; reason: 'private_address' }
+  | { status: 'unreachable'; reason: 'too_many_redirects' }
+  | RefusedAddress
 
-/** Follows redirects by hand so every hop passes the address guard. */
+/** Runs before any request to a host, robots.txt included, so a refused host never sees one. */
+async function guardAddress(url: URL): Promise<RefusedAddress | undefined> {
+  const address = await checkAddress(url)
+  if (address.status === 'dns_failed') return { status: 'unreachable', reason: 'dns_failed' }
+  if (address.status === 'private') return { status: 'blocked', reason: 'private_address' }
+  return undefined
+}
+
+/** Follows redirects by hand so every hop passes the address guard; the caller has already guarded `start`. */
 async function followRedirects(start: URL, signal: AbortSignal): Promise<FetchOutcome> {
   const redirects: string[] = []
   let current = start
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-    const address = await checkAddress(current)
-    if (address.status === 'dns_failed') return { status: 'unreachable', reason: 'dns_failed' }
-    if (address.status === 'private') return { status: 'blocked', reason: 'private_address' }
+    if (hop > 0) {
+      const refused = await guardAddress(current)
+      if (refused) return refused
+    }
     const response = await fetch(current, {
       redirect: 'manual',
       signal,
@@ -93,21 +107,6 @@ async function followRedirects(start: URL, signal: AbortSignal): Promise<FetchOu
     current = next
   }
   return { status: 'unreachable', reason: 'too_many_redirects' }
-}
-
-function redirectTarget(response: Response, from: URL): URL | undefined {
-  const location = response.headers.get('location')
-  if (response.status < 300 || response.status >= 400 || !location) return undefined
-  return parseHttpUrl(location, from)
-}
-
-function parseHttpUrl(value: string, base?: URL): URL | undefined {
-  try {
-    const url = new URL(value, base)
-    return url.protocol === 'http:' || url.protocol === 'https:' ? url : undefined
-  } catch {
-    return undefined
-  }
 }
 
 function isForbidden(status: number): boolean {

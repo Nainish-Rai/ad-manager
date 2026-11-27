@@ -1,8 +1,17 @@
-import { MAX_ROBOTS_BYTES, ROBOTS_TIMEOUT_MS, SCANNER_ROBOTS_TOKEN, SCANNER_USER_AGENT } from './limits'
+import { checkAddress } from './address-guard'
+import {
+  MAX_REDIRECTS,
+  MAX_ROBOTS_BYTES,
+  ROBOTS_TIMEOUT_MS,
+  SCANNER_ROBOTS_TOKEN,
+  SCANNER_USER_AGENT,
+} from './limits'
+import { redirectTarget } from './redirect'
 
 /**
  * Whether the site's robots.txt disallows our scanner from `url`. Any failure to read robots.txt (missing,
- * slow, unparseable) allows the scan, as crawlers conventionally do.
+ * slow, unparseable, redirected to a refused address) allows the scan, as crawlers conventionally do.
+ * The caller has already passed `url` through the address guard; redirects are guarded here.
  */
 export async function isDisallowedByRobots(url: URL): Promise<boolean> {
   const robots = await getRobotsTxt(url)
@@ -13,16 +22,31 @@ export async function isDisallowedByRobots(url: URL): Promise<boolean> {
 
 async function getRobotsTxt(url: URL): Promise<string | undefined> {
   try {
-    const response = await fetch(new URL('/robots.txt', url.origin), {
-      headers: { 'user-agent': SCANNER_USER_AGENT },
-      signal: AbortSignal.timeout(ROBOTS_TIMEOUT_MS),
-    })
-    if (!response.ok) return undefined
+    const response = await fetchRobotsTxt(new URL('/robots.txt', url.origin), AbortSignal.timeout(ROBOTS_TIMEOUT_MS))
+    if (!response?.ok) return undefined
     const text = await response.text()
     return text.slice(0, MAX_ROBOTS_BYTES)
   } catch {
     return undefined
   }
+}
+
+/** Follows redirects by hand so no hop reaches an address the guard refuses. */
+async function fetchRobotsTxt(start: URL, signal: AbortSignal): Promise<Response | undefined> {
+  let current = start
+  for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+    if (hop > 0 && (await checkAddress(current)).status !== 'public') return undefined
+    const response = await fetch(current, {
+      redirect: 'manual',
+      signal,
+      headers: { 'user-agent': SCANNER_USER_AGENT },
+    })
+    const next = redirectTarget(response, current)
+    if (!next) return response
+    await response.body?.cancel()
+    current = next
+  }
+  return undefined
 }
 
 type RobotsRule = { allow: boolean; pattern: string }
