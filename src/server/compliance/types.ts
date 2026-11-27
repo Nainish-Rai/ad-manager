@@ -48,6 +48,7 @@ export type CheckRule = {
   code: string
   rulePackId: string
   authority: Authority
+  title: string
   layer: Layer
   severity: Severity
   citation: { sourceText: string; sourceUrl: string; effectiveDate: string }
@@ -84,6 +85,8 @@ export type SkipReason =
   | 'destination_unavailable'
   | 'no_image_text'
   | 'no_claims_library'
+  /** The LLM judge could not reach the model (not configured, outage, timeout, rate limit). */
+  | 'judge_unavailable'
 
 export type CheckerFailure = 'model_unavailable' | 'model_output_invalid' | 'checker_error'
 
@@ -103,6 +106,16 @@ export type CheckResult = {
   overallVerdict: CheckVerdict
   coverage: readonly CheckerCoverage[]
   completeness: CheckCompleteness
+  /** What the Check ran with, recorded on the Check so a result can be reproduced and shown as stale. */
+  provenance: CheckProvenance
+}
+
+/** One model call a checker made: the model id and a hash of the system prompt it sent. */
+export type ModelCall = { model: string; promptHash: string }
+
+export type CheckProvenance = {
+  rulePackVersions: Partial<Record<Authority, number>>
+  judge: { status: 'not_called' } | ({ status: 'called' } & ModelCall)
 }
 
 /** Model access is a parameter so the engine stays pure and tests can inject a mock model. */
@@ -112,6 +125,8 @@ export type StructuredModel = {
     schema: ZodType<T>,
     input: { system: string; prompt: string },
   ): Promise<Result<T, string>>
+  /** The model id behind a task, recorded on the Check. */
+  modelIdFor?(task: 'judge'): string
 }
 
 export type CheckerContext = { model: StructuredModel }
@@ -121,10 +136,11 @@ export type CheckerFindingDraft = Omit<EngineFinding, 'checkerId' | 'layer' | 'd
   layer?: Layer
 }
 
-export type CheckerOutcome =
+export type CheckerOutcome = (
   | { status: 'ran'; findings: readonly CheckerFindingDraft[] }
   | { status: 'skipped'; reason: SkipReason; missing?: readonly string[] }
   | { status: 'failed'; reason: CheckerFailure }
+) & { modelCall?: ModelCall }
 
 /** One deterministic or model-backed check. Register it in `checkers/index.ts`. */
 export interface Checker {

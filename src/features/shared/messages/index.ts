@@ -4,6 +4,7 @@ import { aiMessages } from './ai'
 import { brandsMessages } from './brands'
 import { claimsMessages } from './claims'
 import { commonMessages } from './common'
+import { coverageMessages } from './coverage'
 import { creativesMessages } from './creatives'
 import { dataExportMessages } from './data-export'
 import { destinationMessages } from './destination'
@@ -44,6 +45,7 @@ export const messages = {
   radar: radarMessages,
   rules: rulesMessages,
   destination: destinationMessages,
+  coverage: coverageMessages,
 } as const
 
 type Messages = typeof messages
