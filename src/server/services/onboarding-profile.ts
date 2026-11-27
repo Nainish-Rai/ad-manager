@@ -102,8 +102,12 @@ function fact<T>(value: T | undefined, confidence: number): PrefilledFact<T> {
   return { value, uncertain: value === undefined || confidence < PREFILL_CONFIDENCE_THRESHOLD }
 }
 
+/** Models sometimes write "unknown" instead of leaving the text blank. */
+const NO_VALUE = /^(unknown|n\/?a|none|not (stated|specified|mentioned|available)|unspecified)\.?$/i
+
 function textValue(output: { value: string; confidence: number }): PrefilledFact<string> {
-  return fact(output.value.trim() || undefined, output.confidence)
+  const value = output.value.trim()
+  return fact(value && !NO_VALUE.test(value) ? value : undefined, output.confidence)
 }
 
 function yesNoValue(value: 'yes' | 'no' | 'unknown'): boolean | undefined {

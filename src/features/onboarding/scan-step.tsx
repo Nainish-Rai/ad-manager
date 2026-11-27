@@ -57,7 +57,8 @@ export function ScanStep({ website, failure }: ScanStepProps) {
   return (
     <div className="flex flex-col gap-4">
       {failure ? <ScanFailure failure={failure} /> : null}
-      <ActionError state={scanState} />
+      {/* A failed scan is recorded, so the page already shows it as `failure`; show other errors here. */}
+      {failure ? null : <ActionError state={scanState} />}
       <Card className="flex flex-col gap-3 p-4">
         <h2 className="text-foreground text-base font-medium">Check your homepage</h2>
         <form ref={formRef} action={scanAction} className="flex flex-wrap items-end gap-3">

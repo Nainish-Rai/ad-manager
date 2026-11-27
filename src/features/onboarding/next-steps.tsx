@@ -83,7 +83,7 @@ function ClaimsStep({ claims }: { claims: OnboardingView['claims'] }) {
             safety information to build it.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Button render={<Link href="/claims" />} variant="outline">
+            <Button render={<Link href="/claims" />} nativeButton={false} variant="outline">
               Go to Claims
             </Button>
             {claims.status === 'todo' ? <SkipButton step="claims" /> : null}
@@ -116,8 +116,8 @@ function ReviewerStep({ reviewer }: { reviewer: OnboardingView['reviewer'] }) {
         <Button type="submit" loading={pending} disabled={pending}>
           Send invitation
         </Button>
-        {reviewer.status === 'todo' ? <SkipButton step="reviewer" /> : null}
       </form>
+      {reviewer.status === 'todo' ? <SkipButton step="reviewer" /> : null}
     </StepCard>
   )
 }
@@ -179,13 +179,13 @@ function RadarStep({ radar }: { radar: OnboardingView['radar'] }) {
           }
           placeholder="semaglutide, Wegovy"
         />
-        <div className="flex flex-wrap gap-3">
+        <div>
           <Button type="submit" loading={pending} disabled={pending}>
             Watch these
           </Button>
-          {radar.status === 'todo' ? <SkipButton step="radar" /> : null}
         </div>
       </form>
+      {radar.status === 'todo' ? <SkipButton step="radar" /> : null}
     </StepCard>
   )
 }

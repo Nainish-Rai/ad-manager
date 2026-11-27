@@ -4,8 +4,16 @@ import { Card } from '@/ui/card'
 import { CheckFindings, FindingList, VerdictPerLayer, type FindingSlots } from '../findings'
 import { PrecedentCard } from '../precedents/precedent-card'
 
+const SPAN_LABELS: Record<string, string> = {
+  homepage_text: 'Homepage text',
+  primaryText: 'Primary text',
+  page_source: 'Page source',
+}
+
 /** Precedents under each Finding (#35). Rewrites (#13) slot in beside them once that slice lands. */
 const slots: FindingSlots<OnboardingFinding> = {
+  // Only the label: the homepage text is too long to show around each span.
+  sourceFor: (finding) => ({ label: SPAN_LABELS[finding.span.field] ?? finding.span.field, text: '' }),
   renderFooter: (finding) =>
     finding.precedents.length > 0 ? (
       <div className="flex flex-col gap-2">
