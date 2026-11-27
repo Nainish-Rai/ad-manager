@@ -7,7 +7,8 @@ const verifyDistDir = process.env.VERIFY_DIST_DIR
 const nextConfig: NextConfig = {
   serverExternalPackages: ['@libsql/client', 'libsql'],
   // Image creatives are up to 10 MB (#9); the default Server Action body limit is 1 MB.
-  experimental: { serverActions: { bodySizeLimit: '11mb' } },
+  // Source document PDFs are up to 25 MB (#10), so the shared limit is the larger of the two.
+  experimental: { serverActions: { bodySizeLimit: '26mb' } },
   ...(verifyDistDir
     ? { distDir: verifyDistDir, typescript: { tsconfigPath: process.env.VERIFY_TSCONFIG } }
     : {}),

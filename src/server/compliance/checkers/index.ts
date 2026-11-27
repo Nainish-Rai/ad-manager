@@ -1,4 +1,5 @@
 import type { Checker } from '../types'
+import { claimsChecker } from './claims'
 import { createDestinationPageTextChecker, destinationPixelChecker } from './destination'
 import { judgeChecker } from './judge'
 import { lexiconChecker } from './lexicon'
@@ -21,5 +22,6 @@ export const checkers: readonly Checker[] = [
   compoundedSamenessChecker,
   compoundedDisclosureChecker,
   prescriptionCertificationChecker,
+  claimsChecker,
   judgeChecker,
 ]

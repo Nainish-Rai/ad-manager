@@ -12,4 +12,26 @@ export const claimsMessages: Record<ClaimsReason, UserMessage> = {
     action: 'Upload a text-based PDF, not a scan.',
   },
   page_out_of_range: { title: 'That page is not in the document.', action: 'Check the page number.' },
+  unreadable_pdf: {
+    title: 'That PDF could not be opened.',
+    action: 'Check it opens on your computer, then upload it again.',
+  },
+  upload_failed: { title: 'The upload did not finish.', action: 'Try again; nothing was saved.' },
+  embedding_unavailable: {
+    title: 'We could not index this Claim for matching.',
+    action: 'Try again in a moment; nothing was saved.',
+  },
+  approved_claim_retired: {
+    title: 'That Approved Claim was already retired.',
+    action: 'Refresh to see the current library.',
+  },
+  model_unavailable: {
+    title: 'The AI could not check these Claims.',
+    action: 'Try again shortly. If it keeps failing, ask your operator to check the MiniMax key.',
+  },
+  model_output_invalid: { title: 'The AI returned something we could not use.', action: 'Try again.' },
+  checker_error: {
+    title: 'Matching against Approved Claims failed.',
+    action: 'Try again; if it keeps failing, contact support.',
+  },
 }
