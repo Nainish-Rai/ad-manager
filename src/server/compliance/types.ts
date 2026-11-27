@@ -10,6 +10,8 @@ export type CheckInput = {
     channel: 'meta' | 'google_search'
     fields: Record<string, string>
     imageText: { status: 'none' } | { status: 'unreadable' } | { status: 'read'; text: string }
+    /** The image creative and what the vision model saw in it (#9). Absent when the Ad Version has no image. */
+    image?: { path: string; beforeAfter: BeforeAfterReading }
   }
   destination:
     | { status: 'not_provided' }
@@ -28,6 +30,12 @@ export type CheckInput = {
 }
 
 export type Authority = 'fda' | 'ftc' | 'meta' | 'google'
+
+/** Whether the image creative shows before/after imagery, or why the vision model could not tell (#9). */
+export type BeforeAfterReading =
+  | { status: 'detected'; confidence: number; description: string }
+  | { status: 'not_detected' }
+  | { status: 'unavailable'; reason: 'model_unavailable' | 'model_output_invalid' }
 
 export type ProductProfileFacts = {
   prescription: boolean
@@ -59,7 +67,9 @@ export type ApprovedClaimRef = { id: string; text: string; sourceDocumentId: str
 
 /** Where in the Ad Version or Destination a Finding points. */
 export type FindingSpan = {
-  source: 'ad_field' | 'image_text' | 'destination'
+  /** `image` points at the imagery itself (before/after), `image_text` at text read from the image. */
+  source: 'ad_field' | 'image_text' | 'destination' | 'image'
+  /** For `image` and `image_text` spans, the stored image path. */
   field: string
   start: number
   end: number
@@ -87,6 +97,9 @@ export type SkipReason =
   | 'no_claims_library'
   /** The LLM judge could not reach the model (not configured, outage, timeout, rate limit). */
   | 'judge_unavailable'
+  | 'no_image'
+  | 'image_unreadable'
+  | 'vision_unavailable'
 
 export type CheckerFailure = 'model_unavailable' | 'model_output_invalid' | 'checker_error'
 

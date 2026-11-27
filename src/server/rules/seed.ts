@@ -1,5 +1,6 @@
 import type { Authority, RuleData } from '../compliance'
 import type { TRACKING_PIXEL_RULE_CHECK } from '../compliance/checkers/destination'
+import type { BEFORE_AFTER_RULE_CHECK } from '../compliance/checkers/image'
 import type { Layer, Severity } from '../domain/verdict'
 
 /**
@@ -17,8 +18,8 @@ export type SeedRule = {
   sourceText: string
   sourceUrl: string
   effectiveDate: string
-  /** Which checker handles the Rule: the wording checkers, or the Destination pixel checker. */
-  data: RuleData | { check: typeof TRACKING_PIXEL_RULE_CHECK }
+  /** Which checker handles the Rule: the wording checkers, the Destination pixel checker or the image checker. */
+  data: RuleData | { check: typeof TRACKING_PIXEL_RULE_CHECK } | { check: typeof BEFORE_AFTER_RULE_CHECK }
 }
 
 export type SeedRulePack = {
@@ -319,6 +320,16 @@ const meta: SeedRulePack = {
         judgeGuidance:
           'Weight-loss wording that shames appearance (“muffin top”, “ugly belly fat”), promises results within a set timeframe without a disclaimer, or uses clickbait exaggeration.',
       },
+    },
+    {
+      code: 'META-BEFORE-AFTER-IMAGERY',
+      title: 'Before/after imagery in a health ad',
+      severity: 'S2',
+      sourceText:
+        'Meta Advertising Standards, Health and Wellness: ads must not contain “before-and-after” images or images with unexpected or unlikely results.',
+      sourceUrl: META_HEALTH_WELLNESS,
+      effectiveDate: POLICY_TEXT_VERIFIED_ON,
+      data: { check: 'before_after_imagery' },
     },
   ],
 }

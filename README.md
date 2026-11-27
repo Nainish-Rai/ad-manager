@@ -40,6 +40,7 @@ one Organization. The rule-change queue (`/admin`) is global and open only to em
 
 There is no test suite yet, by decision; typecheck, lint and build are the gates, and CI runs all three.
 `/states` (not in the navigation) shows every rendering of the shared async view for manual testing.
+`/states/creatives` (not in the navigation) shows every state of the Ad image upload component.
 
 ## Where code lives
 
