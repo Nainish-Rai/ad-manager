@@ -8,9 +8,9 @@ Clean up on success and failure. The EXIT trap set at launch
 ```sh
 agent-browser --session "$RUN_ID" close
 agent-browser --session "$RUN_ID-b" close
-$VERIFY_CLEANUP                                  # harness (#26)
+$VERIFY_CLEANUP                                  # marks run.json cleaned; idempotent
 # by hand: kill -TERM -- -"$APP_PID"; rm -rf "$TMP"
-jq '.status="cleaned"' "$EVID/run.json" > "$EVID/run.tmp" && mv "$EVID/run.tmp" "$EVID/run.json"
+#          jq '.status="cleaned"' "$EVID/run.json" > "$EVID/run.tmp" && mv "$EVID/run.tmp" "$EVID/run.json"
 ```
 
 Done when all hold:
@@ -25,9 +25,12 @@ A second cleanup is harmless.
 ## Stale runs
 
 ```sh
-for f in ~/.ad-manager-verify/*/run.json; do jq -r 'select(.status!="cleaned") | "\(.runId) \(.pid)"' "$f"; done
-ps -o pid,lstart,command -p <pid>
+pnpm -s verify:cleanup --stale          # runs not cleaned whose processes are gone
+pnpm -s verify:cleanup --run-id <id>    # then clean each one
 ```
+
+The harness records each process's pid, process group, `ps` start time and
+command line in `run.json` and checks all of them before signalling.
 
 Signal a recorded pid only when `ps` shows it is still the dev server started
 for that run (command line and start time match). A pid reused by another
