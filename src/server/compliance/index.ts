@@ -14,3 +14,10 @@ export type {
   SkipReason,
   StructuredModel,
 } from './types'
+export {
+  PROFILE_CHECKER_IDS,
+  skippedProfileChecks,
+  type ProfileCheckerId,
+  type SkippedProfileCheck,
+} from './checkers/profile'
+export type { ProductProfileFact, ProductProfileFacts } from './types'

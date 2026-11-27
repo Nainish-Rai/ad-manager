@@ -3,6 +3,9 @@ import { createDestinationPageTextChecker, destinationPixelChecker } from './des
 import { judgeChecker } from './judge'
 import { lexiconChecker } from './lexicon'
 import { beforeAfterChecker, imageTextChecker } from './image'
+import { compoundedSamenessChecker } from './profile'
+import { compoundedDisclosureChecker } from './profile'
+import { prescriptionCertificationChecker } from './profile'
 
 /**
  * Every registered checker, in run order: deterministic checkers first, the LLM judge last.
@@ -15,5 +18,8 @@ export const checkers: readonly Checker[] = [
   imageTextChecker,
   beforeAfterChecker,
   lexiconChecker,
+  compoundedSamenessChecker,
+  compoundedDisclosureChecker,
+  prescriptionCertificationChecker,
   judgeChecker,
 ]
