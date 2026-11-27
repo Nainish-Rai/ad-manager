@@ -8,9 +8,11 @@ import { AuthFrame } from './auth-frame'
 
 export function SignUpScreen() {
   return (
-    <AuthFrame title="Create your account" description="You become the Admin of a new Organization.">
+    <AuthFrame
+      title="Create your account"
+      description="You become the Admin of a new Organization. We check your homepage first."
+    >
       <AuthForm action={signUpAction} submitLabel="Create account">
-        <Field id="name" name="name" label="Your name" autoComplete="name" required />
         <Field id="email" name="email" label="Work email" type="email" autoComplete="email" required />
         <Field
           id="password"
@@ -26,6 +28,16 @@ export function SignUpScreen() {
           name="organizationName"
           label="Organization name"
           autoComplete="organization"
+          required
+        />
+        <Field
+          id="website"
+          name="website"
+          label="Company website"
+          type="text"
+          inputMode="url"
+          autoComplete="url"
+          placeholder="yourcompany.com"
           required
         />
       </AuthForm>

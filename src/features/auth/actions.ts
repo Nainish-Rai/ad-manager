@@ -27,7 +27,8 @@ export async function signUpAction(previous: FormState, formData: FormData): Pro
   if (!result.ok && result.reason !== 'organization_not_created') {
     return { status: 'error', message: messages.account[result.reason] }
   }
-  redirect('/dashboard')
+  // Onboarding scans the website entered here first (#14).
+  redirect('/onboarding')
 }
 
 /** An invitee joins the inviting Organization with the invited role; no Organization is created. */
