@@ -4,6 +4,7 @@ import { generateStructured, type AiReason } from '../../ai'
 import { check, type CheckInput, type CheckOptions, type EngineFinding } from '../../compliance'
 import type { FindingSpan } from '../../compliance/types'
 import { err, ok, type Result } from '../../domain/result'
+import { SEVERITIES } from '../../domain/verdict'
 
 /**
  * Rewrites for Findings (#12). Asks the model for replacements of one Finding's span, re-checks every
@@ -117,8 +118,8 @@ function usableCandidates(
 
 /**
  * Checks the current text once as a baseline and every candidate against the same input. A candidate
- * survives when no Finding for the same Rule remains in the replaced text and no Finding appears that the
- * baseline didn't have.
+ * survives when no Finding for the same Rule remains in the replaced text and every Finding the re-check
+ * raises was already in the baseline.
  */
 async function recheckCandidates(
   finding: RewriteTarget,
@@ -131,13 +132,11 @@ async function recheckCandidates(
       check(withField(run.input, finding.span.field, candidate.fieldText), run.options),
     ),
   ])
-  const baselineKeys = new Set(baseline.findings.map(findingKey))
   return candidates.filter((candidate, index) => {
     const found = results[index]?.findings ?? []
-    const replaced = { start: finding.span.start, end: finding.span.start + candidate.text.length }
-    const stillThere = found.some((other) => coversTarget(other, finding, replaced))
-    const added = found.some((other) => !baselineKeys.has(findingKey(other)))
-    return !stillThere && !added
+    const edit = editOf(finding.span, candidate.text)
+    const stillThere = found.some((other) => coversTarget(other, finding, edit))
+    return !stillThere && addsNoFindings(found, baseline.findings, edit)
   })
 }
 
@@ -145,21 +144,59 @@ function withField(input: CheckInput, field: string, text: string): CheckInput {
   return { ...input, adVersion: { ...input.adVersion, fields: { ...input.adVersion.fields, [field]: text } } }
 }
 
-/** Spans move when text before them changes length, so a Finding is identified by its Rule and wording. */
-function findingKey(finding: EngineFinding): string {
-  return [finding.ruleId, finding.span.source, finding.span.field, finding.span.text].join('\u0000')
+/** Where the Rewrite replaced text: `start`–`end` in the current field, `start`–`replacedEnd` after it. */
+type Edit = { field: string; start: number; end: number; replacedEnd: number }
+
+function editOf(span: FindingSpan, text: string): Edit {
+  return { field: span.field, start: span.start, end: span.end, replacedEnd: span.start + text.length }
 }
 
-function coversTarget(
-  other: EngineFinding,
-  target: RewriteTarget,
-  replaced: { start: number; end: number },
-): boolean {
+function coversTarget(other: EngineFinding, target: RewriteTarget, edit: Edit): boolean {
   return (
     other.ruleId === target.ruleId &&
     other.span.source === target.span.source &&
     other.span.field === target.span.field &&
-    other.span.start <= replaced.end &&
-    replaced.start <= other.span.end
+    other.span.start <= edit.replacedEnd &&
+    edit.start <= other.span.end
   )
+}
+
+/** Each re-check Finding must match its own baseline Finding; one baseline Finding never excuses two. */
+function addsNoFindings(
+  found: readonly EngineFinding[],
+  baseline: readonly EngineFinding[],
+  edit: Edit,
+): boolean {
+  const unmatched = [...baseline]
+  return found.every((after) => {
+    const index = unmatched.findIndex((before) => isSameFinding(before, after, edit))
+    if (index < 0) return false
+    unmatched.splice(index, 1)
+    return true
+  })
+}
+
+/**
+ * The same Finding as before the Rewrite: same Rule and place, and no more severe. Its quote may have moved
+ * or changed, since an overlapping Finding reads the rewritten words too (#48).
+ */
+function isSameFinding(before: EngineFinding, after: EngineFinding, edit: Edit): boolean {
+  if (before.ruleId !== after.ruleId) return false
+  if (before.span.source !== after.span.source || before.span.field !== after.span.field) return false
+  if (SEVERITIES.indexOf(after.displaySeverity) < SEVERITIES.indexOf(before.displaySeverity)) return false
+  return before.span.text === after.span.text || overlaps(spanAfterEdit(before.span, edit), after.span)
+}
+
+/** A span's place in the rewritten field: shifted when after the edit, stretched when it touches it. */
+function spanAfterEdit(span: FindingSpan, edit: Edit): { start: number; end: number } {
+  if (span.source !== 'ad_field' || span.field !== edit.field) return span
+  const shift = edit.replacedEnd - edit.end
+  return {
+    start: span.start < edit.end ? Math.min(span.start, edit.start) : span.start + shift,
+    end: span.end > edit.start ? Math.max(span.end + shift, edit.replacedEnd) : span.end,
+  }
+}
+
+function overlaps(a: { start: number; end: number }, b: { start: number; end: number }): boolean {
+  return a.start < b.end && b.start < a.end
 }
