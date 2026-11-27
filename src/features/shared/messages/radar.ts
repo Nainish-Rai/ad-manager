@@ -15,4 +15,8 @@ export const radarMessages: Record<RadarReason, UserMessage> = {
     title: 'A regulatory source changed its format.',
     action: 'Our team has been notified; updates from it are paused.',
   },
+  ingest_already_running: {
+    title: 'An ingest is already running.',
+    action: 'Its progress shows on the Radar; new updates appear when it finishes.',
+  },
 }

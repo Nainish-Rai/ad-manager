@@ -21,7 +21,8 @@
     "verify:launch": "node scripts/verify/launch.mjs",
     "verify:seed": "node scripts/verify/seed.mjs",
     "verify:cleanup": "node scripts/verify/cleanup.mjs",
-    "scrape:fda": "tsx scripts/scrape-fda.ts"
+    "scrape:fda": "tsx scripts/scrape-fda.ts",
+    "ingest:regulatory": "tsx scripts/ingest-regulatory.ts"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^3.0.96",
