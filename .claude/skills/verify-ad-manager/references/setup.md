@@ -27,7 +27,8 @@ about 10 s on a warm checkout; the first page compile adds more.
 
 ## Prerequisites
 
-Node and pnpm matching the lockfile, `pnpm install --frozen-lockfile` done in the
+Node and pnpm matching the lockfile (Node 22.18+: the seed imports
+`src/server/rules/seed.ts` directly), `pnpm install --frozen-lockfile` done in the
 checkout, `sqlite3`, `lsof`, `agent-browser` 0.42+ (`agent-browser --version`).
 Load the MiniMax key into the environment without printing it:
 
@@ -86,6 +87,7 @@ To add a fixture, append to the lists in `scripts/verify/seed.mjs` (`ACCOUNTS`,
 
 | Fixture | Use |
 | --- | --- |
+| The app's Rule Packs (FDA, FTC, Meta, Google from `src/server/rules/seed.ts`), inserted before anything else | Seeded Findings and the Rule change carry real Rule ids, as a full Check writes them, so Precedents and Rewrites behave as after a real Check |
 | Accounts `marketer`, `marketer2`, `reviewer`, `admin` in Organization "Verify Health Co" | Each role; `marketer2` for "another author" |
 | Account `operator` (in `OPERATOR_EMAILS`), Admin of a separate Organization "Verify Concierge" | Rule-change queue, Policy Flags, cross-Organization isolation |
 | Brand "Verify GLP-1 (compounded)", complete Product Profile, no certification on file | S1 sameness, disclosure and certification Findings |
@@ -99,6 +101,10 @@ To add a fixture, append to the lists in `scripts/verify/seed.mjs` (`ACCOUNTS`,
 
 Unreachable Destination is a closed port: `fixtures.destinations.unreachable`.
 `fixtures.destinationStates` names the scan state each URL should produce.
+The scanner refuses private addresses, so the harness sets
+`DESTINATION_ALLOWED_PRIVATE_HOSTS` to the fixture server's and the closed
+port's `host:port`; a hand launch must export the same before `$DEV_CMD`, or
+every fixture comes back `blocked`. Any other private address is still refused.
 
 ## Run variants
 

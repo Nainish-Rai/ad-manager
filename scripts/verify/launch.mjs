@@ -212,6 +212,11 @@ async function startApp(run) {
       DATABASE_URL: `file:${run.dbPath}`,
       BETTER_AUTH_SECRET: randomBytes(32).toString('hex'),
       BETTER_AUTH_URL: url,
+      // The Destination scanner refuses private addresses; let it reach only this run's fixture server and the
+      // closed port behind `unreachable`.
+      DESTINATION_ALLOWED_PRIVATE_HOSTS: [run.fixtures.destinations.robotsTxt, run.fixtures.destinations.unreachable]
+        .map((url) => new URL(url).host)
+        .join(','),
       OPERATOR_EMAILS: operatorEmails.length ? operatorEmails.join(',') : 'operator@verify.example.com',
       // Relative to the repo: Next resolves both against the project dir.
       VERIFY_DIST_DIR: distDirFor(runId),

@@ -3,7 +3,7 @@
 // Refuses a DB that already has an Organization. Passwords go only to --out (mode 600), never stdout.
 import { createClient } from '@libsql/client'
 import { hashPassword } from 'better-auth/crypto'
-import { randomBytes } from 'node:crypto'
+import { randomBytes, randomUUID } from 'node:crypto'
 import { copyFileSync, mkdirSync, statSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 
@@ -132,7 +132,7 @@ const DISCLOSURE = 'Compounded semaglutide is not FDA-approved. Prescription onl
 /**
  * One Ad per lifecycle state. Append an entry to add a fixture: `versions` are oldest first (the last is
  * current), `check` is the completed full Check on the current version, `review` a Reviewer's decision on it.
- * A finding's `quote` must appear in its `field`.
+ * A finding's `rule` is a Rule code from src/server/rules/seed.ts and its `quote` must appear in its `field`.
  */
 export const ADS = [
   {
@@ -200,7 +200,7 @@ export const ADS = [
     check: {
       findings: [
         {
-          rule: 'FTC-WEIGHT-LOSS-CLAIM',
+          rule: 'FTC-WEIGHT-LOSS-QUANTIFIED',
           layer: 'regulatory',
           severity: 'S2',
           confidence: 0.9,
@@ -210,7 +210,7 @@ export const ADS = [
           message: 'Specific weight-loss amount without substantiation from an Approved Claim.',
         },
         {
-          rule: 'FDA-COMPOUNDED-DISCLOSURE',
+          rule: 'FDA-COMPOUNDED-NOT-APPROVED-DISCLOSURE',
           layer: 'regulatory',
           severity: 'S3',
           confidence: 0.85,
@@ -357,6 +357,45 @@ const json = (value) => (value === null || value === undefined ? null : JSON.str
 const bool = (value) => (value === null || value === undefined ? null : value ? 1 : 0)
 
 /**
+ * Insert the app's seed Rule Packs as `ensureSeedRulePacks` (src/server/rules/index.ts) would on the first Check,
+ * so seeded Findings and the Rule change point at real Rules. Returns Rule ids by code.
+ */
+async function seedRulePacks(client) {
+  const { SEED_RULE_PACKS } = await import('../../src/server/rules/seed.ts')
+  const existing = await client.execute('select authority from rule_packs')
+  const seeded = new Set(existing.rows.map((row) => row.authority))
+  const missing = SEED_RULE_PACKS.filter((pack) => !seeded.has(pack.authority))
+  const statements = missing.flatMap((pack) => {
+    const rulePackId = randomUUID()
+    return [
+      {
+        sql: 'insert into rule_packs (id, authority, name, version) values (?, ?, ?, ?)',
+        args: [rulePackId, pack.authority, pack.name, pack.version],
+      },
+      ...pack.rules.map((rule) => ({
+        sql: `insert into rules (id, rule_pack_id, code, layer, title, source_text, source_url, effective_date,
+          default_severity, data) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        args: [
+          randomUUID(),
+          rulePackId,
+          rule.code,
+          pack.layer,
+          rule.title,
+          rule.sourceText,
+          rule.sourceUrl,
+          rule.effectiveDate,
+          rule.severity,
+          json(rule.data),
+        ],
+      })),
+    ]
+  })
+  await client.batch(statements, 'write')
+  const rows = await client.execute('select id, code from rules')
+  return new Map(rows.rows.map((row) => [row.code, row.id]))
+}
+
+/**
  * Seed `dbPath`. Returns `{ accounts, fixtures }`; accounts carry their generated passwords.
  * `destinationUrl(key)` resolves a Destination fixture key to a URL (defaults to an unreachable host).
  */
@@ -366,6 +405,14 @@ export async function seed({ dbPath, uploadsDir, destinationUrl = (key) => `http
     const existing = await client.execute('select count(*) as n from organization')
     if (Number(existing.rows[0]?.n) > 0)
       throw new Error(`refusing to seed: ${dbPath} already has an Organization`)
+
+    // Findings store the Rule's id, as the engine does, so the Rule Packs must exist first.
+    const ruleIds = await seedRulePacks(client)
+    const ruleIdFor = (code) => {
+      const id = ruleIds.get(code)
+      if (!id) throw new Error(`seed fixture: no Rule with code ${code} in src/server/rules/seed.ts`)
+      return id
+    }
 
     const statements = []
     const add = (sql, args = []) => statements.push({ sql, args })
@@ -578,12 +625,18 @@ export async function seed({ dbPath, uploadsDir, destinationUrl = (key) => `http
               orgId,
               checkId,
               currentVersionId,
-              finding.rule,
+              ruleIdFor(finding.rule),
               finding.layer,
               finding.severity,
               finding.confidence < 0.6 ? 'S4' : finding.severity,
               finding.confidence,
-              json({ field: finding.field, start, end: start + finding.quote.length, text: finding.quote }),
+              json({
+                source: 'ad_field',
+                field: finding.field,
+                start,
+                end: start + finding.quote.length,
+                text: finding.quote,
+              }),
               finding.citation,
               finding.message,
               started + 4000,
@@ -650,18 +703,10 @@ export async function seed({ dbPath, uploadsDir, destinationUrl = (key) => `http
       ads[ad.key] = entry
     }
 
-    // Use the active FDA Rule Pack if a migration already ships one; otherwise create a seed pack.
     const pack = await client.execute(
       "select id from rule_packs where authority = 'fda' and active = 1 order by version desc limit 1",
     )
-    let rulePackId = pack.rows[0]?.id
-    if (!rulePackId) {
-      rulePackId = sid(901)
-      add(
-        "insert into rule_packs (id, authority, name, version, active, created_at) values (?, 'fda', 'FDA (verify seed)', 1, 1, ?)",
-        [rulePackId, tick()],
-      )
-    }
+    const rulePackId = pack.rows[0].id
     const update = REGULATORY_UPDATE
     const published = tick()
     add(

@@ -6,13 +6,26 @@ export type AddressCheck = { status: 'public' } | { status: 'private' } | { stat
 /**
  * Destinations are user input fetched from our server, so loopback, private and link-local addresses are refused.
  * Checked on every hop; a DNS answer that changes between this lookup and the fetch is not covered (local MVP).
+ * The only exception is an exact `host:port` listed in `DESTINATION_ALLOWED_PRIVATE_HOSTS`, which the verify
+ * harness sets to its fixture server; unset, nothing is allowed.
  */
-export async function checkAddress(hostname: string): Promise<AddressCheck> {
-  const host = hostname.replace(/^\[|\]$/g, '')
+export async function checkAddress(url: URL): Promise<AddressCheck> {
+  if (allowedPrivateHosts().has(url.host)) return { status: 'public' }
+  const host = url.hostname.replace(/^\[|\]$/g, '')
   if (host === 'localhost' || host.endsWith('.localhost')) return { status: 'private' }
   const addresses = isIP(host) ? [host] : await resolve(host)
   if (addresses.length === 0) return { status: 'dns_failed' }
   return addresses.some(isPrivateAddress) ? { status: 'private' } : { status: 'public' }
+}
+
+function allowedPrivateHosts(): Set<string> {
+  const value = process.env.DESTINATION_ALLOWED_PRIVATE_HOSTS ?? ''
+  return new Set(
+    value
+      .split(',')
+      .map((entry) => entry.trim().toLowerCase())
+      .filter(Boolean),
+  )
 }
 
 async function resolve(host: string): Promise<string[]> {
