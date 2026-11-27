@@ -1,0 +1,16 @@
+import type { Role } from '@/server/domain/roles'
+
+export type NavItem = { href: string; label: string; roles?: readonly Role[] }
+
+/** Sidebar navigation. Append-only: one line per screen. */
+export const navigation: readonly NavItem[] = [
+  { href: '/dashboard', label: 'Dashboard' },
+  { href: '/studio', label: 'Studio' },
+  { href: '/ads', label: 'Ads' },
+  { href: '/reviews', label: 'Reviews' },
+  { href: '/radar', label: 'Radar' },
+  { href: '/claims', label: 'Claims' },
+  { href: '/settings', label: 'Settings' },
+  { href: '/onboarding', label: 'Onboarding' },
+  { href: '/admin', label: 'Rule changes', roles: ['admin'] },
+]

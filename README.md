@@ -2,4 +2,72 @@
 
 # ad-manager
 
-Created in [T3 Code](https://t3.codes).
+A workspace where telehealth Marketers create Ads and Reviewers sign off on them, with AI checking every Ad
+against current US regulatory and platform rules. Spec: issue #1. Conventions: issue #2. Glossary: [CONTEXT.md](CONTEXT.md).
+
+## Run locally
+
+Requirements: Node 22+ and pnpm 10.
+
+1. `pnpm install`
+2. Create `.env.local` with the variables listed in `.env.example` (table below).
+3. `pnpm dev`, then open http://localhost:3000.
+
+The SQLite database (`local.db` by default) is created and migrated when the server starts. Choose
+**Create an account** and you land on the Dashboard as the Admin of a new Organization.
+
+| Variable             | Needed for  | Notes                                                  |
+| -------------------- | ----------- | ------------------------------------------------------ |
+| `DATABASE_URL`       | database    | libSQL URL; defaults to `file:local.db`                |
+| `BETTER_AUTH_SECRET` | sign-in     | random string, 32+ characters (`openssl rand -hex 32`) |
+| `BETTER_AUTH_URL`    | sign-in     | defaults to `http://localhost:3000`                    |
+| `MINIMAX_API_KEY`    | AI features | MiniMax OpenAI-compatible API; never logged            |
+
+## Scripts
+
+| Command                            | What it does                                                                      |
+| ---------------------------------- | --------------------------------------------------------------------------------- |
+| `pnpm dev`                         | dev server                                                                        |
+| `pnpm typecheck`                   | `tsc --noEmit`                                                                    |
+| `pnpm lint`                        | ESLint, including `switch-exhaustiveness-check`                                   |
+| `pnpm build`                       | production build                                                                  |
+| `pnpm format`                      | Prettier                                                                          |
+| `pnpm db:generate --name <change>` | new migration from the schema                                                     |
+| `scripts/merge-gate.sh <pr>`       | rebase a PR on `origin/main` and run the gates; prints the head SHA, never merges |
+
+There is no test suite yet, by decision; typecheck, lint and build are the gates, and CI runs all three.
+`/states` (not in the navigation) shows every rendering of the shared async view for manual testing.
+
+## Where code lives
+
+```
+src/
+  app/                    routes only; (app) needs a member of an Organization, (auth) is public
+  features/<screen>/      screen components; shared/ holds the async view, message maps and the screen frame
+  server/
+    services/             one file per area, one function per user intent, (actor, input) → Result
+    domain/               pure: Result, roles, verdicts, explicit states, the Ad lifecycle table
+    compliance/           pure engine: check(input) → CheckResult; checkers/index.ts is the checker list
+    ai/                   MiniMax via the AI SDK; models.ts maps each task to a model
+    auth/                 Better Auth (email + password, organization plugin) and requireActor(role?)
+    db/                   Drizzle schema per area behind schema/index.ts, migrations
+    generation/ destination/ regulatory/ export/ workflows/   filled by later slices
+  ui/                     nainish-agents-kit components; ui/theme/ holds the theme tokens
+```
+
+## Shared files: add lines only
+
+Parallel slices meet in a few files. Change them only by adding lines, so rebases conflict trivially:
+
+- `src/server/db/schema/index.ts` (one `export *` per area schema file)
+- `src/server/compliance/checkers/index.ts` (one checker per line)
+- `src/features/shell/navigation.ts` (one screen per line)
+- `src/features/shared/messages/index.ts` (one area per line)
+
+Migrations: each slice generates its own (`pnpm db:generate --name <slice>`) after rebasing on `main`, so the
+Drizzle journal stays linear. If two slices race, the second one regenerates after rebasing.
+
+## Theme
+
+Light only for the MVP. `src/ui/theme/classic.css` holds the Classic tokens from nainish-agents-kit as a stand-in;
+swapping in the Glaze theme means replacing the one import in `src/app/globals.css`.
