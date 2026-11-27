@@ -1,0 +1,28 @@
+{
+  "source": {
+    "dedupeKey": "fda_warning_letters:728290",
+    "kind": "fda_warning_letters",
+    "company": "Nova Vascular LLC dba NOVARX",
+    "issuedOn": "2026-06-08",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/nova-vascular-llc-dba-novarx-728290-06082026"
+  },
+  "product": "Compounded semaglutide and tirzepatide products",
+  "channel": "website",
+  "citedRegulation": "FD&C Act 502(a), 502(bb) [21 U.S.C. §§ 352(a), 352(bb)]; FD&C Act 301(a), 301(c) [21 U.S.C. §§ 331(a), 331(c)]; FD&C Act 201(g), 201(p), 503(a), 503(b), 503A, 503B [21 U.S.C. §§ 321(g), 321(p), 353(a), 353(b), 353a, 353b]; 21 CFR 201.1(a), 201.1(h)(2)",
+  "examples": [
+    {
+      "text": "…access to the same active ingredient found in Ozempic.",
+      "label": "violative",
+      "violationTypes": [
+        "compounded_sameness"
+      ]
+    },
+    {
+      "text": "FDA Approved Pharmacies",
+      "label": "violative",
+      "violationTypes": [
+        "compounded_sameness"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "source": {
+    "dedupeKey": "fda_warning_letters:728294",
+    "kind": "fda_warning_letters",
+    "company": "Thrivelab Co. dba Thrivelab",
+    "issuedOn": "2026-06-08",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/thrivelab-co-dba-thrivelab-728294-06082026"
+  },
+  "product": "Compounded semaglutide products",
+  "channel": "website",
+  "citedRegulation": "FD&C Act §§ 201(g), 201(p), 301(a), 301(c), 502(a), 502(bb), 503(b), 503(b)(1), 503(b)(2), 503A, 503B, 503B(a)(10)(A)(ii); 21 CFR 201.1(a), 201.1(h)(2); 45 Fed. Reg. 25760, 25765 (Apr. 15, 1980)",
+  "examples": [
+    {
+      "text": "Same active ingredient as Ozempic®",
+      "label": "violative",
+      "violationTypes": [
+        "compounded_sameness"
+      ]
+    },
+    {
+      "text": "Same active ingredient as Wegovy and Ozempic",
+      "label": "violative",
+      "violationTypes": [
+        "compounded_sameness"
+      ]
+    },
+    {
+      "text": "clinically proven to work",
+      "label": "violative",
+      "violationTypes": [
+        "unsubstantiated_efficacy",
+        "compounded_sameness"
+      ]
+    }
+  ]
+}

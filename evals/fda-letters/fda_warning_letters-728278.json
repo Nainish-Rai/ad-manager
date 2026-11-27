@@ -1,0 +1,28 @@
+{
+  "source": {
+    "dedupeKey": "fda_warning_letters:728278",
+    "kind": "fda_warning_letters",
+    "company": "Public Health Solution LLC dba DrMedHealth",
+    "issuedOn": "2026-06-08",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/public-health-solution-llc-dba-drmedhealth-728278-06082026"
+  },
+  "product": "Compounded semaglutide and tirzepatide products",
+  "channel": "website",
+  "citedRegulation": "FD&C Act 502(a), 502(bb), 301(a), 301(c), 503A, 503B; 21 U.S.C. §§ 352(a), 352(bb), 331(a), 331(c), 353a, 353b",
+  "examples": [
+    {
+      "text": "Same active ingredient as Ozempic®",
+      "label": "violative",
+      "violationTypes": [
+        "compounded_sameness"
+      ]
+    },
+    {
+      "text": "Same active ingredient as Mounjaro®",
+      "label": "violative",
+      "violationTypes": [
+        "compounded_sameness"
+      ]
+    }
+  ]
+}

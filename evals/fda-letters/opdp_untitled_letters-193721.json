@@ -1,0 +1,42 @@
+{
+  "source": {
+    "dedupeKey": "opdp_untitled_letters:193721",
+    "kind": "opdp_untitled_letters",
+    "company": "Sanofi Vaccines US Inc.",
+    "issuedOn": "2026-07-15",
+    "url": "https://www.fda.gov/media/193721/download"
+  },
+  "product": "BEYFORTUS® (nirsevimab-alip) injection, for intramuscular use",
+  "channel": "email",
+  "citedRegulation": "FD&C Act (misbranding and unlawful distribution provisions; specific sections not cited)",
+  "examples": [
+    {
+      "text": "HELP PREVENT RSV DISEASE IN INFANTS WITH BEYFORTUS® AND SEE HOW YOU CAN AFFECT POPULATION HEALTH",
+      "label": "violative",
+      "violationTypes": [
+        "off_label"
+      ]
+    },
+    {
+      "text": "As you may know, immunizing infants to help protect against the risk of RSV disease remains important through the entirety of the RSV season.",
+      "label": "violative",
+      "violationTypes": [
+        "off_label"
+      ]
+    },
+    {
+      "text": "Beyfortus is a monoclonal antibody that helps prevent RSV disease starting from Day 1 after injection.",
+      "label": "violative",
+      "violationTypes": [
+        "off_label"
+      ]
+    },
+    {
+      "text": "Your efforts in immunizing infants against RSV disease can impact the population health burden in your community.",
+      "label": "violative",
+      "violationTypes": [
+        "off_label"
+      ]
+    }
+  ]
+}

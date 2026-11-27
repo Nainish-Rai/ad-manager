@@ -1,0 +1,61 @@
+{
+  "source": {
+    "dedupeKey": "opdp_untitled_letters:195157",
+    "kind": "opdp_untitled_letters",
+    "company": "Evolus, Inc.",
+    "issuedOn": "2026-09-28",
+    "url": "https://www.fda.gov/media/195157/download"
+  },
+  "product": "JEUVEAU® (prabotulinumtoxinA-xvfs) for injection, for intramuscular use",
+  "channel": "social_media",
+  "citedRegulation": "FD&C Act 301(a), 502(a), 502(n) (21 U.S.C. 331(a), 352(a), (n); 321(n)); 21 CFR 202.1(e)(5), (e)(7)(viii)",
+  "examples": [
+    {
+      "text": "I’m excited about getting rid of my lines…I’m ready to, like, not have them so much.",
+      "label": "violative",
+      "violationTypes": [
+        "unsubstantiated_efficacy",
+        "deceptive_endorsement"
+      ]
+    },
+    {
+      "text": "I feel really good. I’m really surprised at how quickly it’s kicking in! And I’m feeling like the line between my eyebrows is gone.",
+      "label": "violative",
+      "violationTypes": [
+        "unsubstantiated_efficacy",
+        "deceptive_endorsement"
+      ]
+    },
+    {
+      "text": "Lines today. Blurred in as little as 2 days.*…Nope. You’re not seeing things. Jeuveau® really does work like that. Josephine is only one of the many patients who loved their results with Jeuveau. ‘I feel really good. I’m really surprised at how quickly it kicked in!’ With our iconic fast-acting results…",
+      "label": "violative",
+      "violationTypes": [
+        "unsubstantiated_efficacy",
+        "deceptive_endorsement",
+        "risk_omission_or_minimization"
+      ]
+    },
+    {
+      "text": "*About 50% of patients begin showing improvement after two days. Most patients (~69%) achieve complete results by day 30.",
+      "label": "violative",
+      "violationTypes": [
+        "unsubstantiated_efficacy",
+        "risk_omission_or_minimization"
+      ]
+    },
+    {
+      "text": "…it’s no wonder Jeuveau is making moves to Studio @IPSY for our Blur The Lines Masterclass. Because in 2026, we’re blurring the lines between what’s found in your beauty bag and what happens in the treatment room. [syringe icon] [lipstick icon]",
+      "label": "violative",
+      "violationTypes": [
+        "risk_omission_or_minimization"
+      ]
+    },
+    {
+      "text": "Jeuveau, you see me",
+      "label": "violative",
+      "violationTypes": [
+        "risk_omission_or_minimization"
+      ]
+    }
+  ]
+}

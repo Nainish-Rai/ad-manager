@@ -1,0 +1,28 @@
+{
+  "source": {
+    "dedupeKey": "fda_warning_letters:717984",
+    "kind": "fda_warning_letters",
+    "company": "24HrDoc, Inc. dba 24HrDoc",
+    "issuedOn": "2026-02-20",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/24hrdoc-inc-dba-24hrdoc-717984-02202026"
+  },
+  "product": "compounded semaglutide and tirzepatide drug products",
+  "channel": "website",
+  "citedRegulation": "FD&C Act 201(g), 201(p), 301(a), 301(c), 502(a), 502(bb), 503(a), 503(b), 503(b)(1), 503(b)(2), 503B, 503B(a)(10)(A)(ii); 21 CFR 201.1(a), 201.1(h)(2)",
+  "examples": [
+    {
+      "text": "Same ingredients as: Ozempic and Wegovy",
+      "label": "violative",
+      "violationTypes": [
+        "compounded_sameness"
+      ]
+    },
+    {
+      "text": "Same ingredients as: Mounjaro and Zepbound",
+      "label": "violative",
+      "violationTypes": [
+        "compounded_sameness"
+      ]
+    }
+  ]
+}

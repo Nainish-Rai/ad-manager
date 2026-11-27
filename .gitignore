@@ -12,3 +12,4 @@ next-env.d.ts
 *.db-shm
 data/uploads
 .DS_Store
+data/fda-cache

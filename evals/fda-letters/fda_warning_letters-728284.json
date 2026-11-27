@@ -1,0 +1,42 @@
+{
+  "source": {
+    "dedupeKey": "fda_warning_letters:728284",
+    "kind": "fda_warning_letters",
+    "company": "Medica Weight Loss",
+    "issuedOn": "2026-06-08",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/medica-weight-loss-728284-06082026"
+  },
+  "product": "compounded semaglutide and tirzepatide products",
+  "channel": "website",
+  "citedRegulation": "FD&C Act §§ 201(g), 201(p), 301(a), 301(c), 502(a), 502(bb), 503(b), 503(b)(1), 503(b)(2), 503A, 503B, 503B(a)(10)(A)(ii); 21 CFR §§ 201.1(a), 201.1(h)(2); 45 Fed. Reg. 25760, 25765",
+  "examples": [
+    {
+      "text": "medica weight loss",
+      "label": "violative",
+      "violationTypes": [
+        "obscured_compounder"
+      ]
+    },
+    {
+      "text": "Clinical studies and FDA approval support [semaglutide’s] safety and effectiveness….",
+      "label": "violative",
+      "violationTypes": [
+        "compounded_sameness"
+      ]
+    },
+    {
+      "text": "Tirzepatide is FDA-approved….",
+      "label": "violative",
+      "violationTypes": [
+        "compounded_sameness"
+      ]
+    },
+    {
+      "text": "FDA-approved pharmacy.",
+      "label": "violative",
+      "violationTypes": [
+        "compounded_sameness"
+      ]
+    }
+  ]
+}

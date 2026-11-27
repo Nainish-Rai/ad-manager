@@ -1,0 +1,63 @@
+{
+  "source": {
+    "dedupeKey": "opdp_untitled_letters:194514",
+    "kind": "opdp_untitled_letters",
+    "company": "Alar Pharmaceuticals Inc.",
+    "issuedOn": "2026-08-21",
+    "url": "https://www.fda.gov/media/194514/download"
+  },
+  "product": "ALA-3000 (ketamine pamoate) injection",
+  "channel": "print",
+  "citedRegulation": "FD&C Act 502(f)(1), 301(a); 21 CFR 201.5, 201.100, 201.115(b), 312.7(a)",
+  "examples": [
+    {
+      "text": "ALA-3000 Breaks Key Barriers in Ketamine Therapy for TRD",
+      "label": "violative",
+      "violationTypes": [
+        "unsubstantiated_efficacy",
+        "misleading_superiority"
+      ]
+    },
+    {
+      "text": "Sustained-release profile for weeks without pronounced initial burst or dose dumping effect",
+      "label": "violative",
+      "violationTypes": [
+        "unsubstantiated_efficacy",
+        "risk_omission_or_minimization"
+      ]
+    },
+    {
+      "text": "No overall sedative, dissociative, psychosis-like side effects",
+      "label": "violative",
+      "violationTypes": [
+        "risk_omission_or_minimization",
+        "unsubstantiated_efficacy"
+      ]
+    },
+    {
+      "text": "No sedation, dissociation, psychosis-like effects, or commonly ketamine-reported AEs (e.g., blood pressure elevation, urinary toxicity)",
+      "label": "violative",
+      "violationTypes": [
+        "risk_omission_or_minimization",
+        "unsubstantiated_efficacy"
+      ]
+    },
+    {
+      "text": "No abuse signals",
+      "label": "violative",
+      "violationTypes": [
+        "risk_omission_or_minimization",
+        "unsubstantiated_efficacy"
+      ]
+    },
+    {
+      "text": "Potentially eliminates the mandatory ≥2-hour post-dose on-site monitoring required with ketamine therapies.",
+      "label": "violative",
+      "violationTypes": [
+        "risk_omission_or_minimization",
+        "unsubstantiated_efficacy",
+        "misleading_superiority"
+      ]
+    }
+  ]
+}

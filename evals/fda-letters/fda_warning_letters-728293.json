@@ -1,0 +1,35 @@
+{
+  "source": {
+    "dedupeKey": "fda_warning_letters:728293",
+    "kind": "fda_warning_letters",
+    "company": "Roen Health, Inc. dba RoenRx",
+    "issuedOn": "2026-06-08",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/roen-health-inc-dba-roenrx-728293-06082026"
+  },
+  "product": "Compounded semaglutide products",
+  "channel": "website",
+  "citedRegulation": "FD&C Act §§ 201(g), 201(p), 301(a), 301(c), 502(a), 502(bb), 503(b), 503(b)(1), 503(b)(2), 503A, 503B(a)(10)(A)(ii); 21 C.F.R. §§ 201.1(a), 201.1(h)(2); 45 Fed. Reg. 25760, 25765",
+  "examples": [
+    {
+      "text": "Semaglutide is the active ingredient in FDA-approved medications like Wegovy and Ozempic….",
+      "label": "violative",
+      "violationTypes": [
+        "compounded_sameness"
+      ]
+    },
+    {
+      "text": "RoenRx also offers semaglutide, the active ingredient in Wegovy® and Ozempic®….",
+      "label": "violative",
+      "violationTypes": [
+        "compounded_sameness"
+      ]
+    },
+    {
+      "text": "Get affordable semaglutide (main ingredient in Ozempic® & Wegovy®) at an affordable price.",
+      "label": "violative",
+      "violationTypes": [
+        "compounded_sameness"
+      ]
+    }
+  ]
+}

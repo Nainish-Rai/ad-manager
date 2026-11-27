@@ -1,0 +1,44 @@
+{
+  "source": {
+    "dedupeKey": "fda_warning_letters:730095",
+    "kind": "fda_warning_letters",
+    "company": "Maximus Health, Inc. dba Maximus",
+    "issuedOn": "2026-06-08",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/maximus-health-inc-dba-maximus-730095-06082026"
+  },
+  "product": "Compounded semaglutide and tirzepatide products",
+  "channel": "website",
+  "citedRegulation": "FD&C Act 201(g), 201(p), 301(a), 301(c), 502(a), 502(bb), 503A, 503B",
+  "examples": [
+    {
+      "text": "Clinically studied ingredients.",
+      "label": "violative",
+      "violationTypes": [
+        "compounded_sameness"
+      ]
+    },
+    {
+      "text": "Clinically studied to help patients….",
+      "label": "violative",
+      "violationTypes": [
+        "compounded_sameness",
+        "unsubstantiated_efficacy"
+      ]
+    },
+    {
+      "text": "Proven to lose weight effectively",
+      "label": "violative",
+      "violationTypes": [
+        "compounded_sameness",
+        "unsubstantiated_efficacy"
+      ]
+    },
+    {
+      "text": "FDA approved pharmacies.",
+      "label": "violative",
+      "violationTypes": [
+        "compounded_sameness"
+      ]
+    }
+  ]
+}
