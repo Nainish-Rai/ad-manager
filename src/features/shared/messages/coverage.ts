@@ -28,6 +28,18 @@ export const coverageMessages: Record<SkipReason | CheckerFailure, UserMessage> 
     title: 'The AI judge was skipped; these results come from the word lists only.',
     action: 'Run the Check again once AI is available to catch wording the lists miss.',
   },
+  no_image: {
+    title: 'This Meta ad has no image yet, so no image was checked.',
+    action: 'Upload the image to check its text and imagery.',
+  },
+  image_unreadable: {
+    title: 'The text in the image could not be read, so it was not checked.',
+    action: 'Upload a sharper version, or check the image text by eye before submitting.',
+  },
+  vision_unavailable: {
+    title: 'The image was not checked because image reading is unavailable.',
+    action: 'Run the Check again once AI is available to check its text and before/after imagery.',
+  },
   model_unavailable: {
     title: 'An AI check could not reach the model.',
     action: 'Run the Check again shortly.',

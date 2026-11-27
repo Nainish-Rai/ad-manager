@@ -1,5 +1,5 @@
 import type { Checker, CheckerOutcome, CheckInput } from '../../types'
-import { BEFORE_AFTER_IMAGERY, ruleFor } from './rules'
+import { beforeAfterRule } from './rules'
 
 /** Before/after imagery as the vision model saw it while reading the image creative (#9). */
 export const beforeAfterChecker: Checker = {
@@ -29,7 +29,7 @@ function detected(
   reading: { confidence: number; description: string },
   input: CheckInput,
 ): CheckerOutcome {
-  const rule = ruleFor(BEFORE_AFTER_IMAGERY, input.rules)
+  const rule = beforeAfterRule(input.rules)
   return {
     status: 'ran',
     findings: [

@@ -12,8 +12,8 @@ export const checkers: readonly Checker[] = [
   // one checker per line
   destinationPixelChecker,
   createDestinationPageTextChecker(() => checkers),
-  lexiconChecker,
-  judgeChecker,
   imageTextChecker,
   beforeAfterChecker,
+  lexiconChecker,
+  judgeChecker,
 ]
