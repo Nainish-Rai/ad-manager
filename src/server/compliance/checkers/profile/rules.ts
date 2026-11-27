@@ -1,9 +1,13 @@
 import type { CheckInput, CheckRule } from '../../types'
 import type { Layer, Severity } from '../../../domain/verdict'
 
+/** Rules a profile checker enforces opt out of the wording checkers with `data: { check: 'product_profile' }`. */
+export const PRODUCT_PROFILE_RULE_CHECK = 'product_profile'
+
 /**
- * The Rule a profile checker enforces. A Rule Pack can carry it under the same `code` (#4 seeds them);
- * until it does, the checker falls back to the built-in Rule below so the check still runs and cites its source.
+ * The Rule a profile checker enforces, found in the active Rule Packs by `code` (seeded in `server/rules/seed.ts`).
+ * When no active pack carries it (a pack seeded before the Rule existed), the checker falls back to this built-in
+ * copy so the check still runs and cites its source.
  */
 export type ProfileRule = {
   code: string
@@ -31,7 +35,7 @@ function fromRulePack(rule: CheckRule): AppliedRule {
 
 function fromFallback(rule: ProfileRule): AppliedRule {
   return {
-    ruleId: `profile.${rule.code}`,
+    ruleId: `builtin:${rule.code.toLowerCase()}`,
     layer: rule.layer,
     severity: rule.severity,
     citation: `${rule.citation} (${rule.sourceUrl})`,

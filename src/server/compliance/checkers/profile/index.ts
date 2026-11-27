@@ -10,6 +10,7 @@ import type { FactRequirement } from './requirements'
 export { compoundedDisclosureChecker } from './compounded-disclosure'
 export { compoundedSamenessChecker } from './compounded-sameness'
 export { prescriptionCertificationChecker } from './prescription-certification'
+export { PRODUCT_PROFILE_RULE_CHECK } from './rules'
 
 export const PROFILE_CHECKER_IDS = [
   COMPOUNDED_SAMENESS_CHECKER_ID,

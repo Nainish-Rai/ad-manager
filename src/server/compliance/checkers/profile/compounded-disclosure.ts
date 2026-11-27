@@ -6,7 +6,7 @@ import { applyRule, type ProfileRule } from './rules'
 export const COMPOUNDED_DISCLOSURE_CHECKER_ID = 'profile.compounded_disclosure'
 
 const RULE: ProfileRule = {
-  code: 'compounded_not_fda_approved_disclosure',
+  code: 'FDA-COMPOUNDED-NOT-APPROVED-DISCLOSURE',
   layer: 'regulatory',
   severity: 'S1',
   citation:

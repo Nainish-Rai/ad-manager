@@ -7,7 +7,7 @@ export const PRESCRIPTION_CERTIFICATION_CHECKER_ID = 'profile.prescription_certi
 
 const RULES: Record<CheckInput['adVersion']['channel'], ProfileRule> = {
   meta: {
-    code: 'meta_prescription_certification',
+    code: 'META-PRESCRIPTION-CERTIFICATION',
     layer: 'platform',
     severity: 'S1',
     citation:
@@ -16,7 +16,7 @@ const RULES: Record<CheckInput['adVersion']['channel'], ProfileRule> = {
       'https://transparency.meta.com/policies/ad-standards/restricted-goods-services/drugs-pharmaceuticals',
   },
   google_search: {
-    code: 'google_prescription_certification',
+    code: 'GOOGLE-PRESCRIPTION-CERTIFICATION',
     layer: 'platform',
     severity: 'S1',
     citation:

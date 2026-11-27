@@ -6,7 +6,7 @@ import { applyRule, type AppliedRule, type ProfileRule } from './rules'
 export const COMPOUNDED_SAMENESS_CHECKER_ID = 'profile.compounded_sameness'
 
 const RULE: ProfileRule = {
-  code: 'compounded_implied_sameness',
+  code: 'FDA-COMPOUNDED-SAMENESS',
   layer: 'regulatory',
   severity: 'S1',
   citation:
