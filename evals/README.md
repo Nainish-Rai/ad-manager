@@ -32,7 +32,7 @@ violation types FDA cited, from the fixed taxonomy in `src/server/domain/violati
 
 Quotes the model returned that do not appear word for word in the letter are dropped before writing, so every
 `text` is FDA's own quotation. Re-running a letter rewrites its file. Compliant counterparts and human review of
-labels are #25.
+labels are in `labeling/` below.
 
 ## `dismissals/`
 
@@ -60,3 +60,19 @@ These hold partners' Ad copy, so the folder is git-ignored and stays on the mach
   ]
 }
 ```
+
+## `labeling/`
+
+The labeled eval set (#25): 100 violative quotes picked from `fda-letters/` (one violation type per round, so rare
+types are all included) and 50 compliant rewrites of them, AI pre-labeled with violation type, Severity, Layer and
+confidence, then reviewed on the operator screen **Eval labeling** (`/admin/labeling`).
+
+- `prelabels.json`: the AI pre-labels and rewrites from `pnpm evals:label`. Building the set in the app reuses them,
+  so a fresh database does not call the model again. Examples missing from it are pre-labeled in the background.
+- `eval-set.json`: written by **Export JSON** on the screen or `pnpm evals:label --export`. Only accepted or fixed
+  examples, each with its final label, the AI label, the source letter, who reviewed it, when, and whether it was
+  accepted one by one or in bulk.
+
+Queued for the owner: a random 20% of the set, every label under 60% confidence, and every compliant rewrite (a
+rewrite counts as compliant only after someone accepts it). **Accept AI labels not queued for the owner** accepts the
+rest in bulk. Rejecting an example drops it; **Top up the set** pulls another letter quote or writes another rewrite.

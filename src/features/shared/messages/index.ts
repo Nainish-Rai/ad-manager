@@ -8,6 +8,7 @@ import { coverageMessages } from './coverage'
 import { creativesMessages } from './creatives'
 import { dataExportMessages } from './data-export'
 import { destinationMessages } from './destination'
+import { evalsMessages } from './evals'
 import { exportsMessages } from './exports'
 import { findingsMessages } from './findings'
 import { lifecycleMessages } from './lifecycle'
@@ -48,6 +49,7 @@ export const messages = {
   destination: destinationMessages,
   coverage: coverageMessages,
   precedents: precedentsMessages,
+  evals: evalsMessages,
 } as const
 
 type Messages = typeof messages
